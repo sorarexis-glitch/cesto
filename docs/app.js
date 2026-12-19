@@ -3,11 +3,13 @@
 //  - dados-familia.js trata da lista partilhada
 //  - precos.js trata dos preços e das contas
 //  - ecra-plano.js desenha o plano semanal e as receitas
+//  - ecra-camara.js lê os códigos de barras
 // ============================================================
 import * as dados from './dados-familia.js';
 import { LOJAS, preparar, procurar, produtosDoItem, mesmoTamanho, custo, total, euros } from './precos.js';
 import { $, el, avisoNoEcra, peso } from './ecra.js';
 import { desenharPlano, desenharReceitas } from './ecra-plano.js';
+import { abrirCamara } from './ecra-camara.js';
 
 const { estado } = dados;
 let lojas = {};        // preços de cada loja
@@ -203,6 +205,8 @@ $('texto-juntar').oninput = () => {
     return el('li', {}, b);
   }));
 };
+
+$('abrir-camara').onclick = () => abrirCamara(lojas);
 
 $('limpar').onclick = () => {
   const riscados = estado.itens.filter((i) => i.riscado);

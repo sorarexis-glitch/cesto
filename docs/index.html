@@ -46,6 +46,9 @@
     <form id="form-juntar" autocomplete="off">
       <input id="texto-juntar" aria-label="Juntar à lista" placeholder="Juntar: leite, arroz, maçãs…" maxlength="300" enterkeyhint="done">
       <button class="principal">Juntar</button>
+      <button id="abrir-camara" type="button" aria-label="Ler código de barras" title="Ler código de barras">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 5v14M6 5v14M10 5v14M13 5v14M17 5v14M21 5v14" stroke="currentColor" stroke-width="1.8"/><path d="M8 5v14M15 5v14" stroke="currentColor" stroke-width="1"/></svg>
+      </button>
       <ul id="sugestoes" hidden></ul>
     </form>
 
@@ -83,6 +86,20 @@
 
   <!-- Janela de um artigo (o app.js é que a preenche) -->
   <dialog id="janela-item"></dialog>
+
+  <!-- Janela da câmara (ecra-camara.js) -->
+  <dialog id="janela-camara" aria-label="Ler códigos de barras">
+    <div class="visor">
+      <video id="video" playsinline muted hidden></video>
+      <button id="luz" type="button" aria-pressed="false" hidden>Luz</button>
+    </div>
+    <div id="resultado-codigo" role="status"></div>
+    <form id="form-codigo" class="linha-codigo">
+      <input id="numero-codigo" inputmode="numeric" maxlength="20" autocomplete="off" aria-label="Número do código de barras" placeholder="Ou escreve o número">
+      <button>Procurar</button>
+    </form>
+    <button id="fechar-camara" class="principal" type="button">Fechar</button>
+  </dialog>
 
   <!-- Janela da família -->
   <dialog id="janela-definicoes">

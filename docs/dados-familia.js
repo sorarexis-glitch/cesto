@@ -19,6 +19,7 @@ export const estado = {
   familia: ler('familia', null),
   eu: ler('eu', ''),
   itens: ler('itens', []),
+  codigos: ler('codigos', {}), // códigos de barras que a família já ensinou
   fila: ler('fila', []),   // mudanças ainda por enviar
   ligado: false,
 };
@@ -27,7 +28,7 @@ let avisarErro = () => {};
 let canal = null;
 
 function guardar() {
-  for (const c of ['familia', 'eu', 'itens', 'fila']) gravar(c, estado[c]);
+  for (const c of ['familia', 'eu', 'itens', 'codigos', 'fila']) gravar(c, estado[c]);
   avisar();
 }
 
@@ -64,7 +65,7 @@ async function pedirFamilia(funcao, argumentos, nome) {
   // O que já estava na lista deste telemóvel passa para a família
   const antigos = estado.itens.filter((i) => i.familia_id === 'local').map((i) => ({ ...i, familia_id: data.id }));
   Object.assign(estado, {
-    familia: data, eu: nome, itens: antigos,
+    familia: data, eu: nome, itens: antigos, codigos: {},
     fila: antigos.map((i) => ({ tipo: 'criar', id: i.id, dados: { ...i } })),
   });
   guardar();
@@ -151,6 +152,12 @@ export function definirPlano(plano) {
   mudar({ tipo: 'plano', id: estado.familia.id, dados: { plano } });
 }
 
+// "Este código de barras é o leite": fica para toda a família
+export function aprenderCodigo(codigo, nome) {
+  estado.codigos[codigo] = nome;
+  mudar({ tipo: 'codigo', id: codigo, dados: { familia_id: estado.familia.id, codigo, nome } });
+}
+
 // ---------- Enviar a fila e ir buscar novidades ----------
 let ocupado = false;
 async function sincronizar() {
@@ -163,6 +170,7 @@ async function sincronizar() {
       const t = bd.from('itens');
       const { error, status } = await (
         op.tipo === 'criar' ? t.insert(op.dados)
+          : op.tipo === 'codigo' ? bd.from('codigos').upsert(op.dados)
           : op.tipo === 'plano' ? bd.from('familias').update(op.dados).eq('id', op.id)
             : op.tipo === 'alterar' ? t.update(op.dados).eq('id', op.id)
               : t.delete().eq('id', op.id));
@@ -176,10 +184,12 @@ async function sincronizar() {
     }
     const familia = await bd.from('familias').select('*').eq('id', estado.familia.id).maybeSingle();
     const { data, error } = await bd.from('itens').select('*').eq('familia_id', estado.familia.id).order('criado_em');
+    const codigos = await bd.from('codigos').select('codigo, nome').eq('familia_id', estado.familia.id);
     // Só aceitamos a versão do servidor se entretanto não mexemos em nada
     if (!error && !estado.fila.length) {
       estado.itens = data;
       if (familia.data) estado.familia = familia.data;
+      if (codigos.data) estado.codigos = Object.fromEntries(codigos.data.map((c) => [c.codigo, c.nome]));
       guardar();
     }
   } catch (e) {

@@ -59,8 +59,15 @@ assert.equal(certo(await estranho.from('familias').update({ plano: {} }).eq('id'
 certo(await ana.from('itens').update({ gramas: 600 }).eq('id', id));
 passou('o Rui viu logo o plano da Ana');
 
+// O código de barras que a Ana ensinou também serve ao Rui
+certo(await ana.from('codigos').upsert({ familia_id: familia.id, codigo: '5601312508007', nome: 'leite' }));
+certo(await ana.from('codigos').upsert({ familia_id: familia.id, codigo: '5601312508007', nome: 'leite meio gordo' }));
+assert.equal(certo(await rui.from('codigos').select('nome'))[0].nome, 'leite meio gordo');
+assert.ok((await estranho.from('codigos').upsert({ familia_id: familia.id, codigo: '5601312508007', nome: 'x' })).error);
+passou('códigos de barras partilhados');
+
 // O estranho não vê nem mexe em nada
-for (const tabela of ['familias', 'membros', 'itens']) assert.equal(certo(await estranho.from(tabela).select('*')).length, 0);
+for (const tabela of ['familias', 'membros', 'itens', 'codigos']) assert.equal(certo(await estranho.from(tabela).select('*')).length, 0);
 assert.ok((await estranho.from('itens').insert({ familia_id: familia.id, nome: 'intruso' })).error);
 assert.equal(certo(await estranho.from('itens').update({ nome: 'x' }).eq('id', id).select()).length, 0);
 assert.equal(certo(await estranho.from('itens').delete().eq('id', id).select()).length, 0);

@@ -1,0 +1,51 @@
+// ============================================================
+// CÓDIGOS DE BARRAS: as contas (a câmara está no ecra-camara.js)
+// ============================================================
+import { palavras } from './precos.js';
+
+// O último algarismo de um código serve para confirmar os outros
+export function codigoValido(codigo) {
+  if (!/^(\d{8}|\d{12}|\d{13})$/.test(codigo)) return false;
+  const n = [...codigo].map(Number);
+  const controlo = n.pop();
+  const soma = n.reverse().reduce((s, x, i) => s + x * (i % 2 ? 1 : 3), 0);
+  return (10 - (soma % 10)) % 10 === controlo;
+}
+
+// Como o código é guardado. Nos artigos pesados na loja (queijo, carne…) o código
+// começa por 2 e traz o peso ou o preço no fim: guarda-se só a parte do produto.
+export function chave(codigo) {
+  const c = codigo.length === 12 ? '0' + codigo : codigo;
+  return c.length === 13 && c[0] === '2' ? c.slice(0, 7) : c;
+}
+
+export const mesmoNome = (a, b) => palavras(a).join(' ') === palavras(b).join(' ');
+
+// Que artigos da lista podem ser este produto? Os mais prováveis primeiro.
+// nomesDosProdutos: Map de item.id para o nome dos produtos escolhidos nas lojas
+export function parecidos(nomeProduto, itens, nomesDosProdutos = new Map()) {
+  const lido = palavras(nomeProduto);
+  if (!lido.length) return [];
+  return itens.map((item) => {
+    const pedido = palavras(item.nome);
+    const todas = pedido.length > 0 && pedido.every((p) => lido.includes(p));
+    let n = todas ? 10 + pedido.length + (lido[0] === pedido[0] ? 3 : 0) : 0; // "leite" está em "Leite Meio-Gordo"
+    // Ou então parece-se muito com o produto escolhido na loja
+    const escolhido = new Set(palavras(nomesDosProdutos.get(item.id) ?? ''));
+    const iguais = lido.filter((p) => escolhido.has(p)).length;
+    if (iguais / lido.length >= 0.6) n += 5 * (iguais / lido.length);
+    return { item, n };
+  }).filter((x) => x.n).sort((a, b) => b.n - a.n).map((x) => x.item);
+}
+
+// Pergunta o nome do produto à Open Food Facts (base de dados livre e grátis).
+// Só se envia o número do código. Devolve null se não souber ou se não houver rede.
+export async function nomeDoProduto(codigo) {
+  try {
+    const r = await fetch(`https://world.openfoodfacts.org/api/v2/product/${codigo}?fields=product_name,product_name_pt,brands,quantity`,
+      { signal: AbortSignal.timeout(5000) });
+    const { product: p } = await r.json();
+    const nome = (p?.product_name_pt || p?.product_name || '').trim();
+    return nome ? { nome: nome.slice(0, 80), marca: [p.brands?.split(',')[0], p.quantity].filter(Boolean).join(', ').slice(0, 60) } : null;
+  } catch { return null; }
+}

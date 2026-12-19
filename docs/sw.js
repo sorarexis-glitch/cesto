@@ -3,8 +3,8 @@
 // Guarda uma cópia da app e dos preços no telemóvel. Abre logo com
 // a cópia e, por trás, vai buscar a versão nova para a próxima vez.
 // ============================================================
-const CAIXA = 'cesto-3';
-const FICHEIROS = ['./', 'index.html', 'estilo.css', 'app.js', 'ecra.js', 'ecra-plano.js', 'plano.js', 'ingredientes.js', 'precos.js', 'dados-familia.js', 'config.js',
+const CAIXA = 'cesto-4';
+const FICHEIROS = ['./', 'index.html', 'estilo.css', 'app.js', 'ecra.js', 'ecra-plano.js', 'ecra-camara.js', 'codigos.js', 'plano.js', 'ingredientes.js', 'precos.js', 'dados-familia.js', 'config.js',
   'vendor/supabase.js', 'manifest.webmanifest', 'icones/icone-192.png', 'icones/icone-512.png', 'dados/precos.json', 'dados/receitas.json'];
 
 self.addEventListener('install', (e) => {

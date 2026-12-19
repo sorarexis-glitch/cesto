@@ -11,6 +11,7 @@ Uso pessoal, sem ligação às lojas.
 | `docs/dados/receitas.json` | As receitas: título, ingredientes e link (nunca o modo de preparação) |
 | `docs/ingredientes.js` | O dicionário que liga ingredientes a produtos |
 | `docs/plano.js` | Escolhe as refeições da semana e faz as contas |
+| `docs/ecra-camara.js` | A câmara que lê códigos de barras |
 | `recolha/` | Os programas que vão buscar preços e receitas |
 | `base-de-dados/` | O que colar no Supabase |
 | `.github/workflows/` | O robô diário do GitHub |
