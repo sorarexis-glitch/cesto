@@ -7,6 +7,7 @@ import { $, el, avisoNoEcra, peso } from './ecra.js';
 import { LOJAS, euros } from './precos.js';
 import { APARELHOS, EVITAR, PARTES, TIPOS, PREFERENCIAS, cabaz, colocar, filtrar, formato, gerar, lojaMaisBarata, ordenar, precoDe, serve, sugerir, tirar } from './plano.js';
 import { NOMES, nutricao } from './nutricao.js';
+import { aprender } from './gostos.js';
 import { escalar, semAcentos } from './ingredientes.js';
 
 const INGLESES = ['BBC Good Food', 'Food From Portugal'];
@@ -24,7 +25,14 @@ const carregar = () => pedido ??= fetch('dados/receitas.json').then((r) => r.jso
 // ---------- O que está guardado na família ----------
 // { prefs, inicio, dias, horas, refeicoes: [{ l: link, p: parte, d: dia, h: 0 almoço ou 1 jantar }] }
 const guardado = () => dados.estado.familia?.plano ?? {};
-const prefs = () => ({ ...PREFERENCIAS, ...guardado().prefs });
+// Os gostos só se voltam a calcular quando alguém vota
+let gostoLido = {};
+function gosto() {
+  const votos = JSON.stringify(guardado().gostos ?? {});
+  if (gostoLido.votos !== votos || gostoLido.receitas !== receitas) gostoLido = { votos, receitas, valor: aprender(receitas ?? [], JSON.parse(votos)) };
+  return gostoLido.valor;
+}
+const prefs = () => ({ ...PREFERENCIAS, ...guardado().prefs, gosto: gosto() });
 const guardar = (mudanca) => dados.definirPlano({ ...guardado(), ...mudanca });
 const nomeLoja = (l) => LOJAS[l] ?? 'Dividir pelos dois';
 
@@ -70,6 +78,38 @@ function foto(r, classe) {
   return caixa;
 }
 
+// "👍 2 👎 1", para as listas
+function resumoVotos(r) {
+  const { sim, nao } = gosto().de(r);
+  return [sim.length ? `👍 ${sim.length}` : null, nao.length ? `👎 ${nao.length}` : null].filter(Boolean).join(' ');
+}
+
+// Os botões 👍 e 👎. Na janela da receita têm texto e dizem quem já votou;
+// nas listas (pequenos = verdadeiro) são só os dois desenhos
+function votos(r, pequenos) {
+  const caixa = el('div', { className: pequenos ? 'votos pequenos' : 'votos' });
+  const desenhar = () => {
+    const { sim, nao } = gosto().de(r);
+    const eu = dados.estado.eu || 'Eu';
+    const opcao = (texto, lista, voto) => el('button', {
+      type: 'button', textContent: pequenos ? texto.slice(0, 2) : texto, ariaLabel: `${texto.slice(3)}: ${r.titulo}`, ariaPressed: String(lista.includes(eu)),
+      onclick: () => {
+        // Tocar outra vez no mesmo botão tira o voto
+        const novo = lista.includes(eu) ? 0 : voto;
+        if (!dados.votar(r.link, novo)) { avisoNoEcra('Já não cabem mais votos. Tira alguns antigos.'); return; }
+        desenhar();
+        caixa.children[voto > 0 ? 0 : 1].focus();
+        if (novo < 0 && !pequenos && itensDoPlano().some((x) => x.r.link === r.link)) avisoNoEcra('Está guardado. Para a mudar já esta semana, toca em Trocar no plano.');
+      },
+    });
+    const quem = [sim.length ? `👍 ${sim.join(', ')}` : null, nao.length ? `👎 ${nao.join(', ')}` : null].filter(Boolean).join('   ');
+    caixa.replaceChildren(opcao('👍 Gosto', sim, 1), opcao('👎 Não gosto', nao, -1),
+      ...(quem && !pequenos ? [el('p', { className: 'pequeno', textContent: quem })] : []));
+  };
+  desenhar();
+  return caixa;
+}
+
 // Uma receita numa lista
 function linhaReceita(r, titulo, aoAbrir, ...botoes) {
   return el('li', { className: 'refeicao' },
@@ -77,7 +117,7 @@ function linhaReceita(r, titulo, aoAbrir, ...botoes) {
       foto(r, 'miniatura'),
       titulo ? el('span', { className: 'parte', textContent: titulo }) : null,
       el('span', { className: 'nome', textContent: r.titulo }),
-      el('span', { className: 'detalhe', textContent: descricao(r) })),
+      el('span', { className: 'detalhe', textContent: [resumoVotos(r), descricao(r)].filter(Boolean).join(', ') })),
     ...botoes);
 }
 
@@ -149,9 +189,10 @@ function abrirEscolha(lugar, itens, p, loja, texto = '', mostrar = 20) {
   const atual = itens.find((x) => x.parte === lugar.parte && x.dia === lugar.dia && x.hora === lugar.hora)?.r;
   const usar = (r) => { janela.close(); guardarItens(colocar(receitas, itens, lugar, r, p, lojas, loja)); };
   const noPlano = new Set(itens.map((x) => x.r.link));
-  // Primeiro as da família, depois as dos sites; sem foto no fim
+  // Primeiro as que têm 👍, depois as da família e as dos sites; sem foto quase no fim; com 👎 no fim
+  const lugarNaLista = (r) => (p.gosto.recusada(r) ? 9 : p.gosto.amada(r) ? 0 : (r.foto ? 1 : 3) + (r.guardada ? 0 : 1));
   const todas = filtrar(receitas, p).filter((r) => serve(r, lugar.parte) && !noPlano.has(r.link))
-    .sort((a, b) => Boolean(b.foto) - Boolean(a.foto) || Boolean(b.guardada) - Boolean(a.guardada));
+    .sort((a, b) => lugarNaLista(a) - lugarNaLista(b));
   const procura = el('input', { type: 'search', placeholder: 'Procurar', ariaLabel: 'Procurar receitas', maxLength: 100, value: texto });
   const conta = el('p', { className: 'pequeno', role: 'status' });
   const listaEl = el('ul', { className: 'lista' });
@@ -162,7 +203,8 @@ function abrirEscolha(lugar, itens, p, loja, texto = '', mostrar = 20) {
     conta.textContent = `${achadas.length} ${achadas.length === 1 ? 'receita' : 'receitas'} que servem para vocês`;
     listaEl.replaceChildren(...achadas.slice(0, mostrar).map((r) => linhaReceita(r, r.tipo === 'principal' ? 'Leva acompanhamento' : null,
       () => abrirReceita(r, p.pessoas, { voltar: () => abrirEscolha(lugar, itens, p, loja, procura.value, mostrar), usar: () => usar(r) }),
-      el('button', { type: 'button', className: 'discreto', textContent: 'Escolher', ariaLabel: `Escolher ${r.titulo}`, onclick: () => usar(r) }))));
+      el('div', { className: 'lado' }, votos(r, true),
+        el('button', { type: 'button', className: 'discreto', textContent: 'Escolher', ariaLabel: `Escolher ${r.titulo}`, onclick: () => usar(r) })))));
     mais.hidden = achadas.length <= mostrar;
   };
   procura.oninput = () => { mostrar = 20; desenhar(); };
@@ -171,11 +213,13 @@ function abrirEscolha(lugar, itens, p, loja, texto = '', mostrar = 20) {
     el('h2', { textContent: PERGUNTA[lugar.parte] }),
     el('p', { className: 'pequeno', textContent: `${nomeDoDia(lugar.dia)}${atual ? `. Agora está: ${atual.titulo}` : ''}` }),
     el('div', { className: 'acoes' },
-      botao('Escolhe por mim', 'principal', () => {
-        const r = sugerir(receitas, itens, lugar, p, lojas, loja);
+      botao('Aleatória', 'principal', () => {
+        // Conta já com os votos dados agora mesmo nesta janela
+        const r = sugerir(receitas, itens, lugar, { ...p, gosto: gosto() }, lojas, loja);
         if (r) usar(r); else avisoNoEcra('Não encontrei outra receita que sirva. Alarga as respostas.');
       }),
-      atual ? botao('Tirar do plano', 'discreto perigo', () => { janela.close(); guardarItens(tirar(itens, lugar)); }) : null),
+      atual ? votos(atual, true) : null, // o voto da receita que lá está, ao meio
+      atual ? botao('Tirar', 'discreto perigo', () => { janela.close(); guardarItens(tirar(itens, lugar)); }) : null),
     procura, conta, listaEl, mais,
     el('div', { className: 'acoes' }, botao('Cancelar', 'discreto', () => janela.close())));
   if (!janela.open) janela.showModal();
@@ -223,7 +267,7 @@ function abrirPerguntas() {
       partes: f.getAll('partes'), vegan: f.has('vegan'),
     };
     if (!novas.partes.length) { avisoNoEcra('Escolhe pelo menos uma coisa para o plano: sopas, entradas, pratos ou sobremesas.'); return; }
-    const resultado = gerar(receitas, novas, lojas);
+    const resultado = gerar(receitas, { ...novas, gosto: gosto() }, lojas);
     if (!resultado) { avisoNoEcra('Nenhuma receita serve para estas respostas. Tira alguma restrição.'); return; }
     $('janela-plano').close();
     guardarItens(resultado.itens, { prefs: novas, inicio: hoje(), ...formato(novas.refeicoes) });
@@ -305,7 +349,7 @@ function abrirReceita(r, pessoas = prefs().pessoas, escolha = null) {
       el('h2', { textContent: r.titulo }),
       foto(r, r.guardada ? 'foto-grande ao-alto' : 'foto-grande'),
       el('p', { textContent: `Os ingredientes desta receita só aparecem no ${r.fonte}. Por isso não dá para fazer contas nem lista de compras.` }),
-      ver, el('div', { className: 'acoes' }, fechar, botaoPlano));
+      votos(r), ver, el('div', { className: 'acoes' }, fechar, botaoPlano));
     if (!janela.open) janela.showModal();
     janela.scrollTop = 0;
     return;
@@ -314,6 +358,7 @@ function abrirReceita(r, pessoas = prefs().pessoas, escolha = null) {
     el('h2', { textContent: r.titulo }),
     el('p', { className: 'pequeno', textContent: [TIPOS[r.tipo], descricao(r), `receita para ${r.pessoas}${r.certo ? '' : ' (estimativa)'}`, ...r.aparelhos.map((a) => APARELHOS[a].toLowerCase())].join(', ') }),
     foto(r, r.guardada ? 'foto-grande ao-alto' : 'foto-grande'),
+    votos(r),
     el('div', { className: 'quantidade' },
       el('button', { type: 'button', textContent: '−', ariaLabel: 'Menos uma pessoa', disabled: pessoas <= 1, onclick: () => mudar(pessoas - 1) }),
       el('strong', { textContent: `${pessoas} ${pessoas === 1 ? 'pessoa' : 'pessoas'}` }),
@@ -381,7 +426,7 @@ export async function desenharReceitas(novasLojas) {
   if (!receitas) return;
   const termos = semAcentos($('texto-receitas').value).split(/[,\s]+/).filter((x) => x.length > 1);
   const base = ($('so-servem').checked ? filtrar(receitas, prefs()) : receitas)
-    .filter((r) => (r.guardada || !$('so-guardadas').checked) && (r.vegan || !$('so-vegan').checked) && (!$('tipo-receitas').value || r.tipo === $('tipo-receitas').value));
+    .filter((r) => (!$('so-amadas').checked || gosto().amada(r)) && (r.guardada || !$('so-guardadas').checked) && (r.vegan || !$('so-vegan').checked) && (!$('tipo-receitas').value || r.tipo === $('tipo-receitas').value));
   // Cada palavra tem de aparecer no título ou nos ingredientes; título primeiro
   const achadas = base.map((r) => {
     const titulo = semAcentos(r.titulo);
@@ -408,5 +453,5 @@ function custoPorPessoa(r) {
   return soma / r.pessoas;
 }
 $('texto-receitas').oninput = () => { quantasMostrar = 30; desenharReceitas(lojas); };
-for (const id of ['tipo-receitas', 'so-vegan', 'so-servem', 'so-guardadas']) $(id).onchange = () => { quantasMostrar = 30; desenharReceitas(lojas); };
+for (const id of ['tipo-receitas', 'so-vegan', 'so-servem', 'so-guardadas', 'so-amadas']) $(id).onchange = () => { quantasMostrar = 30; desenharReceitas(lojas); };
 $('mais-receitas').onclick = () => { quantasMostrar += 30; desenharReceitas(lojas); };

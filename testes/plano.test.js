@@ -5,6 +5,7 @@ import { escalar, lerIngrediente } from '../docs/ingredientes.js';
 import { preparar as prepararPrecos, quantas, custo, produtosDoItem } from '../docs/precos.js';
 import { PREFERENCIAS, filtrar, cabaz, gerar, lugares, colocar, sugerir, tirar } from '../docs/plano.js';
 import { nutricao } from '../docs/nutricao.js';
+import { aprender, cabem, codigoDe, juntarVoto } from '../docs/gostos.js';
 import { preparar, lerGuardadas } from '../recolha/preparar-receitas.js';
 import { lerReceita, lerTempo } from '../recolha/ler-receitas.js';
 
@@ -159,4 +160,39 @@ test('lê as receitas guardadas no TikTok e no Instagram', () => {
   // quem evita alguma coisa não vê receitas em que não se sabe o que levam
   assert.equal(filtrar([c], { ...PREFERENCIAS, evitar: ['marisco'] }).length, 0);
   assert.equal(filtrar([c], PREFERENCIAS).length, 1);
+});
+
+test('guarda, muda e tira votos sem mexer nos dos outros', () => {
+  const [a] = variadas, c = codigoDe(a.link);
+  let g = juntarVoto(undefined, 'Ana', c, 1);
+  g = juntarVoto(g, 'Rui', c, -1);
+  assert.deepEqual(aprender(variadas, g).de(a), { sim: ['Ana'], nao: ['Rui'] });
+  assert.equal(aprender(variadas, g).recusada(a), true); // empate: não se escolhe sozinha
+  g = juntarVoto(g, 'Rui', c, 1);
+  assert.deepEqual(aprender(variadas, g).de(a), { sim: ['Ana', 'Rui'], nao: [] });
+  g = juntarVoto(g, 'Ana', c, 0);
+  assert.deepEqual(aprender(variadas, g).de(a), { sim: ['Rui'], nao: [] });
+  let muitos = {};
+  for (let i = 0; i < 1500; i++) muitos = juntarVoto(muitos, 'Ana', codigoDe('https://x.pt/' + i), 1);
+  assert.equal(cabem(muitos), true);
+  assert.equal(new Set(muitos.Ana.s.split(' ')).size, 1500);
+});
+
+test('o plano nunca escolhe sozinho uma receita com 👎 e aprende com os ingredientes', () => {
+  const sopas = variadas.filter((r) => r.tipo === 'sopa');
+  const prefs = { ...PREFERENCIAS, refeicoes: 1, partes: ['sopa'] };
+  let g = juntarVoto({}, 'Ana', codigoDe(sopas[0].link), -1);
+  const vezes = (gostos) => {
+    const conta = {};
+    for (let i = 0; i < 400; i++) { const t = gerar(variadas, { ...prefs, gosto: aprender(variadas, gostos) }, lojas).itens[0].r.titulo; conta[t] = (conta[t] ?? 0) + 1; }
+    return conta;
+  };
+  assert.equal(vezes(g)[sopas[0].titulo], undefined);
+  // quem já gostou de receitas com feijão vê mais receitas com feijão
+  const muitas = Array.from({ length: 12 }, (_, i) => comTipo(100 + i, 'prato', i % 2 ? '400 g de grão' : '400 g de bacalhau', '2 cebolas', '300 g de arroz'));
+  g = {};
+  for (const i of [1, 3, 5]) g = juntarVoto(g, 'Ana', codigoDe(muitas[i].link), 1);
+  const gosto = aprender(muitas, g);
+  assert.ok(gosto.peso(muitas[7]) > gosto.peso(muitas[6]));
+  assert.equal(aprender(muitas, {}).peso(muitas[7]), 1);
 });

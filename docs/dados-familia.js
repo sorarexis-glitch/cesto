@@ -7,6 +7,7 @@
 // Quando há rede, a fila é enviada e os outros veem a mudança.
 // ============================================================
 import { SUPABASE_URL, SUPABASE_CHAVE } from './config.js';
+import { cabem, codigoDe, juntarVoto } from './gostos.js';
 
 export const temServidor = Boolean(SUPABASE_URL && SUPABASE_CHAVE);
 const bd = temServidor ? window.supabase.createClient(SUPABASE_URL, SUPABASE_CHAVE) : null;
@@ -93,7 +94,7 @@ function ligar() {
     })
     // Plano semanal ou nome da família mudados por outra pessoa
     .on('postgres_changes', { schema: 'public', table: 'familias', event: 'UPDATE', filter: `id=eq.${estado.familia.id}` }, (m) => {
-      if (estado.fila.some((f) => f.tipo === 'plano')) return; // a nossa mudança é mais recente
+      if (estado.fila.some((f) => f.tipo === 'plano' || f.tipo === 'voto')) return; // a nossa mudança é mais recente
       estado.familia = { ...estado.familia, ...m.new };
       guardar();
     })
@@ -153,6 +154,29 @@ export function definirPlano(plano) {
   mudar({ tipo: 'plano', id: estado.familia.id, dados: { plano } });
 }
 
+// 👍 (1), 👎 (-1) ou tirar o voto (0). Devolve falso se já não couberem mais votos
+export function votar(link, voto) {
+  const op = { tipo: 'voto', id: estado.familia.id, pessoa: estado.eu || 'Eu', codigo: codigoDe(link), voto };
+  const gostos = juntarVoto(estado.familia.plano?.gostos, op.pessoa, op.codigo, voto);
+  if (voto && !cabem(gostos)) return false;
+  estado.familia.plano = { ...estado.familia.plano, gostos };
+  mudar(op);
+  return true;
+}
+
+// O plano e os votos estão guardados no mesmo sítio. Antes de enviar, vê-se o que lá está:
+// assim, mudar o plano não apaga os votos que os outros deram entretanto, nem o contrário.
+async function enviarPlano(op) {
+  const tabela = () => bd.from('familias');
+  const agora = await tabela().select('plano').eq('id', op.id).maybeSingle();
+  if (agora.error) return agora;
+  const la = agora.data?.plano;
+  const plano = op.tipo === 'voto'
+    ? { ...la, gostos: juntarVoto(la?.gostos, op.pessoa, op.codigo, op.voto) }
+    : { ...op.dados.plano, gostos: la?.gostos };
+  return tabela().update({ plano }).eq('id', op.id);
+}
+
 // "Este código de barras é o leite": fica para toda a família
 export function aprenderCodigo(codigo, nome) {
   estado.codigos[codigo] = nome;
@@ -179,7 +203,7 @@ async function sincronizar() {
       const { error, status } = await (
         op.tipo === 'criar' ? t.insert(op.dados)
           : op.tipo === 'codigo' ? bd.from('codigos').upsert(op.dados)
-          : op.tipo === 'plano' ? bd.from('familias').update(op.dados).eq('id', op.id)
+          : op.tipo === 'plano' || op.tipo === 'voto' ? enviarPlano(op)
             : op.tipo === 'alterar' ? t.update(op.dados).eq('id', op.id)
               : t.delete().eq('id', op.id));
       // 23505 = já lá estava (o envio anterior chegou, a resposta é que se perdeu)

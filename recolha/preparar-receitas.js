@@ -118,6 +118,8 @@ if (process.argv[1]?.endsWith('preparar-receitas.js')) {
   const vezes = {};
   for (const r of Object.values(receitas)) if (r.foto) vezes[r.foto] = (vezes[r.foto] ?? 0) + 1;
   for (const r of Object.values(receitas)) if (vezes[r.foto] > 3) r.foto = null;
+  // O SaborIntenso não deixa mostrar as fotografias fora do site dele: mais vale contar como sem foto
+  for (const r of Object.values(receitas)) if (r.foto?.includes('saborintenso.com')) r.foto = null;
   const todas = [
     ...lerGuardadas(await ler('receitas-instagram.txt'), 'Instagram', 'https://www.instagram.com/p/'),
     ...lerGuardadas(await ler('receitas-tiktok.txt'), 'TikTok', 'https://www.tiktok.com/'),

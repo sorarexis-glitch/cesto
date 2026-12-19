@@ -162,9 +162,20 @@ const baralhar = (lista) => {
   return l;
 };
 
+// Baralha, mas as receitas parecidas com as que a família gosta tendem a ficar à frente.
+// De vez em quando põe primeiro as que têm 👍: quantas mais houver, mais vezes
+// (até 1 em cada 3 lugares). Assim voltam, mas não são sempre as mesmas.
+function baralharComGosto(bolsa, gosto) {
+  if (!gosto) return baralhar(bolsa);
+  const l = bolsa.map((r) => ({ r, n: Math.random() ** (1 / gosto.peso(r)) })).sort((a, b) => b.n - a.n).map((x) => x.r);
+  const amadas = l.filter(gosto.amada);
+  if (Math.random() >= Math.min(0.35, amadas.length * 0.05)) return l;
+  return [...amadas, ...l.filter((r) => !gosto.amada(r))];
+}
+
 // Escolhe uma receita para um lugar. alvo = quanto se pode gastar com ela
 function escolher(bolsa, lugar, itens, prefs, conta, alvo) {
-  const livres = baralhar(bolsa).filter((r) => !itens.some((x) => x.r.link === r.link || x.r.titulo === r.titulo));
+  const livres = baralharComGosto(bolsa, prefs.gosto).filter((r) => !itens.some((x) => x.r.link === r.link || x.r.titulo === r.titulo));
   const mesmos = itens.filter((x) => x.parte === lugar.parte);
   const vizinho = (x) => Math.abs((x.dia - lugar.dia) * 2 + x.hora - lugar.hora) <= (formato(prefs.refeicoes).horas === 2 ? 1 : 2);
   // Variedade: nos pratos, nada de frango a seguir a frango, nem mais de 1/3 da semana com a mesma base
@@ -185,9 +196,9 @@ function escolher(bolsa, lugar, itens, prefs, conta, alvo) {
   return (dentro.length ? dentro[0] : opcoes.reduce((a, b) => (a.custo < b.custo ? a : b))).r;
 }
 
-// Nas escolhas automáticas só entram receitas com fotografia e com ingredientes
+// Nas escolhas automáticas só entram receitas com fotografia, com ingredientes e sem 👎
 const automaticas = (receitas, prefs) => {
-  const servem = filtrar(receitas, prefs).filter((r) => r.foto && !r.soVideo);
+  const servem = filtrar(receitas, prefs).filter((r) => r.foto && !r.soVideo && !prefs.gosto?.recusada(r));
   return Object.fromEntries(ORDEM.map((p) => [p, servem.filter((r) => serve(r, p))]));
 };
 

@@ -13,6 +13,7 @@ Uso pessoal, sem ligação às lojas.
 | `docs/dados/nomes.json` | Nomes de produtos vendidos em Portugal, da Open Food Facts (licença ODbL) |
 | `docs/ingredientes.js` | O dicionário que liga ingredientes a produtos |
 | `docs/plano.js` | Escolhe as refeições da semana e faz as contas |
+| `docs/gostos.js` | Os 👍 e 👎 da família e o que o plano aprende com eles |
 | `docs/ecra-camara.js` | A câmara que lê códigos de barras |
 | `recolha/` | Os programas que vão buscar preços e receitas |
 | `base-de-dados/` | O que colar no Supabase |
