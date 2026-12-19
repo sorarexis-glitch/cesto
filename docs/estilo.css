@@ -56,6 +56,9 @@ header h1 { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; wh
 .riscado .preco { background: none; color: var(--suave); }
 .titulo-riscados { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; }
 
+/* Botão de instalar */
+#instalar { max-width: 40rem; margin: 0 auto; padding: 12px 16px 0; display: grid; gap: 8px; }
+
 /* Separadores */
 nav { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--linha); margin-bottom: 4px; }
 nav button { background: none; border: 0; border-bottom: 3px solid transparent; border-radius: 0; color: var(--suave); font-weight: 600; }

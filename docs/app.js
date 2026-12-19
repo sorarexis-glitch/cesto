@@ -222,6 +222,11 @@ $('abrir-definicoes').onclick = () => {
   $('favorita').value = estado.familia.loja_favorita ?? '';
   $('data-precos').textContent = Object.entries(lojas).map(([n, l]) =>
     `${LOJAS[n]}: ${l.produtos.length} produtos, preços de ${new Date(l.atualizado).toLocaleDateString('pt-PT')}.`).join(' ');
+  // O número da versão é o nome da cópia guardada no telemóvel ("cesto-6")
+  window.caches?.keys().then((nomes) => {
+    const n = Math.max(0, ...nomes.map((x) => Number(x.match(/^cesto-(\d+)$/)?.[1] ?? 0)));
+    $('versao').textContent = n ? `Versão ${n}. Atualiza-se sozinha.` : '';
+  });
   $('janela-definicoes').showModal();
 };
 $('favorita').onchange = () => { modo = null; dados.definirFavorita($('favorita').value); };
@@ -272,4 +277,34 @@ desenhar();
 fetch('dados/precos.json').then((r) => r.json())
   .then((d) => { lojas = preparar(d); desenhar(); })
   .catch(() => avisoNoEcra('Não consegui abrir os preços. A lista funciona na mesma.'));
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch((e) => console.warn('Sem modo offline:', e.message));
+
+// ---------- Instalar ----------
+// Aberta no browser (e não como app), mostra um botão para instalar
+const comoApp = matchMedia('(display-mode: standalone)').matches;
+let convite = null; // o Chrome avisa quando está pronto para instalar
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); convite = e; });
+addEventListener('appinstalled', () => { $('instalar').hidden = true; });
+$('instalar').hidden = comoApp || !/Android/i.test(navigator.userAgent);
+$('botao-instalar').onclick = async () => {
+  if (convite) { const c = convite; convite = null; await c.prompt(); return; }
+  $('ajuda-instalar').hidden = false; // o Chrome não deixou: explicar como se faz à mão
+};
+
+// ---------- Atualizações ----------
+// A app procura uma versão nova sempre que se abre ou se volta a ela.
+// Quando a versão nova está pronta, recarrega sozinha.
+if ('serviceWorker' in navigator) {
+  const jaInstalada = Boolean(navigator.serviceWorker.controller);
+  const recarregar = () => {
+    // Não interromper quem está a meio de alguma coisa
+    if (document.querySelector('dialog[open]') || $('texto-juntar').value) setTimeout(recarregar, 2000);
+    else location.reload();
+  };
+  let pedido = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (jaInstalada && !pedido) { pedido = true; recarregar(); }
+  });
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((registo) => {
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) registo.update().catch(() => {}); });
+  }).catch((e) => console.warn('Sem modo offline:', e.message));
+}

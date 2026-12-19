@@ -15,6 +15,12 @@
   <script src="app.js" type="module"></script>
 </head>
 <body>
+  <!-- Só aparece no Android, quando a página está aberta no browser -->
+  <div id="instalar" hidden>
+    <button id="botao-instalar" class="principal" type="button">Instalar no telemóvel</button>
+    <p id="ajuda-instalar" hidden>Abre esta página no Chrome, toca nos três pontinhos (⋮) em cima à direita e escolhe "Adicionar ao ecrã principal". Se lá disser "Abrir Cesto", a app já está instalada.</p>
+  </div>
+
   <!-- ECRÃ 1: entrar na família (só aparece da primeira vez) -->
   <main id="ecra-entrar" hidden>
     <h1>Cesto</h1>
@@ -111,6 +117,7 @@
     </div>
     <label>Supermercado favorito <select id="favorita"></select></label>
     <p id="data-precos" class="pequeno"></p>
+    <p id="versao" class="pequeno"></p>
     <button class="discreto" data-fechar>Fechar</button>
   </dialog>
 
