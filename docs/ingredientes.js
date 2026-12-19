@@ -259,3 +259,38 @@ export function lerIngrediente(linha) {
   } else gramas = /q\.? ?b|a gosto|to taste|to serve|para servir|garnish|decorar/.test(t) ? Math.min(ing.peso, 10) : ing.peso;
   return { nome: ing.nome, gramas: Math.min(Math.round(gramas * 10) / 10, 5000) };
 }
+
+// ---------- Aumentar ou diminuir uma receita ----------
+const FRACOES = { '½': 0.5, '¼': 0.25, '¾': 0.75, '⅓': 1 / 3, '⅔': 2 / 3, '⅛': 0.125 };
+const POR_EXTENSO = { um: 1, uma: 1, dois: 2, duas: 2, 'três': 3, quatro: 4, cinco: 5, seis: 6, meio: 0.5, meia: 0.5 };
+
+// 0.5 -> "½", 1.5 -> "1 ½", 266.7 -> "265": números que se conseguem medir na cozinha
+function escrever(n, decimais) {
+  if (decimais) return (Math.round(n * 100) / 100).toLocaleString('pt-PT', { useGrouping: false });
+  if (n >= 100) return String(Math.round(n / 5) * 5);
+  if (n >= 10) return String(Math.round(n));
+  const quartos = Math.max(1, Math.round(n * 4));
+  const inteiro = Math.floor(quartos / 4);
+  return [inteiro || '', ['', '¼', '½', '¾'][quartos % 4]].filter((x) => x !== '').join(' ');
+}
+
+// "500 g de arroz" x 1,5 -> "750 g de arroz". Muda só a primeira quantidade da linha
+export function escalar(linha, fator) {
+  if (Math.abs(fator - 1) < 0.001) return linha;
+  // Tira as conversões inglesas entre parênteses, que deixavam de bater certo
+  let l = linha.replace(/\s*\([^)]*\b(pounds?|lbs?|ounces?|oz|cups?|pints?)\b[^)]*\)/gi, '');
+  const extenso = l.match(/^(um|uma|dois|duas|três|quatro|cinco|seis|meio|meia)(?=\s)/i);
+  if (extenso) return escrever(POR_EXTENSO[extenso[1].toLowerCase()] * fator) + l.slice(extenso[0].length);
+  const um = '(?:\\d+ +\\d+/\\d+|\\d+/\\d+|\\d+ ?[½¼¾⅓⅔⅛]|[½¼¾⅓⅔⅛]|\\d+(?:[.,]\\d+)?)';
+  const valor = (x) => {
+    const fr = x.match(/[½¼¾⅓⅔⅛]/);
+    if (fr) return (parseInt(x, 10) || 0) + FRACOES[fr[0]];
+    const m = x.match(/^(?:(\d+) +)?(\d+)\/(\d+)$/);
+    return m ? (Number(m[1]) || 0) + m[2] / m[3] : parseFloat(x.replace(',', '.'));
+  };
+  return l.replace(new RegExp(`(${um})(\\s*(?:-|–|a|ou|to)\\s*)?(${um})?(\\s*(?:kg|quilos?|l|lt|litros?|dl)\\b)?`), (tudo, a, liga, b, grande) => {
+    // "2-3 cenouras": aumentam os dois. "2 400g": o segundo número é o peso da lata, não se mexe
+    const fim = liga && b ? liga + escrever(valor(b) * fator, grande) : (liga ?? '') + (b ?? '');
+    return escrever(valor(a) * fator, grande) + fim + (grande ?? '');
+  });
+}

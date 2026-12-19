@@ -1,7 +1,7 @@
 // Testes do plano semanal: ler ingredientes, fazer as contas e respeitar os pedidos da família
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { lerIngrediente } from '../docs/ingredientes.js';
+import { escalar, lerIngrediente } from '../docs/ingredientes.js';
 import { preparar as prepararPrecos, quantas, custo, produtosDoItem } from '../docs/precos.js';
 import { PREFERENCIAS, filtrar, cabaz, gerar, trocar } from '../docs/plano.js';
 import { preparar } from '../recolha/preparar-receitas.js';
@@ -80,4 +80,13 @@ test('gera um plano sem repetir e troca uma refeição', () => {
   const nova = trocar(todas, plano.refeicoes, 0, prefs, lojas, plano.loja);
   assert.ok(nova && !plano.refeicoes.some((r) => r.link === nova.link));
   assert.equal(gerar(todas, { ...prefs, naoGosto: 'cebola' }, lojas), null);
+});
+
+test('aumenta as quantidades da receita', () => {
+  for (const [linha, fator, certo] of [
+    ['500 g de arroz', 1.5, '750 g de arroz'], ['1 cebola', 1.5, '1 ½ cebola'], ['½ copo de vinho', 2, '1 copo de vinho'],
+    ['1 1/2 colher de azeite', 2, '3 colher de azeite'], ['1,5 kg de batatas', 1.5, '2,25 kg de batatas'], ['2-3 cenouras', 2, '4-6 cenouras'],
+    ['Sal q.b.', 2, 'Sal q.b.'], ['uma lata de atum', 2, '2 lata de atum'], ['Manteiga 50g', 2, 'Manteiga 100g'],
+    ['1 kg (2 1/4 pounds) potatoes', 2, '2 kg potatoes'], ['2 x 400g cans beans', 1.5, '3 x 400g cans beans'],
+    ['1½ tsp salt', 2, '3 tsp salt'], ['300 g de frango', 1, '300 g de frango'], ['3 ovos', 0.5, '1 ½ ovos']]) assert.equal(escalar(linha, fator), certo);
 });

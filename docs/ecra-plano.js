@@ -6,7 +6,7 @@ import * as dados from './dados-familia.js';
 import { $, el, avisoNoEcra, peso } from './ecra.js';
 import { LOJAS, euros } from './precos.js';
 import { APARELHOS, EVITAR, PREFERENCIAS, cabaz, filtrar, gerar, trocar, lojaMaisBarata, precoDe } from './plano.js';
-import { semAcentos } from './ingredientes.js';
+import { escalar, semAcentos } from './ingredientes.js';
 
 const INGLESES = ['BBC Good Food', 'Food From Portugal'];
 let receitas = null;
@@ -129,12 +129,13 @@ function abrirPerguntas() {
     if (resultado.refeicoes.length < novas.refeicoes) avisoNoEcra(`Só encontrei ${resultado.refeicoes.length} refeições diferentes com estas respostas.`);
   };
   $('janela-plano').replaceChildren(form);
-  $('janela-plano').showModal();
+  if (!$('janela-plano').open) $('janela-plano').showModal();
   $('janela-plano').scrollTop = 0;
 }
 
 // ---------- Compras do plano: tirar o que já há em casa e juntar o resto ao cesto ----------
-function abrirCompras(lista, p, loja) {
+// umaReceita = verdadeiro quando as compras são só de uma receita, fora do plano
+function abrirCompras(lista, p, loja, umaReceita) {
   const { compras, despensa } = cabaz(lojas, loja, lista, p.pessoas);
   const caixa = ({ nome, gramas, preco }, marcado) => el('li', {},
     el('label', { className: 'compra' },
@@ -143,18 +144,31 @@ function abrirCompras(lista, p, loja) {
       el('span', { className: 'detalhe', textContent: peso(gramas) }),
       preco != null ? el('span', { className: 'preco', textContent: euros(preco) }) : null));
   const quantidades = new Map([...compras, ...despensa].map((c) => [c.nome, c.gramas]));
+  const precos = new Map(compras.map((c) => [c.nome, c.preco]));
+  const soma = el('p', { className: 'conta-compras' });
   const form = el('form', { className: 'perguntas' },
-    el('h2', { textContent: 'Compras do plano' }),
+    el('h2', { textContent: umaReceita ? `Compras: ${lista[0].titulo}` : 'Compras do plano' }),
+    umaReceita ? el('p', { className: 'pequeno', textContent: `Para ${p.pessoas} ${p.pessoas === 1 ? 'pessoa' : 'pessoas'}. Preços: ${nomeLoja(loja)}.` }) : null,
     el('p', { textContent: 'Tira o visto ao que já tens em casa.' }),
+    soma,
     el('ul', { className: 'lista' }, ...compras.sort((a, b) => a.nome.localeCompare(b.nome, 'pt')).map((c) => caixa(c, true))),
     despensa.length ? el('h3', { textContent: 'Da despensa: marca o que falta' }) : null,
     el('ul', { className: 'lista' }, ...despensa.map((c) => caixa(c, false))),
     el('div', { className: 'acoes' },
       botao('Cancelar', 'discreto', () => $('janela-plano').close()),
       el('button', { className: 'principal', textContent: 'Juntar ao cesto' })));
+  // O total muda conforme os vistos
+  const somar = () => {
+    const nomes = [...form.querySelectorAll('input:checked')].map((x) => x.value);
+    const total = nomes.reduce((s, n) => s + (precos.get(n) ?? 0), 0);
+    const sem = nomes.filter((n) => precos.get(n) == null).length; // o total não os inclui: avisar
+    soma.replaceChildren('Total a comprar: ', el('strong', { className: 'preco', textContent: euros(total) }), sem ? ` (${sem} sem preço)` : '');
+  };
+  form.onchange = somar;
+  somar();
   form.onsubmit = (e) => {
     e.preventDefault();
-    if (guardado().noCesto && !confirm('Estas compras já foram juntas ao cesto. Juntar outra vez?')) return;
+    if (!umaReceita && guardado().noCesto && !confirm('Estas compras já foram juntas ao cesto. Juntar outra vez?')) return;
     const nomes = [...form.querySelectorAll('input:checked')].map((x) => x.value);
     for (const nome of nomes) {
       // Já está na lista? Soma a quantidade em vez de repetir a linha
@@ -162,30 +176,35 @@ function abrirCompras(lista, p, loja) {
       if (!igual) dados.adicionar(nome, { gramas: quantidades.get(nome) });
       else if (igual.gramas) dados.alterar(igual.id, { gramas: Number(igual.gramas) + quantidades.get(nome) });
     }
-    guardar({ noCesto: true });
+    if (!umaReceita) guardar({ noCesto: true });
     $('janela-plano').close();
     avisoNoEcra(`${nomes.length} artigos no cesto.`);
   };
   $('janela-plano').replaceChildren(form);
-  $('janela-plano').showModal();
+  if (!$('janela-plano').open) $('janela-plano').showModal();
   $('janela-plano').scrollTop = 0;
 }
 
 // ---------- Uma receita: ingredientes, preço e link para o site ----------
-function abrirReceita(r) {
-  const p = prefs();
+function abrirReceita(r, pessoas = prefs().pessoas) {
+  const p = { ...prefs(), pessoas };
   const { loja, total } = lojaMaisBarata(lojas, [r], p);
+  const mudar = (n) => { const y = $('janela-plano').scrollTop; abrirReceita(r, n); $('janela-plano').scrollTop = y; };
   const noPlano = guardado().refeicoes?.includes(r.link);
   const janela = $('janela-plano');
   janela.replaceChildren(
     el('h2', { textContent: r.titulo }),
     el('p', { className: 'pequeno', textContent: [descricao(r), `receita para ${r.pessoas}${r.certo ? '' : ' (estimativa)'}`, ...r.aparelhos.map((a) => APARELHOS[a].toLowerCase())].join(', ') }),
-    el('p', {}, el('strong', { className: 'preco', textContent: euros(total) }),
-      ` para ${p.pessoas} ${p.pessoas === 1 ? 'pessoa' : 'pessoas'} (${nomeLoja(loja)}, embalagens inteiras)`),
+    el('div', { className: 'quantidade' },
+      el('button', { type: 'button', textContent: '−', ariaLabel: 'Menos uma pessoa', disabled: pessoas <= 1, onclick: () => mudar(pessoas - 1) }),
+      el('strong', { textContent: `${pessoas} ${pessoas === 1 ? 'pessoa' : 'pessoas'}` }),
+      el('button', { type: 'button', textContent: '+', ariaLabel: 'Mais uma pessoa', disabled: pessoas >= 50, onclick: () => mudar(pessoas + 1) })),
+    el('p', {}, el('strong', { className: 'preco', textContent: euros(total) }), ` de compras (${nomeLoja(loja)}, embalagens inteiras)`),
+    botao('Fazer lista de compras', 'principal', () => abrirCompras([r], p, loja, true)),
     el('ul', { className: 'ingredientes' }, ...r.ingredientes.map(([linha, nome]) =>
       // Nas receitas inglesas, o nome em português vem à frente
-      el('li', {}, INGLESES.includes(r.fonte) && nome ? el('strong', { textContent: `${nome}: ` }) : null, linha))),
-    el('a', { className: 'principal ligacao', href: r.link, target: '_blank', rel: 'noopener noreferrer', textContent: `Ver como se faz em ${r.fonte}` }),
+      el('li', {}, INGLESES.includes(r.fonte) && nome ? el('strong', { textContent: `${nome}: ` }) : null, escalar(linha, pessoas / r.pessoas)))),
+    el('a', { className: 'ligacao', href: r.link, target: '_blank', rel: 'noopener noreferrer', textContent: `Ver como se faz em ${r.fonte}` }),
     el('div', { className: 'acoes' },
       botao('Fechar', 'discreto', () => janela.close()),
       noPlano ? botao('Tirar do plano', '', () => {
@@ -198,7 +217,7 @@ function abrirReceita(r) {
         janela.close();
         avisoNoEcra('Ficou no plano.');
       })));
-  janela.showModal();
+  if (!janela.open) janela.showModal();
   janela.scrollTop = 0;
 }
 

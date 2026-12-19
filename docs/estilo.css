@@ -84,7 +84,8 @@ legend { padding: 0 0 6px; }
 .compra { display: flex; align-items: center; gap: 12px; min-height: 48px; width: 100%; cursor: pointer; }
 .compra .nome { flex: 1; min-width: 0; }
 .ingredientes { list-style: disc; padding-left: 20px; display: grid; gap: 4px; }
-.ligacao { display: grid; place-items: center; min-height: 48px; padding: 8px 14px; border-radius: 10px; text-decoration: none; text-align: center; }
+.conta-compras { position: sticky; top: -20px; background: var(--fundo); padding: 10px 0; z-index: 1; }
+.ligacao { border: 1px solid var(--linha); font-weight: 600; display: grid; place-items: center; min-height: 48px; padding: 8px 14px; border-radius: 10px; text-decoration: none; text-align: center; }
 
 /* Câmara */
 #abrir-camara { flex: none; width: 52px; padding: 0; display: grid; place-items: center; }
