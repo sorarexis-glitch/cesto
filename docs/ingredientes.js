@@ -20,16 +20,16 @@ coelho|coelho|coelho/rabbit|1200|carne
 carne picada|carne picada novilho;carne picada|carne picada/carne de vaca picada/novilho picado/(beef|lamb|pork|steak)? ?mince( beef)?/minced? (beef|meat|lamb|pork)/ground beef|400|carne
 hambúrguer|hambúrguer bovino;hambúrguer|hamburgue?r(es)?/burgers?|120|carne
 bife de vaca|bifes novilho;bife novilho|bifes?( de vaca| de novilho| da vazia)?/bifinhos( de vaca)?/(sirloin|rump|fillet)? ?steaks?/lombo de (vaca|novilho)|150|carne
-carne para estufar|novilho estufar;vitela estufar;jardineira novilho|carne (de vaca|de novilho|para estufar|para guisar)/novilho/vaca/vitela/acem/chambao/(stewing|braising)? ?(beef|veal)( shin| brisket)?|500|carne
+carne para estufar|novilho estufar;vitela estufar;jardineira novilho|fraldinha/alcatra/costela de vaca/short ribs?/carne em tiras/bochechas de vaca/beef cheeks?/carne (de vaca|de novilho|para estufar|para guisar)/novilho/vaca/vitela/acem/chambao/(stewing|braising)? ?(beef|veal)( shin| brisket)?|500|carne
 borrego|borrego|borrego/cabrito/costeletas de borrego/lamb( shoulder| leg| chops?)?|500|carne
-lombo de porco|lombo porco|lombos? de porco/lombinhos? de porco/pork (loin|tenderloin|fillet)|600|carne porco
+lombo de porco|lombo porco|file mignon suino/pork fillet/lombos? de porco/lombinhos? de porco/pork (loin|tenderloin|fillet)|600|carne porco
 costeletas de porco|costeletas porco|costeletas?( de porco)?/pork chops?|150|carne porco
 entrecosto|entrecosto porco|entrecosto/piano de porco/pork ribs?/(spare)?ribs|800|carne porco
 carne de porco|bifanas porco|carne de porco/febras/bifanas/entremeadas?/cachaco/rojoes/toucinho/barriga de porco/porco/pork( shoulder| belly)?|500|carne porco
 bacon|bacon fatiado|bacon/toucinho fumado/pancetta/lardons|20|carne porco
 presunto|presunto fatiado|presunto/prosciutto/parma ham/serrano ham|15|carne porco
 fiambre|fiambre fatiado|fiambre/ham|20|carne porco
-chouriço|chouriço carne|chourico( de carne)?/chouricos?/chorizo/linguica|150|carne porco
+chouriço|chouriço carne|linguicas?/chouricao/chourica( fumada)?/salpicao/chourico( de carne)?/chouricos?/chorizo/linguica|150|carne porco
 morcela|morcela|morcela|150|carne porco
 farinheira|farinheira|farinheira|180|carne porco
 alheira|alheira|alheiras?|180|carne
@@ -57,9 +57,9 @@ bebida vegetal|bebida aveia|bebida (vegetal|de aveia|de amendoa|de soja)/(almond
 natas|natas culinária|natas?( frescas| de bater| para bater| para culinaria| light)?/(single |double |heavy |whipping |soured |sour )?cream/creme fraiche|200|leite
 manteiga|manteiga com sal|manteiga( sem sal| com sal)?/margarin[ae]/banha/(unsalted |salted )?butter|10|leite
 molho bechamel|molho bechamel|(molho )?bechamel( sauce)?|200|leite gluten
-queijo ralado|queijo ralado|queijo( ralado| flamengo| para gratinar)?/queijo mozz?arela ralado/(grated )?(cheddar|gruyere|cheese)|30|leite
+queijo ralado|queijo ralado|queijo cheddar( ralado)?/gouda/queijo( ralado| flamengo| para gratinar)?/queijo mozz?arela ralado/(grated )?(cheddar|gruyere|cheese)|30|leite
 queijo mozzarella|queijo mozzarella|mozz?arell?a/queijo mozz?arell?a/bolas? de mozz?arella|125|leite
-queijo parmesão|queijo parmigiano ralado;queijo parmesão|parmesao( ralado)?/queijo parmesao/parmesan|30|leite
+queijo parmesão|queijo parmigiano ralado;queijo parmesão|(queijo )?pecorino( romano)?/parmigiano( reggiano| regiano)?/parmesao( ralado)?/queijo parmesao/parmesan|30|leite
 queijo feta|queijo feta|feta/queijo feta|200|leite
 queijo creme|queijo creme|queijo[- ]creme/cream cheese/mascarpone/philadelphia/queijo para barrar|150|leite
 requeijão|requeijão|requeijao/ricotta|200|leite
@@ -70,7 +70,7 @@ arroz|arroz agulha|arroz( agulha| cozido| integral| selvagem| vaporizado)?/(long
 arroz carolino|arroz carolino|arroz carolino/arroz arborio/arroz para risoto/(risotto|arborio|paella) rice|75|
 arroz basmati|arroz basmati|(arroz )?basmati( rice)?|75|
 esparguete|massa esparguete|esparguete/(massa )?(spaghetti|linguine|tagliatelle|fettucc?ine)/talharim|80|gluten
-massa|massa espirais;massa penne|massas?( penne| fusilli| espirais| curta| cotovelos?| cotovelinhos| macarrao)?/macarrao/macarronete/penne/fusilli/espirais/pasta( shapes)?/macaroni/rigatoni/farfalle/orzo/pevide|80|gluten
+massa|massa espirais;massa penne|gnocchi/risoni/massas?( penne| fusilli| espirais| curta| cotovelos?| cotovelinhos| macarrao)?/macarrao/macarronete/penne/fusilli/espirais/pasta( shapes)?/macaroni/rigatoni/farfalle/orzo/pevide|80|gluten
 massa para lasanha|massa lasanha|(folhas|placas|massa) (de|para) lasanha/lasagne sheets?/canelones|20|gluten
 noodles|noodles|noodles?/massa chinesa/(egg |rice )?noodles/massa de arroz|60|gluten
 cuscuz|couscous|cuscuz/cuscus/couscous|60|gluten
@@ -81,7 +81,7 @@ pão|pão forma|pao( de forma| alentejano| rustico| integral| duro| caseiro| do 
 pão ralado|pão ralado|pao ralado/(panko )?breadcrumbs/panko|30|gluten
 tortilhas|tortilhas trigo|tortil?l?has?/wraps?/(flour |corn )?tortillas?|40|gluten
 broa|broa milho|broa( de milho)?|300|gluten
-farinha de trigo|farinha trigo|farinha( de trigo)?( sem fermento| com fermento)?/(plain |self-raising |all-purpose )?flour|15|gluten despensa
+farinha de trigo|farinha trigo|far\. trigo/farinha( de trigo)?( sem fermento| com fermento)?/(plain |self-raising |all-purpose )?flour|15|gluten despensa
 farinha de milho|farinha milho|farinha de milho/polenta/cornmeal|100|
 amido de milho|amido milho|amido de milho/maizena/farinha maizena/corn ?flour/cornstarch|8|despensa
 aveia|flocos aveia|(flocos de )?aveia/farinha de aveia/(rolled |porridge )?oats|40|gluten
@@ -101,14 +101,14 @@ concentrado de tomate|concentrado tomate|concentrado de tomate/tomato (puree|pas
 tomate seco|tomate seco|tomates? secos?/sun-?dried tomato(es)?|10|
 cenoura|cenoura|cenouras?( raladas?| grandes?| medias?| pequenas?)?/carrots?|90|
 rebentos de soja|rebentos soja|rebentos de soja/bean ?sprouts|100|
-pimento|pimento|pimentos?( vermelhos?| verdes?| amarelos?)?/pimentoes/(red |green |yellow |mixed )?(bell )?peppers?|170|
+pimento|pimento|capsicum/pimentos?( vermelhos?| verdes?| amarelos?)?/pimentoes/(red |green |yellow |mixed )?(bell )?peppers?|170|
 curgete|curgete|c[ou]+rgetes?/courgettes?/zucchinis?|250|
 beringela|beringela|beringelas?/aubergines?/eggplants?|300|
 abóbora|abóbora|aboboras?( menina| manteiga| hokkaido)?/(butternut )?(squash|pumpkin)|500|
 espinafres|espinafres|espinafres?( frescos| congelados)?/(baby )?spinach|200|
 brócolos|brócolos|bro[ck][ou]los?/(tenderstem )?broccoli|350|
 couve-flor|couve flor|couve[- ]flor/cauliflower( rice)?|700|
-couve|couve lombarda|couves?( lombarda| coracao| portuguesa| galega| branca| roxa| chinesa| de bruxelas)?/repolho/caldo verde/grelos/nabicas/(savoy |red |white |chinese )?cabbage/(curly )?kale/pak choi/brussels sprouts|400|
+couve|couve lombarda|(1 )?bok choy/couves?( lombarda| coracao| portuguesa| galega| branca| roxa| chinesa| de bruxelas)?/repolho/caldo verde/grelos/nabicas/(savoy |red |white |chinese )?cabbage/(curly )?kale/pak choi/brussels sprouts|400|
 alface|alface|alfaces?( iceberg| romana)?/(little gem |iceberg )?lettuce/salada mista/mistura de alfaces/mixed leaves|300|
 rúcula|rúcula|rucula/rocket|80|
 agrião|agrião|agrio?(es|ao)/agrioes/watercress|100|
@@ -122,7 +122,7 @@ feijão-verde|feijão verde|feijao[- ]verde/vagens/(green |french |runner )beans
 ervilhas|ervilhas|ervilhas?( congeladas| tortas)?/(frozen |sugar ?snap )?peas/mangetout|150|
 favas|favas|favas/broad beans|150|
 milho|milho doce lata|milho( doce| cozido)?/(macarocas?|latas?) de milho/sweet ?corn/corn( cobs?)?|140|
-cogumelos|cogumelos|cogumelos?( frescos| laminados| paris| marron| shiitake| portobello| brancos)?/(button |chestnut |portobello |shiitake )?mushrooms?|15|
+cogumelos|cogumelos|champignons?/cogumelos?( frescos| laminados| paris| marron| shiitake| portobello| brancos)?/(button |chestnut |portobello |shiitake )?mushrooms?|15|
 feijão|feijão cozido|feijo?(es|ao)( branco| vermelho| encarnado| preto| manteiga| frade| catarino| cozido)*/feijoes/(kidney |black |white |cannellini |butter |haricot |pinto |mixed |borlotti )beans/beans|200|
 grão-de-bico|grão bico cozido|grao([- ]de[- ]bico)?( cozido)?/chick-?peas?|200|
 lentilhas|lentilhas|lentilhas?( vermelhas| verdes| cozidas)?/(red |green |puy )?lentils|70|
@@ -142,18 +142,23 @@ romã|romã|roma|300|
 kiwi|kiwi|kiwis?|80|
 pêssego|pêssego|pessegos?/peach(es)?|150|
 uvas|uva|uvas/grapes/passas( de uva)?/uvas passas/sultanas/raisins|100|
-coentros|coentros|coentros?( frescos| picados)?/(fresh )?coriander|25|
+coentros|coentros|cilantro/coentros?( frescos| picados)?/(fresh )?coriander|25|
 salsa|salsa|salsa( fresca| picada)?/(flat-leaf )?parsley|25|
 hortelã|hortelã|hortela/(fresh )?mint|25|
 manjericão|manjericão|manjericao/(folhas de )?manjericao( fresco)?/basil|25|
 gengibre|gengibre|gengibre( fresco| ralado)?/(fresh )?ginger|15|
-malagueta|malagueta|malaguetas?/piri[- ]?piri/(red |green )?chill?i(es)?|5|despensa
+malagueta|malagueta|jalapenos?/pimentas? de cheiro/pimenta dedo de moca/malaguetas?/piri[- ]?piri/(red |green )?chill?i(es)?|5|despensa
 caldo|caldo galinha|caldos?( de (carne|galinha|legumes|peixe|marisco))?/cubos? de caldo( de [a-z]+)?/(hot )?(chicken|beef|vegetable|fish|lamb) (stock|broth)( cubes?)?/stock( cube)?|10|despensa
 vinho branco|vinho branco|vinho branco/(dry )?white wine|150|
 vinho tinto|vinho tinto|vinho tinto/vinho/red wine|150|
 vinho do Porto|vinho porto|vinho do porto/vinho da madeira/port( wine)?/sherry|50|
 cerveja|cerveja|cervejas?( preta)?/beer/ale|330|gluten
 brandy|brandy|brandy/aguardente/conhaque/whisky|30|despensa
+chocolate|chocolate culinária|(chocolate|cacau)( preto| meio amargo| amargo| em po| de leite)*/(pepitas?|gotas) de chocolate/(dark |milk |semi-sweet )?chocolate( chips)?/(dutch-processed |unsweetened )*cocoa( powder)?|30|leite
+leite condensado|leite condensado|leite condensado/condensed milk|370|leite
+gorgonzola|queijo gorgonzola;queijo azul|(queijo )?gorgonzola/(queijo )?roquefort/blue cheese|150|leite
+pistácios|pistácio|pistacios?/pistachios?|30|frutos
+molho barbecue|molho barbecue|molho (barbecue|bbq)/bbq sauce|30|
 mel|mel|mel/honey/maple syrup|15|
 maionese|maionese|maionese/mayonnaise/mayo|15|ovo
 ketchup|ketchup|ketchup|15|
@@ -237,7 +242,7 @@ function reconhecer(texto) {
 // Devolve null quando não reconhece o ingrediente.
 export function lerIngrediente(linha) {
   let t = semAcentos(linha.replace(/(\d)?([½¼¾⅓⅔⅛])/g, (_, n, f) => `${n ? n + ' ' : ''}${f.normalize('NFKC').replace('⁄', '/')}`))
-    .replace(/\s+/g, ' ').replace(/^(cerca de|about|aprox\.?|approx\.?|sumo de|raspa de|juice of|juice|zest of|zest|sumo e raspa de) /, '').trim();
+    .replace(/–/g, '-').replace(/\s+/g, ' ').replace(/^(cerca de|about|aprox\.?|approx\.?|sumo de|raspa de|juice of|juice|zest of|zest|sumo e raspa de) /, '').trim();
   // Primeiro a parte principal; só depois o que vem entre parênteses ou depois da vírgula
   const ing = reconhecer(t.split(/[,(;]| ou | or | para | plus | mais /)[0]) ?? reconhecer(t);
   if (!ing) return null;
@@ -292,5 +297,7 @@ export function escalar(linha, fator) {
     // "2-3 cenouras": aumentam os dois. "2 400g": o segundo número é o peso da lata, não se mexe
     const fim = liga && b ? liga + escrever(valor(b) * fator, grande) : (liga ?? '') + (b ?? '');
     return escrever(valor(a) * fator, grande) + fim + (grande ?? '');
-  });
+  }).replace(/([\d¼½¾][^(]*\()(\d+(?:[.,]\d+)?)(\s*(?:g|gr|gramas|ml)\))/i, (tudo, antes, n, g) =>
+    // "½ cup (114g)": o peso entre parênteses também muda. Nas latas e pacotes é o peso de cada um, fica igual
+    /\b(latas?|cans?|tins?|pacotes?|embalage(m|ns)|frascos?|jars?)\b/i.test(l) ? tudo : antes + escrever(valor(n) * fator) + g);
 }

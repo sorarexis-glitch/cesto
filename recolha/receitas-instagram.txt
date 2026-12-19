@@ -1,0 +1,370 @@
+# RECEITAS GUARDADAS DO INSTAGRAM
+# Só o título, os ingredientes e o código da publicação. O modo de fazer vê-se na publicação.
+# codigo | título | pessoas | aparelhos | ingredientes separados por ;
+# Sem ingredientes = a descrição não os diz. Para tirar uma receita da app, apaga a linha dela.
+DgBPliRiYrH | Cobbler de chocolate | 8 | forno | ½ cup (114g) unsalted butter; ½ cup (106g) dark brown sugar, packed; 1½ cups (188g) all-purpose flour; 2 tsp (10g) baking powder; Pinch of salt; ⅓ cup (67g) granulated sugar; ½ cup (50g) Dutch-processed cocoa powder; 1 cup (236ml) milk; 1 tbsp (20g) vanilla paste; 1 cup (170g) semi-sweet chocolate chips; 2 cups (402g) granulated sugar; ¾ cup (80g) Dutch-processed cocoa powder; 1½ cups (354ml) hot brewed coffee
+Dfh5tj4Nu4F | Bolinhos de ananás | 4 | forno | 150g açúcar; 4 rodelas de ananás; 70g manteiga; 100g açúcar; 1 ovo; 110g farinha; fermento em pó; 50g leite; 30g calda de ananás; Acúcar amarelo para polvilhar
+DesRd9yp1OT | Frango frito crocante com molho de queijo azul | 6 |  | 2kg de frango (coxa, coxas de frango e peito), sal e pimenta moída na hora; 4 chávenas de farinha de trigo; 2 colheres (sopa) de cebola em pó; 2 colheres (sopa) de páprica defumada; 2 colheres (chá) de orégano, sal; 1 chávena de farinha de trigo; 4 ovos; 2 chávenas de água com gás bem gelada; 2 colheres (chá) de fermento, pimenta; 300g de gorgonzola amassado; 2 potes de iogurte natural; 2 colheres (sopa) de vinagre, pimenta
+DeZxNxLM8UA | Arroz de feijão preto com ovos estrelados | 1 |  | 1 Colher de sopa de azeite; Meia cebola pequena picada; 1 Dente de alho ralado; Polpa de tomate; Puré de tomate; 1 lata de feijão preto; 70g Arroz carolino; Água; 2 ovos; Salsa
+DeKB3pCtybj | Pizza fácil de liquidificador | 6 | forno | 3 ovos; 1 chávena de leite; ½ chávena de óleo; 2 chávenas de farinha de trigo; ½ colher de chá de sal; 1 colher de sopa de fermento em pó; molho de tomate q.b.; fiambre; queijo mozzarella; ovo cozido; cebola; orégãos q.b.
+Dd1kBs7ouWq | Croquetes à carbonara | 4 |  | 300 ml de leite; 35 g de manteiga; 35 g de farinha de trigo; 200 g de guanciale ou bacon; 60 g de queijo pecorino ralado; 3 gemas; pimenta q.b.; 2 ovos para panar; pão ralado q.b.; óleo para fritar q.b.
+DeKYyL_iUkR | Broa recheada com enchidos | 6 | forno | 1 broa de milho grande 450-500 g; 300g Misto de Enchidos; 1 cebola; 2 dentes de alho; 2 c. sopa azeite; 200ml natas; 1 c. sopa mostarda; Salsa picada q.b.; 80g Queijo São Jorge DOP 7M ralado; Queijo Azeitão DOP Seleção; Merendeira de Ovelha Amanteigada; Queijo de Cabra Curado; Queijo São Jorge DOP 7M ralado; Presunto Lascas Pata Preta 24M; Salpicão Paio; Tapas Lombo Cachaço em Vinha d’Alhos
+Dd2PzfNuUMo | Frango com molho de limão, vinho branco e alcaparras | 4 |  | 2 tbsp olive oil; 2 tbsp butter, divided; 4 boneless, skinless chicken breasts (or 6 chicken thighs); ½ cup all-purpose flour; 1 tsp kosher salt; ½ tsp black pepper; 2 shallots, finely diced; 3 garlic cloves, minced; ½ cup dry white wine; 1 cup chicken broth; zest of 1 lemon; juice of 1 lemon; 2 tbsp capers, drained; ½ cup heavy cream; chopped parsley, optional
+DcJoSk2IWv8 | Bife com batatas fritas e molho de pimenta | 2 |  | 200g per person Fillet steak; 2 cloves Garlic; Thyme; Butter; 85ml Brandy; 1, finely diced Shallot; 185ml Beef stock; 125ml Double cream; Dijon mustard (tsp); Pepper; Salt; Batatas para fritar; Flakey salt
+Dc1iR8UqOKj | Pangrattato, pão ralado crocante | 8 |  | 400 g de pão; 6 colheres de sopa de azeite; 4 dentes de alho; 1 colher de chá de orégãos; 1 colher de chá de coentros; 1 colher de chá de manjericão; 1 colher de chá de flocos de chili; 2 colheres de chá de sal; 1 colher de chá de pimenta
+DcgtYVdzFkr | Pho de galinha na panela de pressão | 6 |  | 1 whole chicken (~4-5 lb, I used an air chilled chicken ); 1 yellow onion, quartered; 1 small ginger root, sliced in half; 1-2 tsp sea salt; 5-10 small pieces of rock sugar (watch video, measured with my heart ); 1/2 tsp mushroom powder (optional); 3 star anise; 5 cloves; 1 cinnamon stick; 1/2 tsp fennel seeds; 1/2 tsp coriander seeds; 1 BLACK cardamom (optional); Green scallions; Bean sprouts; Lime juice; Thai chili peppers; Noodle of choice (I use rice or kelp noodles)
+DbOCFeWRFqA | Frango assado de Thomas Keller | 4 | forno | 1 4-5 lb chicken; 1.75L cold water; 250g ice (~1 cup); 1/3 cup kosher salt + more to taste; 2 tbsp granulated sugar; 2 bay leaves; 2 sprigs rosemary; 1 tsp whole black peppercorns; 1/2 lemon; 1/4 lb + 1 tbsp butter; 7-8 sprigs thyme; 1 large carrot; 2 Yukon gold potatoes; 1 large leek; 1 shallot; 100mL white wine; 1L chicken stock (no salt added); Freshly cracked black pepper (to taste)
+DbyifwRCXb- | Pizza de longa fermentação | 6 | forno | 200 g de farinha de trigo; 200 ml de água; 2 g de fermento; 2 g de mel (pode substituir por 2 g de açúcar); 800 g de farinha de trigo; 400 ml de água gelada; 18 g de sal
+DcBz4fiCE9E | Arroz de entrecosto | 3 |  | 500 g de entrecosto em pedaços; 1 cebola picada; 2 dentes de alho; 1 folha de louro; 1/2 chouriço; 2 colheres de sopa de polpa de tomate (ou 1 tomate bem maduro picado); 1 copo de vinho branco; 250 g de arroz carolino; Azeite q.b.; 2x a medida do arroz Água quente; Sal, pimenta, pimentão-doce q.b.; Salsa ou coentros frescos (opcional)
+DblinM-tkQb | Almôndegas de frango com caril | 4 |  | 500 g de peito de frango (ou coxa sem pele nem osso; 2 Colheres de sopa de pão ralado; Leite (q.b.); Sal; Pimenta; Coentros secos; Cominhos em pó; Paprika; Caril em pó; Cebola em pó; Alho em pó; 1 colher de sopa de maionese; 1 cebola roxa; 2 dentes de alho; 1 pedaço de gengibre fresco; Azeite; 1 lata de tomate triturado; 1 lata de leite de coco
+Da-3RpARvrZ | Feijão perfeito com tempero rancheiro | 8 |  | 1 kg de feijão-carioca; 1 tomate maduro; 1 batata; 1 cebola; 1 folha de louro; 1/2 cebola; 5 dentes de alho; 50 g de bacon; 1 colher de café de louro; 1 colher de café de cominho; 1 colher de chá de colorau; Sal e pimenta a gosto
+Da5qTqSip6G | Molho para burger em bolo do caco | 4 |  | 60 g de mostarda); 90 g de maionese (ou skyr/iogurte magro); 40 g de Ketchup; 10 g de Worcestershire sauce (molho inglês); 30 g de água dos pickles; 4 g de alho em pó; 2 g de sal; 2 g de pimenta preta; 4 g de pimenta doce (colorau / paprika)
+DZVOEPTsJaU | Batatas hasselback com queijo e fiambre | 4 | forno | 4 medium baking potatoes; 4 tbsp oil; 1/2 tsp pepper; 1 tsp mixed herbs; 1 tsp paprika; 1 tsp parsley; 1 tsp garlic powder; salt to taste; cheddar cheese; cooked ham
+DaSt9Sciqti | Rissóis de carne com molho ajvar | 6 |  | 1 pimento vermelho grande assado; 1 dente de alho; Fio de azeite; Pimentão doce fumado; Vinagre; Sal; Pimenta; 160 g Farinha; 250 g Leite; 20 g Manteiga; Raspas de limão; 600 g carne de vaca picada; 1 cebola grande picada; 1 c. sopa mostarda; 2 c. sopa molho inglês; 1 c. sopa pimentão doce; Noz-moscada; 2 c. chá farinha; 200–300 ml vinho branco; Água; Folhas de louro; Salsa picada; Farinha; Ovo; Pão ralado; Óleo Fula Original
+DXd4O-1D-ui | Oyakodon, frango com ovo sobre arroz | 1 |  | 100 g de coxa de frango; ¼ cebola; 2 ovos; 1 taça de arroz cozido; 50 ml de água; 1 colher de sopa de molho de soja; 1 colher de sopa de saké; 1 colher de sopa de mirin; 2 colheres de chá de açúcar; 1 colher de chá de caldo dashi em pó
+DYe_j2Kurmq | Pastéis de nata | 8 | forno | 300g de massa folhada; 200g de nata (35% de gordura); 250g de leite; 30g de amido de milho; 200g de açúcar; 7 gemas; 1 pitada de canela; Raspas de 1/2 limão
+DZFw9wTNqp- | Noodles de cebolinho com frango e mel | 2 |  | 6 hastes de cebolinho; 30 g de óleo de abacate; 1 colher de sopa de molho de soja; 2 colheres de sopa de molho de soja escuro; 1 colher de sopa de vinagre preto; 30 g de mel; 400 g de noodles; 400 g de carne picada de frango; 1 colher de chá de óleo; 1 dente de alho; 1 colher de sopa de vinho de arroz; 200 g de brócolos chineses ou pak choi; 2 gemas (opcional)
+DW3kqlCgmBk | Gnocchi cremoso com frango e bacon | 4 |  | 6 rashes of bacon; 1 onion; 400g chicken breast; 1 tsp each of garlic/paprika/Italian herbs; 500g gnocchi; 300ml hot ham stock; 200ml single cream; 75g red leister cheese; Chives
+DZhFWwJNx97 | Massa cremosa com salsicha fresca e limão | 4 |  | 5 salsichas frescas; ½ cebola roxa; 1 ½ dentes de alho; 400 ml de natas; 250 ml de água; 275 g de massa; 90 g de queijo creme; raspa de limão q.b.; 4 colheres de sopa de sumo de limão; ervas da Provença q.b.; pimentão-doce q.b.; 1 pitada de curcuma; alho em pó q.b.; sal q.b.; pimenta q.b.
+DZnBPNLheAY | Pão de alho com coração de frango | 4 |  | 500g de coração de frango; 1 limão; 1 dose de cachaça; 2 dentes de alho; Pitada de páprica; 20ml de molho de soja; Sal; pimenta; Pão de Alho Picante Santa Massa; 200g de mozzarella
+DWeiVBGguDb | Lulas ao alhinho | 4 |  | Batatas (a gosto, cortadas ou inteiras); 2 dentes de alho esmagados; 1 folha de louro; 500 g a 800 g, conforme o número de pessoas Lulas limpas; Sal q.b.; Pimenta preta q.b.; Azeite (quantidade generosa para fritar); Raspa de 1 limão; 1 colher de chá de pimentão doce; 7–8 dentes de alho laminados; Piripiri (umas gotas) ou molho piripiri a gosto; Coentros ou salsa picada (para finalizar)
+DU1b-rMkqN2 | Petit gâteau de doce de leite | 2 | forno | ½ cup dulce de leche; 4 tbsp unsalted butter, melted; 1 egg; 1 egg yolk; ½ tsp vanilla extract; ¼ cup flour (I used gluten-free); Pinch of salt
+DXb5xnVEVZO | Focaccia à pizza | 6 | forno | 500g de farinha de trigo; 450ml de água; 1 colher de sopa de mel; 2 colheres de sopa de azeite de oliva; 1/2 colher de sobremesa de sal; 8g de fermento
+DWE5ehGCXNH | Hambúrgueres de atum com molho tártaro | 4 |  | 2 ovos; 4 colheres de sopa de maionese; 2 colheres de chá de mostarda de Dijon; 1 limão; 1 colher de sopa de tempero cajun; 3 latas de atum; ½ chávena de pão ralado; ½ chávena de salsa; 1 colher de sopa de picles; 1 colher de chá de alcaparras; 1 dente de alho; sal q.b.; pimenta q.b.
+DVTOmFIjHe4 | Tronquinhos de chocolate sem forno | 8 |  | 1 chávena de leite em pó; 1 chávena de bolacha triturada; 2 colheres de sopa de natas; ½ chávena de leite condensado; chocolate preto para cobrir
+DOwpr9ODhAd | Hambúrguer com cebola, picles e molho especial | 2 |  | 3 colheres de sopa de maionese; 1 colher de sopa cheia de ketchup; 1 colher de sopa rasa de mostarda; 2 colheres de sopa de picles picadinho; 2 colheres de sopa da água do picles; 1 colher de chá de páprica (usei a defumada); 1/2 cebola picadinha; 5 folhas de alface americana picadas; 360g de carne (dividi em 4 porções de 90g e temperei com sal e pimenta); 8 fatias de queijo cheddar; 2 pães de hambúrguer com gergelim (selei na manteiga)
+DT0JsZfjkD3 | Frango adobo desfiado | 4 |  | 900 g de coxas de frango com osso e sem pele; 32 g de alho ralado ou esmagado; 6 g de pimenta dedo de moça sem sementes; 3 g de folha de louro; 1/4 chávena (60g) molho de soja; 1/4 chávena (60g) vinagre de arroz; 2 colheres de sopa (30g) mel; 1/2 chávena (120g) água; 1 colher de sopa (10g) amido de milho; 1/4 chávena (50g) maionese light; 1 colher de sopa (15g) molho de pimenta (sriracha ou outro de sua preferência); 1 colher de chá (5g) mostarda amarela; 4 chávenas (600g) arroz branco cozido
+DS2nTZFCcXw | Mexilhões tigre | 4 |  | 100g white wine (for opening the mussels); 50g butter; 50g flour; 500g whole milk; 70g liquid from cooking the mussels; 70g prawns; 150g mussel meat (from 750g of mussels with shells); 13g anchovies; A bunch of chopped parsley; Salt to taste (at the very end, since the mussels and anchovies already bring plenty of salt)
+DOgrTepAnak | Frango da Guia | 3 |  | 1 frango inteiro pequenino; 100 ml de vinho branco; 50 ml de azeite extra virgem; 1 folha de louro; 1 piri-piri pequeno (ou a gosto); 1 colher de sopa de pimentão doce (páprica); Sal grosso q.b.; 4 dentes de alho picados
+DS2f5yegMyk | Entrecosto barbecue com puré de batata e queijo | 3 |  | 1 cenoura; 1 cebola; 1 aipo (salsão) ou alho poró; 2 dente de alho; ervas frescas (salsa, cebolinha, tomilho..); pimenta em gãos; 2 L de água; 1 entrecosto; 320 ml de caldo de legumes (ou quanto bastar, se precisar ir adicionando pra não secar.. fica de olho); 180g de molho barbecue; 30 ml de molho de soja (bem pouco, cuidado pra não salgar); 1 colher de sopa de mel; sal; pimenta; 500g de batata asterix (mas pode usar inglesa tbm); 200g natas ou nata; 60g de manteiga; 250g de queijo mozzarella ralado
+DS0k6Z-kcWh | Bolo de laranja | 8 | forno | 1 whole orange; 1 1/4 cups sugar; 3 eggs; 1 tbsp vanilla extract; 2 cups flour; 1/2 cup olive oil; 2 tsp baking powder; 1/2 cup full fat plain yogurt
+DSVS7VCDN_H | Pá de porco com molho Madeira | 8 | forno | 1 pá de porco (aprox. 2,5 kg); Azeite q.b.; 6–8 dentes de alho picados ou esmagados; 3–4 folhas de louro; Sal q.b.; Pimenta-preta q.b.; 2–3 colheres de sopa de mostarda; 2 colheres de sopa de massa de pimentão caseira; Vinho branco q.b. (em boa quantidade); 2 cebolas médias; 2 cenouras; 4 dentes de alho; Louro; Tomilho; Alecrim; 1 cabeça de alho inteira; Banha q.b. (para selar); Água q.b. (para cobrir parcialmente); 2 estrelas de anis; 1 colher de sopa de açúcar amarelo; 200ml Vinho da Madeira; 1 colher de chá de mostarda dijon; Sumo de laranja q.b.; 1 ramo de alecrim; Farinha q.b.; Manteiga q.b.
+DSS0N94DPyJ | Sonhos de abóbora | 10 |  | 700 g de abóbora cozida e escorrida; 500 g (ou mais se necessário) de farinha 55 (mais leve e fina); 3 ovos; 100 g de açúcar amarelo; 8 g de fermento seco ou 2 colher de chá de fermento em pó instantâneo; Raspa e sumo de 1 laranja; 60 ml de água ardente; 60 ml de vinho do porto; Açúcar e canela para finalizar
+DSQTOfzjF8L | Bolo-rei de enchidos | 10 | forno | 135 g farinha de força; 18 g fermento padeiro fresco (ou 6 g fermento seco); 48 ml água morna; 360 g farinha de força; 40 g açúcar; 80 g manteiga; 3 ovos grandes; 10 g sal; 50 g de azeitonas; Raspa de 1 laranja; Raspa de 1 limão; 10 ml vinho do Porto; 10 ml brandy; 10 ml licor português; 20 ml água-ardente; 100 g chouriço picado; 100 g salpicão; 100 g bacon em cubos; 100 g morcela ou chouriço preto
+DPMVRoeif7L | Risoto de parmesão | 2 |  | 2 Tbsp Butter (30g) Divided; 1 Tbsp Shallot or Onion (20g) Mince; 1 Clove Garlic Mince; 1 Cup Short Grain Rice (200g) Arborio/Carnaroli; 2 Tbsp White Wine (30g); 1 qt Chicken Stock (1L) Divided; ⅓ c Parmesan* (40g) Freshly Grated; Salt To Taste; Pepper To Taste
+DP_r2t0juG3 | Hot pockets de cheeseburger com bacon | 10 |  | 500g Self Rising Flour; 0% Fat Greek Yogurt (520g); 1 Tbsp Garlic Salt (15g); 1 Tbsp Italian Seasoning (8g); 30oz Lean Ground Beef (96/4) (850g); 0.5 Tbsp Garlic Salt (7g); 0.5 Tbsp Smoked Paprika(4g); 0.5 Tbsp Onion Powder (4g); 1 Cup Diced White Onions (150g); 2 Tbsps Minced Pickles (25g); 1 Tbsp Ketchup (15g); 1 Tbsp Yellow Mustard (15g); 2 Tbsps Light Mayo (30g); 1 Cup Fat Free Cheddar Cheese (112g); 5 Center Cut Bacon Strips (Cooked) (75g); 2.5 Cups Fat Free Mozzarella (280g)
+DNytSbEUia5 | Pão de queijo | 6 | forno | 300 g de Tapioca; 1 ovo; 2 colher de requeijão ( 60 g ); 140 g queijo meia cura; 100 g parmesão; 10 g de pecorino o ( 2 g de sal )
+DRNQOd6jJtu | Milho frito da Madeira | 4 |  | 250 g de farinha de milho; 500ml de água; 2 dentes de alho picados; 1 cebola picada; 1 colher de sopa de manteiga ou banha; Azeite; Coentros; Sal e pimenta q.b.
+DQhG1h2Dkdj | Frico, tarte italiana de batata e queijo | 4 |  | 400 g de queijo Montasio; 600 g de batatas; 200 g de cebola; 2 colheres de sopa de banha; 1 pitada de sal
+DQpg4rmkjCV | Mac and cheese com frango barbecue e mel | 8 | forno | 24 oz pasta (large elbow macaroni); 4 oz unsalted butter; 1 tsp chili powder; 1 tsp paprika; 1 tsp garlic powder; 12 oz can evaporated milk; 8 oz heavy cream; 8 oz milk (non shown in video); 8 oz pepper colby jack; 8 oz gouda; 8-12 oz sharp cheddar (adjust based off thickness); Salt to taste; 8 oz sharp cheddar; 2lbs chicken thighs, cubed; 2 cups buttermilk; 1 tsp garlic, chili, paprika powder
+DO_mNVxCCTf | Ragù com cogumelos e chocolate | 6 |  | 6 colheres de sopa de azeite de oliva; 1 cebola média picada; 2 cenouras pequenas em cubinhos; 20 g de cogumelos secos hidratados; 2 linguiças em rodelas; 500 g de carne picada; Sal e pimenta a gosto; 800 g de polpa de tomate; 1 colher de sopa de concentrado de tomate; 50 g de chocolate amargo; 200 ml de leite
+DLmiSgrzYK8 | Cookies com recheio de avelã | 12 | forno | 170g (6oz) chocolate hazelnut spread; 225g unsalted butter; 150g caster sugar; 250g brown sugar; 2 eggs; 3 vanilla beans, halved, seeds scraped; 380g plain flour; 1 tsp baking powder; ½ tsp bicarbonate of soda; pinch sea salt; 85g (3oz) 70% dark chocolate, chopped; 85g (3oz) milk chocolate, chopped; 200g dark chocolate chips; sea salt flakes
+DOGzVpMjZvB | Arroz com carne à coreana | 2 |  | 6 oz thinly sliced beef; 2 cloves garlic, minced; 1 tbsp brown sugar; 1 tsp sesame oil; 1 cup uncooked rice, washed thoroughly; 1¼ cups water; Sesame seeds; Scallions
+DNYUzkMuMhk | Iscas de carne com creme de batata | 3 |  | 500g de carne em tiras (alcatra, contra-filé ou sua; 2 dentes de alho picados; 1/2 cebola em tiras; Sal, pimenta e páprica a gosto; 1 colher (sopa) de óleo ou azeite; salsa e cebolinho para finalizar; 3 batatas médias cozidas e amassadas; 1/2 chávena de leite; 2 colher (sopa) de requeijão; Sal e orégano; Queijo ralado (opcional)
+DOedA_PDzv8 | Bolinhas de sushi panadas | 4 |  | 250g de arroz japonês; 450ml de água; 100ml vinagre de arroz; 60g de açúcar; 5g de sal; 5ml de saquê (opcional); kombu; lascas de gengibre (opcional); 1 ou 2 posta salmão grelhado (grande e sem espinha); cebolinha; 100g de cream cheese; molho de soja; gergelim preto e branco; shari (é o gohan com molho su); 180g farinha + 400ml água; sal; farinha panko; tarê (pá acompanhar); cream cheese (pra rechear, caso queira)
+DIwuBNBpBVv | Risoni cremoso com frango e tomate seco | 4 |  | 1kg coxas de frango; 250g de risoni (ou massa); 1 maço de rúcula; 100g de tomate seco; 1 pacote de natas; 1 dente de alho; Manteiga; 2 col de concentrado de tomate
+DOPDpmgkREl | Molho katsu | 6 |  | 1/2 chávena de ketchup; 1/4 chávena de molho inglês; 2 colheres (sopa) de molho de ostra; 1 colher (sopa) de açúcar mascavo
+DKAFt_gujPc | Katsudon de frango | 2 |  | 2 thin chicken breasts; Salt and pepper to taste; ¼ cup flour; 1 egg, beaten; ½ cup panko breadcrumbs; ½ onion, thinly sliced; 2 eggs + 2 egg yolks (lightly beaten separately); ½ cup dashi broth; 1 tbsp mirin; 1 tsp sake; 1 tsp sugar; 1½ cups cooked rice; Optional: scallions
+DN8XFNgjkhE | Bolo de chocolate quente | 10 | forno | 3 ovos; 170g de óleo; 200g de açúcar; 75g de chocolate em pó; 240g de água morna; 180g de farinha de trigo; 15g de fermento; 1 colher de chá de bicarbonato de sódio; 480g de leite; 120g de chocolate em pó; 30g de manteiga; 200g de chocolate meio amargo; 200g de natas
+DKFSdjAuJfw | Taça de arroz com porco caramelizado | 1 |  | ½ lb thin pork slices; 1 tbsp mirin; 1 tbsp sake; 1 tbsp brown sugar; 1 clove garlic, minced; Optional: scallions, egg yolk, blowtorch for caramelization
+DOI9y6akhRQ | Sopa italiana com almôndegas | 6 |  | 350g lean ground beef; 3 pcs Italian sausage, casings removed; 2 large egg; ⅓ cup of parsley, chopped; ½ tbsp of garlic powder; 2 tbsp parsley, finely chopped; ½ cup bread crumbs; ⅓ cup grated parmesan cheese; Salt and pepper to taste; Olive oil; 1 yellow onion, diced; 8-12 cloves of garlic, diced; 2 large carrots, diced; 2 stalks celery, diced; ½ cup of white wine; 3 cups chicken broth; 3 cups beef broth; 2 bay leaves; 1 cup small pasta (orzo); 3 cups spinach, chopped
+DKNop4QxP9q | Rolos de canela com cobertura de queijo creme | 12 | forno | 1¼ cups whole milk, warmed to about 115°F; 2¼ tsp active dry yeast; 1 tsp granulated sugar (to bloom the yeast); 4¾ cups bread flour; 1½ tsp salt; 2 tbsp granulated sugar; 2 eggs, room temperature; 4 tsp pure vanilla extract; ½ cup unsalted butter, softened; ½ cup unsalted butter, very softened; 1 cup light brown sugar, packed; 1 tbsp ground cinnamon; 1 tsp pumpkin pie spice (optional); 1 tsp ground nutmeg; ⅓ cup honey; 1 tbsp pure vanilla extract; 3 tbsp heavy whipping cream; ½ tsp salt; 1¼ cups light brown sugar, packed; 3 tbsp ground cinnamon; Dash of nutmeg; ¼ tsp salt; ⅛ cup heavy whipping cream (for pouring between the rolls); 8 oz cream cheese, softened; 2½ cups confectioners’ sugar (adjust to taste); 1 tsp pure vanilla extract; 2 tsp ground cinnamon
+DNY48mVSmZb | Chocolate quente | 3 |  | 500 ml de leite; 150 g de chocolate meio amargo; 1 pau de canela; 1 colher de chá de baunilha; 1 colher de sopa de chocolate em pó; 1 colher de chá de açúcar; 1 pitada de sal
+DNoryRLOzBR | Pão de queijo em 20 minutos | 8 | forno | 1 cup vegetable oil; 1 cup milk; 3 eggs; 1 cup shredded gouda cheese; 1/2 cup parmesan cheese; 3 cups tapioca starch; 1 tbsp salt
+DKA-5-qMOkJ | Brownie de creme de avelã | 2 | forno | 4 colheres de creme de avelã; 2 ovos; 40g de farinha de trigo; 15g de chocolate em pó; 1 pitadinha de sal
+DN8r_FND2qn | Pão de queijo com alho | 8 | forno | 1 cup olive oil; 16 peeled garlic cloves; 1 cup milk; 3 eggs; 1 cup shredded gouda cheese; 1/2 cup parmesan cheese; 3 cups tapioca starch; 1 tbsp salt
+DKNdY8yx4S3 | Focaccia 100% hidratação | 8 | forno | 450 g de farinha de trigo forte; 450 ml de água; 90 g de massa-mãe; 5 g de fermento de padeiro; 9 g de sal; azeite q.b.
+DJ4azmGJRIy | Shakshuka | 4 |  | 1 cebola; 1 pimento vermelho; 2 malaguetas; 4 dentes de alho; 4 colheres de sopa de azeite; 2 colheres de chá de cominhos; 1 ½ colheres de sopa de pimentão-doce fumado; 1 colher de chá de malagueta em pó; 3 colheres de sopa de concentrado de tomate; 800 g de tomate pelado; sal q.b.; pimenta q.b.; 4 ovos; queijo feta q.b.; coentros q.b.; pão
+DJVA8oyO6Ky | Lasanha de costela de vaca | 8 | forno | 1 Tbsp Neutral Oil; 3 Pounds of short ribs; Salt; 1 large Onion; 1 Carrot; 1 Celery Stalk; 4 Garlic cloves; 1/4 cup of tomato paste; 1 TBSP dried red chillies; 1/2 Cup Red wine; 1 L Beef stock; 2 cups 00 flour (300g); 2 large eggs; 7 egg yolks; Thin mozzarella slices; Parmesan; Parsley
+DNqytk3x02s | Burrito caseiro de frango com cheddar | 4 |  | 500g de peito de frango em cubos; 250g de farinha; 1/2 colher de cha de SAL; 120g de água morna; 35g de óleo; 1/2 chávena de leite; 1/2 natas; 140g de queijo cheddar; 1 fatia de mozzarella; Sal e pimenta a gosto; 75g de cream cheese; 1/2 limão; Sal e PIMENTA A GOSTO
+DMZQ74Tz-WG | Nuvem de rabanada | 2 | forno | 250 g de iogurte proteico de baunilha; 3 ovos; 60 ml de claras; 50 g de amido de milho; açúcar em pó q.b.
+DIMKuKEODgg | Bulgogi, carne à coreana leve | 4 |  | 12 g de alho; 75 g de pera sem casca e em pedaços; 15 g de cebolinha em pedaços grandes; 2 colheres de sopa (25g) mel; 2 colheres de chá (10g) vinagre de arroz; 1/2 colher de chá (1g) pimenta moída; 1/3 chávenas (80g) molho de soja; 70 g de cebola fatiada fina; 1/2 colher de chá (2g) azeite de oliva; 700g bife de flanco em tiras OU corte magro macio de escolha; 70 g de cebola em pedaços grandes; 1/2 chávena (120g) água; 1 colher de chá (3g) amido de milho; 1 colher de chá (4g) óleo de gergelim; 1/2 chávena (100g) iogurte grego desnatado; 1 colher de sopa (10g) gochujang OU pasta de pimenta de escolha; 1 colher de sopa (15g) leite desnatado OU o suficiente pra chegar na consistência; 1 colher de chá (5g) vinagre de arroz; Sal a gosto; 300g arroz japonês OU branco regular cru; 1 colher de chá (3g) sal marinho moído; 2 talos de cebolinha (24g) fatiados em rodelas finas; 1 colher de chá (3g) gergelim torrado
+DNY8FEgxX1M | Massa de pizza de longa fermentação | 6 | forno | 1 g de fermento de padeiro seco; 690 ml de água; 1 kg de farinha de trigo; 20 g de sal; azeite q.b.
+DNY-hv_JCbv | Frango crocante com milho e parmesão | 3 | airfryer | 500 g de peito de frango; 2 ovos; 1 colher (sopa) de páprica picante; 1 colher (sopa) de sal; 1 colher (sopa) de salsa e cebolinho; sumo de 1 limão; 1 colher (sopa) de mostarda; 200 g de farinha de milho flocada; 50 g de parmesão ralado; 1 dente de alho; 3 colheres (sopa) de requeijão cremoso light; sumo de 1/2 limão; 30 ml de leite desnatado; Sal e pimenta a gosto
+DLAbmG2NCqs | Hot pockets de frango buffalo | 8 |  | 500g chicken breast (diced into small cubes); 1 tsp garlic powder; tsp onion powder; 1 tsp smoked paprika; 1/2 tsp cayenne (optional for added spice); 1 tsp salt; 1 tsp pepper; 400g plain flour; 410g 0% Greek yoghurt; optional salt to taste; 130ml hot sauce (I used franks red hot); 30g light butter (I used lurpak light); 1 tbsp apple cider vinegar; 20g brown sugar alternative (sub with brown sugar or regular sweetener); 25g honey; 1 tsp cornstarch mixed with 2 tsp water; 20g low fat grated cheese (I used 50% less)
+DNTlF_KRrRp | Burrito caseiro de carne desfiada | 5 |  | 1 kg de acém; alho q.b.; pimentão-doce q.b.; concentrado de tomate q.b.; ½ chávena de leite; ½ pacote de natas; 140 g de queijo cheddar; 1 fatia de queijo mozzarella; 75 g de queijo creme; ½ limão; tortilhas; sal q.b.; pimenta q.b.
+DMNi5OFgsJ3 | Frango Alfredo buffalo numa panela | 5 |  | 900 g de peito de frango; 280 g de massa; 6 dentes de alho; 2 colheres de sopa de manteiga; 3 colheres de sopa de azeite; 360 ml de caldo de galinha; 600 ml de leite; 120 ml de molho picante buffalo; 110 g de queijo creme; 3 colheres de sopa de ervas italianas; 80 g de parmesão ralado; 4 hastes de cebolinho
+DM3QxG7oCw8 | Tacos rápidos de carne com cheddar | 3 |  | 250g de farinha de trigo; 120ml de água; 5 colheres de sopa de azeite; 1 pitada generosa de sal; 450g de carne picada (a que você preferir); 6 fatias de queijo cheddar (usei o de verdade, não aquele processado); 1 cebola em tiras caramelizadas; Alface; Sal e pimenta a gosto
+DNRAHkVsUy7 | Frango piri-piri | 4 | forno | 8 a 10 malaguetas vermelhas; 8 dentes de alho; 100 ml de azeite virgem extra; 2 colheres de sopa de vinagre de vinho branco; 1 folha de louro; 1 colher de chá de colorau doce (opcional, só para dar cor); Sumo de 1/2 limão (opcional, para equilibrar a gordura); 1 frango inteiro aberto; 4 dentes de alho picados; 1 malagueta vermelha picada (ou piri-piri a gosto); 2 colheres de sopa de azeite; 1 colher de chá de colorau (paprika); 1 colher de chá de sal grosso; Pimenta preta moída q.b.; 150 ml de vinho branco; Sumo de 1 limão; Salsa fresca picada (opcional, para finalizar)
+DNEVYm0Jzaz | Lasanha de costela | 6 | forno | 1 kg de costela de vaca; alho q.b.; concentrado de tomate q.b.; 200 ml de vinho tinto; 500 ml de caldo de carne; 700 g de polpa de tomate; 70 g de manteiga; 70 g de farinha de trigo; 650 ml de leite; massa para lasanha; queijo mozzarella; parmesão q.b.; noz-moscada q.b.; sal q.b.; pimenta q.b.
+DMgMKmOtirD | Caril de carne do One Piece | 5 |  | 500g beef; 1-2 tsp garlic; 1 tsp ginger; 1 tsp turmeric; 50g greek yogurt; salt and pepper; 5 tomatoes; 1 onion; 1-2 tbsp oil; 60g all purpose flour; 2-3 tbsp curry powder; 1 tbsp garam masala; 3-4 potatoes; 2-3 carrots; water; 500ml chicken stock; 1/2 grated apple; salt and pepper to season; potato starch to thicken if necessary
+DKkYsvHM0YE | Arroz de entrecosto no forno | 3 | forno | 500 g de entrecosto em pedaços; 1 cebola picada; 2 dentes de alho; 1 folha de louro; 1/2 chouriço; pimentão doce q.b.; 2 colheres de sopa de polpa de tomate (ou 1 tomate bem maduro picado); 1 copo de vinho branco; 250 g de arroz carolino; Azeite q.b.; 2x a medida do arroz Água quente; Sal, pimenta, pimentão-doce q.b.; Salsa ou coentros frescos (opcional)
+DMx4-uZM9Jr | Ovos rotos de bifana | 2 |  | 50ml de Azeite; 1 Cebola; 2 Dentes de alho; 2 Folhas de louro; 1 Colher de sopa de puré de tomate; 1 Colher de sobremesa de massa de pimentão (opcional); 400ml de cerveja (2 minis); 100ml de Vinho branco; 300g Carne de porco laminada; Sal; Batatas fritas; Pickles de cebola roxa; 2 Ovos
+DMO287bgBno | Tarte de frango com massa de ricota | 8 | forno | 60 g de queijo ricotta; 182 g de manteiga; 65 ml de leite; 1 ovo; 4 g de fermento em pó; 5 g de sal; 300 g de farinha de trigo; recheio de frango a gosto (ver o vídeo)
+DNEAANEu6kT | Pão de batata | 8 | forno | 2 ovos; 1 chávena de leite morno (chávenas de 240ml); 50ml de óleo; 10g de fermento; 1 e 1/2 colher de sopa de açúcar; 1 colher de manteiga ou margarina; 1 batata cozida e amassada; mais ou menos 500 g de farinha de trigo; 1/2 colher de sopa de sal; 1 gema de ovo para pincelar por cima
+DMLx2bFB-1z | Ovos marinados coreanos | 6 |  | 6 ovos; ¼ chávena de cebola; 1 jalapeño; 1 malagueta; cebolinho q.b.; 2 colheres de sopa de coentros; 2 colheres de chá de sementes de sésamo; ½ colher de chá de sal; 360 ml de água; 360 ml de molho de soja; 1 ½ colheres de sopa de açúcar
+DMVRxOFueU9 | Carne de panela | 4 |  | 700g de carne de vaca (músculo); 400g de batata; 2 cenouras; 1 cebola; 2 dentes de alho; 1 colher de sopa de concentrado de tomate; 2 colheres de sopa de farinha de trigo; 3 colheres de sopa de vinagre; 1 chávena de água; 1 colher de chá de cominho em pó; 1 colher de chá de páprica
+DLx2ezVTmnv | Donburi de bife com cebola | 2 |  | cheap cut of steak; 5 yellow onions; 1/2 cup red wine; 3 tbsp cold butter; pinch of sugar; medium grain rice; 3-4 umeboshi (salted plums); green onion or chive garnish
+DL0V_COzTZN | Chips de cebola com parmesão | 1 | forno | 40 g de parmesão; 1 cebola; azeite em spray q.b.; alho em pó q.b.; pimentão-doce fumado q.b.; sal q.b.; pimenta q.b.
+DIR9VN6RuuO | Batatas com cebola, requeijão e bacon | 8 | forno | 2kg de batata; 1kg de cebola; 400 gramas de requeijão; 250g de bacon; 200g de mozzarella; Meia chávenas de molho de soja; Sal a gosto
+DLKqPDlOJ0P | Lasanha de batata e salmão | 4 | forno | 2 batatas; 340 g de salmão sem pele; 1 colher de chá de orégãos; ½ colher de chá de alho em pó; ¼ chávena de salsa; 2 colheres de sopa de azeite; 60 g de parmesão; 2 colheres de sopa de manteiga; 2 colheres de sopa de farinha de trigo; 480 ml de leite; sal q.b.; pimenta q.b.
+DKIVDLaydPX | Kazandibi, sobremesa turca de leite | 6 |  | 1 litro de leite; 1 chávena (200ml) de açúcar; 2 colheres (sopa) de amido de milho; 2 colheres (sopa) de farinha de arroz; 1 colher (sopa) de farinha de trigo; 1 gema; 1 sachê de baunilha (opcional); 2 colheres (sopa) de açúcar de confeiteiro ou cristal (para caramelizar a frigideira)
+DH3nG2aOyAr | Lasanha de fraldinha | 8 | forno | 1 kg de fraldinha; 1 cebola; 2 tomates; 2 malaguetas doces; 3 dentes de alho; 2 colheres de sopa de molho de soja; 2 pacotes de molho de tomate; pimentão-doce q.b.; pimenta-limão q.b.; cominhos q.b.; sal q.b.; 500 g de queijo fatiado; 500 g de fiambre; massa para lasanha; orégãos q.b.
+DJzwBk-xtv8 | Bolinhos recheados com brigadeiro | 8 |  | 1/2 chávena de açúcar; 1 chávena de leite integral; 1 colher de sopa de vinagre (pode ser qualquer um); 2 chávenas de farinha de trigo; 1 colher de sopa de fermento; 1 lata de leite condensado; 2 + 1/2 colheres de sopa de chocolate em pó 50%; 1 pacote de natas; 1 colher de sopa de manteiga; Leite em pó ou açúcar com canela pra polvilhar por cima
+DJcMQHfI3Nr | Massa com creme de batata, provolone e pancetta | 4 |  | 360g pasta; 500g potatoes; 200g milk; 100g provolone cheese; 50g pancetta; 30g breadcrumbs; fresh rosemary; salt; nutmeg; olive oil
+DIrthqph5PZ | Tacos de birria | 6 |  | 1lb Oxtail & 2lbs Boneless Beef Chuck; Salt; High smoke point oil; 1 Tbsp apple cider vinegar; 3 cup Beef broth (Add more if not soupy enough); 6 guajillo chiles; 6 ancho chiles; 1/2 white onion; 5 garlic cloves; 3 roma tomatoes; 1 tsp black peppercorns; 1 tsp dried oregano; 1 tsp Cumin seeds; 1 tsp coriander seeds; 1 cinnamon stick; 3 bay leaves; Water; 2 cup Corn flour; 1 cup and 1/3C Water; 1 ball of Oaxaca cheese; 1 bunch Cilantro; 1 Onion
+DJPFVLyubve | Frango teriyaki desfiado com maionese picante | 8 |  | 1320 g de coxas de frango sem osso e sem pele; 7 colheres de sopa (105g) molho de soja; 4 colheres de sopa (60g) mel; 2 colheres de sopa (30g) vinagre de arroz; 6 g de gengibre ralado ou picado; 12 g de alho ralado ou esmagado; 3 colheres de sopa (30g) amido de milho; 60 g de cebolinha picada; 1/2 chávena (100g) maionese light; 2 colheres de sopa (30g) molho de pimenta (sriracha ou outro de sua preferência); 2 colheres de chá (10g) mostarda dijon; Sal a gosto
+DHmT2Q8swin | Pão recheado com mortadela, fiambre e queijo | 12 | forno | 200g de mortadela processada; 300g de fiambre processado; 1 lata de milho verde sem a água; 1 lata de ervilha escorrida; 300g de queijo mozzarella; 250ml de leite quase morno(01 chávenas ); 350ml de água quase morna; 3 ovos; 200ml de óleo; 1/2 chávena de açúcar; 1 colher de sobremesa de sal; 20g de fermento; 1,200g a 1,500g de farinha de trigo de boa qualidade
+DH3_c4Ay9R1 | Quatro marinadas para frango | 4 |  | 800 g de peito de frango; 1 limão; 1 lima; 110 g de alho; 110 ml de azeite; 50 g de mostarda; 40 g de mel; 10 g de pimentão-doce; 10 g de cominhos; 50 g de salsa; 80 g de cebola roxa; 5 g de orégãos; sal q.b.; pimenta q.b.
+DHjhYDlSdRX | Fricassé de fraldinha | 5 |  | 1kg de carne de vaca (fraldinha) limpa; 1/2 cebola; 1 pimenta de cheiro e 3 dentes de alho triturados; 1 colher rasa de sopa de sal; 1/2 colher de chá de pimenta e pimenta calabresa; 1 colher de chá de lemon pepper e páprica; 1 tomate; 500ml de água
+DDu25kvsMNJ | Pão de ló tipo Ovar | 8 | airfryer | 125g Açúcar; 180g Gemas (10 uni); 100g Ovos (2 uni); 30g Farinha T55 sem fermento
+DHeFcA0M92q | Bife à cervejeira | 2 |  | 2 bifes de vaca (alcatra, vazia ou lombo); 3 dentes de alho esmagados; 1 folha de louro; 1 colher de sopa de manteiga; Azeite q.b.; 200 ml de cerveja; 1 colher de sopa de mostarda; 1 colher de sopa de molho inglês; 100 ml de natas; Sal e pimenta-preta q.b.; 1 ovo estrelado por bife (opcional)
+DHETmtWPzRF | Massa marry-me chicken | 4 |  | 4 skin on chicken thighs; Salt and pepper to taste; 2 tbsp olive oil; 2 tbsp unsalted butter; 1 small onion(minced); 4 cloves garlic(minced); 3 tbsp tomato paste; 2 tbsp gochujang; 1/4 cup white wine; 1 cup chicken stock; 1+1/4 cup heavy cream; 1/3 cup sun-dried tomatoes with oil(chopped); 1 tbsp gochugaru; 1 tsp oregano; Zest of 1 lemon+1 tbsptbsp lemon juice; 5 basil leaves(thinly sliced); 3/4 lbs pasta; 1/4 cup pasta water; 1/2 cup parmesano reggiano(grated)
+DGyFwhCMbS- | Rissóis de francesinha | 5 |  | 2 colheres de sopa de manteiga; 1 colher de sopa de farinha de trigo; 175 ml de leite; 1 fatia de queijo cheddar; molho de francesinha q.b.; 150 g de salsicha fresca; 150 g de linguiça; 1 bife; 5 fatias de queijo; 5 fatias de fiambre; 1 chávena de leite (massa); 1 chávena de água; 2 chávenas de farinha de trigo (massa); 1 ovo; pão ralado q.b.; sal q.b.; pimenta q.b.
+DGYRrywuaLG | Rigatoni com cogumelos e bacon | 4 |  | 2 pints Mushrooms - portobello and button; 2 cups diced Bacon; 1 large white Onions; 3 cloves Garlic; 2 cups Heavy cream; 1 cup Chicken broth; 1 bunch Chives; 2 cups grated Parmesan cheese; 1 tablespoon Salt; 2 teaspoons black Pepper; 1/2 Lemon juiced
+DGTbDcWN9JO | Sopa de batata vegan com tofu fumado | 4 |  | 400 g potatoes, diced; 1 onion; 1 stalk of celery; 2 tbsp flour; 1 tbsp vegan butter; 250 ml vegan cream; 250 ml oat milk; 400 ml vegetable stock; 1 handful of sprinkled cheese, vegan; salt, pepper, nutmeg, paprika; 400 g smoked tofu; 1 tsp paprika powder; 1 tbsp agave syrup; Spring onions; chili flakes
+DCPFX8VOx0D | Batatas recheadas com cheddar e bacon | 3 | forno | 3 Russet potatoes; 1/4 cup heavy Cream; 3 tablespoons Sour cream; 2 tablespoons Butter; 1/2 bunch Green onions sliced; 1 1/2 cups Cheddar cheese - grated; 5 strips Bacon; 2 teaspoons Salt; 1 teaspoon Black pepper; 2 tablespoons olive oil
+DGOFixWqFlS | Tiramisù clássico | 8 |  | 3 ¼ cups (750 g) mascarpone; 5 medium fresh eggs (about 260 g); 8.8 oz (250 g) ladyfingers; ½ cup + 1 tbsp (120 g) sugar; 1 ¼ cups (300 g) brewed moka coffee, sweetened to taste
+DF_KGKdRRBk | Sopa de fraldinha com massa | 6 |  | 200g de bacon em cubos; 1,5kg de carne de vaca (fraldinha) red; 300g de massa para sopa; 1 cebola cortada em tiras; 4 dentes de alho; 1 tomate cortado em tiras; 500g de batata; 2 colheres de sopa de requeijão cremoso; salsa e cebolinho; 1 colher de páprica; Sal e pimenta
+DGOR39WMjq4 | Cataplana de carne e marisco | 4 |  | 300 g de camarão; 500 g de amêijoas; 400 g de cachaço de porco; 1 pimento vermelho; 1 pimento verde; 1 cebola roxa grande; 3 dentes de alho; 3 tomates frescos maduros; 2 colheres de sopa de polpa de tomate; 1 colher de chá de pimentão-doce; 300 g de batata-doce; 3 colheres de sopa de azeite; Sal e pimenta; 200 g de arroz branco
+DGIuoKEOngp | Salada de batata com maionese de bacon | 4 |  | 3 batatas médias cortadas em cubinhos; 200 g de bacon picado; 200 ml de leite gelado; Oleo de milho gelado; 1 dente de alho; ½ limão espremido; 1 colher de sopa de mostarda; Sal e pimenta à gosto
+DFydpeiy6GJ | Ovos marinados com mel e soja | 6 |  | 6 large eggs; 1/2 medium yellow onion; 1 jalapeño; 3 garlic cloves; 2 stalks green onion; 1/4 cup water; 5 tablespoons honey; 1 teaspoon msg; 2 tablespoons sesame seeds
+DFz2UcnuXdJ | Arroz com fraldinha | 5 |  | 1 kg de carne de vaca (fraldinha); 200g bacon; Queijo parmesão; 2 cebolas; 2 pimentões; 4 pimentas de cheiro; 4 tomates; Molho inglês; Sal; pimenta; Páprica defumada; Folha de louro; Cominho; salsa e cebolinho; 1 chávena e meia de arroz
+DBzSfZyRE8y | Bifes com aioli de bacon | 4 |  | 500g de carne de vaca (acém) cortado em bifes finos; 1 queijo coalho; 5 dentes de alho; 200ml de azeite; 1 ovo; 1 colher de mostarda; 1 limão; 150g bacon
+DE2OEGKz-OH | Omurice com hambúrguer, queijo e caril | 2 |  | 250 g de carne picada; 15 g de pão ralado panko; 15 ml de leite; ½ cebola; 1 gema; 30 g de queijo mozzarella ralado; 30 ml de natas; 3 ovos; 1 pacote de caril japonês pronto; sal q.b.
+DA8wJjRvTVF | Sushi no forno com atum e delícias do mar | 2 | forno | 2 containers microwaveable short-grain rice; 2 tsp rice vinegar; 1 tsp sugar; 1/4 tsp salt; 4oz imitation crab; 5oz canned tuna(drained); 2 green onion(sliced); 3 tbsp kepwie mayo+drizzle; 3 tbsp sriracha+drizzle; 1/4 cup cream cheese; 1 tsp sesame oil; Avocado; Furikake
+DEDBSANMsp3 | Empadão de bochechas de vaca | 6 | forno | 1,5 kg de bochechas de vaca; 375 ml de vinho tinto; 300 ml de caldo de carne; 2 cenouras; 2 talos de aipo; 3 cebolas; ½ cabeça de alho; 4 dentes de alho; 30 g de concentrado de tomate; 1 ramo de cheiros; 140 g de manteiga; 65 g de farinha de trigo; 10 g de salsa; 3 batatas; 30 ml de leite; noz-moscada q.b.; queijo Emmental ralado; sal q.b.; pimenta q.b.
+DBrsMlipcdm | Frango com laranja | 3 |  | 500g de peito de frango, cortado em cubos; 1 chávena de amido de milho; 2 chávenas de farinha de trigo; 1 chávena de agua; 1 ovo; Sal e pimenta a gosto; Óleo para fritar; 1/2 chávena de sumo de laranja fresco; Raspas de 1 laranja; 1/4 chávena de vinagre de arroz (ou vinagre branco); 1 colher de sopa de molho de soja; 1/2 chávena de açúcar mascavo; 1 colher de sopa de gengibre ralado; 2 dentes de alho picados; 1 colher de chá de amido de milho, dissolvido em 2 colheres de sopa de água (para engrossar o molho); Ajinomoto; Cebolinha picada e sementes de gergelim (para decorar)
+DDZ4C3cMcxd | Sopa de gnocchi com frango e tomate seco | 5 |  | 2 chicken breasts; Salt (tt); Black Pepper (tt); 2 Shallot; 5 cloves Garlic; ¼ cup Sun Dried Tomato; 1 ½ tbsp Tomato Paste; 6 cups Chicken Stock; 2 cups Heavy Cream; 2 cups grated Parmigiano Regiano; 3 tbsp Unsalted Butter; 1 hand full Spinach; 1lb Gnocchi
+DCuIvITPAc- | Sopa de batata com bacon e cheddar | 4 |  | 4 slices bacon, diced; 2 tablespoons unsalted butter; 1 small onion, finely chopped; 2 celery stalks, finely chopped; 2 tablespoons all-purpose flour; 4 cups chicken stock; 1 cup whole milk; 1 cup heavy cream; 4 russet potatoes, peeled and diced into 1/2-inch cubes; 1 teaspoon paprika; 1 teaspoon chicken bouillon powder; Salt and freshly pepper, to taste; 2 cups Tillamook cheddar cheese, shredded (divided); For topping: sliced scallions, sour cream, extra cheddar
+DALkDFvNlME | Pão de frigideira recheado com queijo | 4 |  | 460 g de farinha de trigo forte; 300 ml de kefir; 2 ovos; 25 ml de azeite; 1 colher de chá de sal; 10 g de bicarbonato de sódio; 300 g de queijo ralado; manteiga q.b.
+DFQ4Jk_PfMq | Batata gratinada com bacon | 6 | forno | 6 batatas inglesas; 60g de farinha; 60g de manteiga; 600ml de leite; Q/b Noz moscada; Q/b Sal e pimenta; 250g de mozzarella; 200g de bacon
+DE2zyqdyj13 | Mochi brownies | 9 | forno | 1 cup glutinous rice flour; 1/2 cup unsweetened cocoa powder; 1 cup sugar; 1&1/2 tsp baking powder; 5tbsp unsalted butter; 2 large eggs; 12 oz whole milk; 1 tsp vanilla
+DEsP322JlPT | Dumplings de porco e couve | 8 |  | 600g Ground Pork; 200g Cabbage; ½ Yellow Onion; 4 stalks Green Onion; Water Chestnuts (8oz can); 4 cloves Garlic; Ginger (1in knob); 1 Egg; 4 tbsp molho de soja; 3 tbsp Cooking Sake; 3 tbsp Oyster Sauce; 1 tbsp Sesame Oil; 2 tbsp Corn Starch; 1 tbsp Sugar; 2 tsp White Pepper; Salt (tt); 3 packs Wonton/Dumpling Wrappers; 1 tbsp Neutral Oil for cooking
+DE3BCusvjls | Rigatoni com molho cremoso de cebola | 4 |  | 360g de rigatoni; 2 cebolas médias; 4 dentes de alho; 1 pimenta dedo de moça (sem semente); tomilho; 60g de manteiga; azeite; 300ml de natas; 80ml de polpa de tomate; molho de soja; salsa; raspas de limão siciliano, e; sal a gosto
+DCmPKXBp_3Q | Massa com creme de batata, frango e bacon | 4 |  | 300g de peito de frango temperado (sal, pimenta, páprica e lemon pepper); 150g de bacon e 200g de mozzarella (mas pode colocar a gosto); 300g de massa cru; 2 batatas; 1 pacote de natas; 1 copo de requeijão cremoso; Leite apenas para ajudar a bater o molho; Fio de óleo; 1 cebola; Sal; Temperos a gosto
+DEKxB6kIBaG | Arroz de frango e chouriço numa panela | 4 |  | 1 diced onion; 2tbsp tomato puree; 400g diced chicken breast; 140g diced chorizo; 400/500ml stock (I used chicken); 260g rice; 3 crushed garlic cloves; Tbsp smoked paprika, garlic granules and onion granules; 80g reduced fat grated cheese
+DEgmQJIuUQy | Massa de frango na slow cooker | 7 |  | 900 g de peito de frango; 680 g de molho de tomate; 620 g de molho Alfredo; 1 colher de sopa de alho picado; cebola em pó q.b.; pimentão-doce fumado q.b.; 410 g de massa proteica; 230 g de queijo mozzarella; cebolinho q.b.
+DBT6KdVxspo | Pudim perfeito em menos de 30 minutos | 8 |  | 1 1/2 chávenas de açúcar (para calda); 4 ovos peneirados; 1 lata de leite condensado; 450ml de leite; 150g de leite em pó
+C9PQtp8PwaH | Burritos de pequeno-almoço com carne e ovos | 10 |  | 1 kg de batatas; 1 colher de chá de azeite; 1 colher de chá de ervas italianas; 1 colher de chá de cebola em pó; 1 colher de chá de alho em pó; 1 colher de chá de malagueta em pó; 1 ½ colheres de chá de pimentão-doce fumado; 1 cebola; 1,5 kg de carne picada de vaca; 100 ml de molho inglês; 80 g de concentrado de tomate; 4 dentes de alho; 15 ovos; 100 g de queijo cottage; 10 tortilhas; 250 g de maionese com sriracha; sal q.b.
+C3I5EMAx3Hz | Pão de alho e queijo de puxar | 8 | forno | 3 1/2 chávenas de Far. Trigo; 1 chávena Leite morno; 1 ovo; 3 col. sopa de Manteiga derretida; 2 col. sopa de açúcar; 2 col. café de sal; 10g de fermento; 3 col. sopa de manteiga ponto de pomada; salsa e cebolinha à gosto; 4 Dentes médio de Alho; 350g de mozzarella ralada
+Csj5An9qirX | Salmão caramelizado com alho | 3 |  | 450g sockeye salmon side; salt and pepper to taste; 2 tbsp butter; 1 tbsp balsamic vinegar; 2 tbsp honey; 1 tbsp grated ginger; 1/2 tsp chilli flakes; 5 large cloves crushed garlic
+CreSs1qslDt | Tempero cajun | 20 |  | 3 colheres de sopa de páprica defumada; 2 colheres de sopa de alho em pó; 2 colheres de sopa de cebola em pó; 2 colheres de sopa de pimenta Caiena; 1 colher de sopa de pimenta; 1 colher de chá de orégano seco em pó; 1 colher de chá de tomilho seco em pó; 1 colher de chá de pimenta branca em pó; 1 colher de chá de cominho; 1/4 de colher de chá de louro em pó; 1 colher de sopa de sal; 1/2 colher de sopa de mostarda em pó se tiver
+Coax4fppGo5 | Caril japonês caseiro | 4 |  | óleo vegetal; gengibre ralado; alho ralado; 1/4 chávena de água; 1 colher de chá de sal; 1/8 colher de chá de bicarbonato de sódio; 2 cebolas grandes picadas; cenoura ralada; curry em pó; caldo de legumes; 1 banana; batata; cenoura; 1 folha de louro; 1 anis estrelado; molho de soja; concentrado de tomate; 2 colheres de chá de cacau em pó
+Cqy5R87AvIC | Massa cremosa com gochujang | 3 |  | 1 package of fresh gluten-free fusilli pasta; 2 tbsp gochujang; 2-3 garlic cloves freshly minced; 1 tbsp chili oil; 1-2 tbsp gochgaru (Korean chili flakes); 1 cup Reserved pasta water (use about 1/2 cup or as needed, don’t dump all in if not needed); 3 tbsp Mayonaise; 1 cup freshly shredded mozzarella + 1/2 cup finely shredded; 2-3 tbsp brown sugar; 1 tbsp Salt for pasta water
+Cq86rlgIoyM | Ovos marinados em molho de soja | 6 |  | 6 eggs, at room temperature. More on; 2 tbsp mirin; 1/2 cup water
+Cq6CXPps6Cg | Bola de carne em rolinhos | 10 | forno | 600g farinha trigo t65 sem fermento; 100g açúcar; 10g fermento padeiro seco; 50g manteiga; 50ml azeite; 2 ovos M; 150ml água morna; 10g sal; 200g fiambre fatiado; 200g chourição em rodelas; 200g bacon em tiras; 100g de chouriça fumada; 1 ovo batido para pincelar
+CpjBUfFNHOt | Chashu, barriga de porco para ramen | 4 |  | 1 thick & long pork belly (1.2 lbs used in video); 1 bundle negi (the green part); 2 - 3 garlic; 2 large blocks ginger; 1/2 onion; 100 ml mirin & sake; 30g sugar
+Cp6R--Xg8z9 | Omelete chinesa crocante | 2 |  | 120g of chicken breast; 1/2 tsp of chicken powder; 1/2 tsp of Yum Yum; 1/4 tsp of salt; 1/4 tsp of sugar; 1/4 tsp baking powder; A pinch of white pepper; 1/2 tbsp Cooking Oil; 1/2 tbsp water; 1/2 tbsp cornstarch; 1 tsp sesame oil; 1 tsp cooking wine; 3 x eggs; 1/4 small onion; 1/2 tbsp potato starch; 1 tbsp water; 1 tsp Dark soy; 1 tbsp Chinese cooking wine; 1 cup Chinese chicken stock (seasoned); 1 tsp canola oil
+Cp5qEK4OaOf | Patty melt com queijo suíço | 4 |  | 1 pack Thinly sliced rye bread; 2 pounds grass fed beef; 2 onion thinly sliced; 4 slices Swiss cheese ( per sandwich ); 2 tablespoons special sauce-; 2 tablespoons ketchup; 2 tablespoons mayonnaise; 2 tablespoons mustard; 1 tablespoon pickle juice
+CpeY5e6LfV3 | Carne com molho de feijão preto chinês | 2 |  | 200g of beef; 1 tsp of chicken powder; 1 tsp of Yum Yum; 1/2 tsp of salt; 1/2 tsp of sugar; 1/2 tsp baking powder; A pinch of white pepper; 1 tbsp vegetable oil; 2tbs water; 1 tbsp corn starch; 1 tbsp black bean paste; 1 cup Chinese chicken stock (seasoned with Chicken powder, salt, sugar and white pepper); 1 tsp dark soy; 1 tsp garlic minced; 1 tbsp potato starch slurry (1 tsp starch and 1 tbsp water); 20g Capsicum; 20g carrot slices; 20g broccoli; 5g bamboo shoots; 10g brown onions
+CokoGbEj5rz | Carbonara reforçada com natas | 4 |  | 400g Spaghetti (dry weight); 300g (10 rashers) diced back bacon; 4 large eggs; 150ml heavy cream; 75g grated parmesan; salt & pepper to taste
+Cn9fIDwOtpg | Enrolado recheado de pastelaria | 8 | forno | 500g de farinha de trigo sem fermento; 3 colheres de sopa de açúcar; 1/2 colher de sopa de sal; 10g de fermento para pães; 1 ovo inteiro; 1 colher de sopa de manteiga; 250ml de leite ou de água; Gema de 2 ovos; Oregano
+CklGxG9Dmmm | Frango pipoca na air fryer | 1 | airfryer | 200g boneless skinless chicken thigh fillets; 25g cornflour; Tsp paprika; Tsp salt; Tsp black pepper; Tsp olive oil
+CkgZL-kjCgv | Frango desfiado com óleo de pimenta Sichuan | 4 |  | 4 chicken legs; 80g salt; 50ml cooking wine; ginger; 2 star anise; spring onions; green & red pepper; chili pepper powder; 2 cloves garlic paste; black pepper; white sesame seeds; 1 tsp sugar; salt; hot cooking oil; coriander; green Sichuan pepper oil
+ClHaeB2j57N | Pastéis de nata fáceis | 8 | forno | 1 massa folhada; 200g açúcar; 175ml água; Cascas de limão; Pau de canela; 25g farinha trigo; 17g maizena; 250ml leite; 5 gemas M
+CkJHMJ9h9LH | Frango frito coreano com soja e alho | 2 |  | 800 g de coxa de frango; 2 colheres de sopa de vinho de arroz; 5 colheres de chá de alho picado; 5 colheres de chá de gengibre ralado; 1 chávena de amido de milho; óleo para fritar q.b.; ¼ chávena de molho de soja; 2 colheres de sopa de água; 1 ½ colheres de sopa de mel; 1 colher de sopa de açúcar; 1 malagueta (opcional); sementes de sésamo q.b.; cebolinho q.b.
+CjdjlZ4jCpt | Rabanadas poveiras | 6 |  | 6 trigos secos; 250ml leite; 1 ovo inteiro; 3 gemas; 1 cup .chá canela em pó; 1 cup sopa açúcar; 2 c sopa mel; raspa de laranja; 75ml água; 75g açúcar; Cascas de laranja; 2 cup sopa mel; 1 cup sopa whisky ou licor
+Ci0hULpDgoE | Pão com chouriço | 8 | forno | 25ml azeite; 300ml água; 20g açúcar; 10g sal; 500g farinha trigo s/fermento; 11g fermento; Chouriço q.b.
+Cip1h1vgNAE | Bolo três leites | 12 | forno | 6 eggs (separated); 3/4 cup sugar; Pinch of salt; 2 tbsp hot water; 1 1/2 cup flour; 2 tsp baking powder; 1 tsp Vanilla extract; 4 cups milk; 1 cup heavy whipped cream; 8 tbsp granulated sugar (6 tbsp if you make it with caramel sauce); 1 tsp vanilla extract; 2 cups heavy whipping cream; 3 tbsp powdered sugar
+CipOGCxjGuW | Pizza al trancio com pistácio e presunto | 4 | forno | 400 g de farinha de trigo; 240 ml de água; 20 ml de azeite; 10 g de sal; 12 g de fermento de padeiro fresco; 250 g de queijo mozzarella; presunto q.b.; 700 g de tomate cherry amarelo; 6 folhas de manjericão; 1 dente de alho; 150 g de pistácios tostados
+CinKz7Cg0KK | Massa com molho rústico e carne | 8 |  | 100ml azeite; 1.2kg tomate cherry; 4 dentes de alho; alecrim e manjericão a gosto; sal e pimenta a gosto; 1kg carne picada; 1 cebola; 500g mozzarella; 500g rigatoni n82
+CiG6iXmDIVz | Onigiri de spam | 2 |  | ¼ can of SPAM; 1½ cup white rice, cooked; 1 tablespoon rice wine vinegar; ½ teaspoon sugar; ¼ cup furikake seasoning
+CiaP6_zMolm | Molho quatro queijos | 6 |  | 150 ml de natas; 150 g de queijo mozzarella; 100 g de parmesão; 50 g de queijo gorgonzola; 50 g de queijo provolone; 200 g de queijo cheddar
+ChXY5m-liDq | Wrap cremoso de frango com pesto vermelho | 1 |  | 1 tortilha; 140 g de peito de frango; sal q.b.; pimenta q.b.; ¼ pimento vermelho; 1 fatia de cebola roxa; 30 g de queijo creme light; 30 g de queijo ralado; 1 colher de chá de pesto vermelho
+CgPoqwvF5zL | Frango com erva-príncipe na air fryer | 5 | airfryer | 2.5lbs chicken thighs; a ton of garlic (minced); 4 tbsp lemongrass (minced); 1 lemon (or lime), juices; 4 tbsp brown sugar
+Cg-ddYEANjb | Porco desfiado com cerveja | 5 |  | 1 kg de carne de porco; sal q.b.; 1 colher de sopa de alho em pó; 1 colher de sopa de pimentão-doce; 1 colher de sopa de pimenta; ½ colher de sopa de cominhos; ½ colher de sopa de gengibre; 2 colheres de sopa de açúcar mascavado; 2 colheres de sopa de azeite; manteiga q.b.; 1 colher de sopa de alho picado; 400 ml de cerveja; 1 colher de sopa de amido de milho
+CguTV9sj5_l | Esparguete com creme de beterraba | 3 | forno | 300 g de esparguete; 600 g de cebola; 2 beterrabas; 400 g de sal fino; 400 g de sal grosso; 1 clara de ovo; azeite q.b.; salva q.b.
+Cg68WZvAMI8 | Carne louca de panela | 8 |  | 1.5kg carne de vaca (Acém); 1 cebola; 3 dentes de alho; pimenta dedo de moça a gosto; 300g polpa de tomate; 50ml molho de soja; 500ml caldo de carne; 1 col sopa paprica picante; louro e alecrim a gosto; sal e pimenta a gosto
+Cgjz7E8gdG8 | Pizza de frigideira | 3 |  | 300 g de farinha de trigo; 15 g de açúcar; 10 g de sal; 20 ml de azeite; 175 ml de água; 4 colheres de sopa de molho de tomate; 150 g de queijo mozzarella; linguiça calabresa; requeijão cremoso; orégãos q.b.
+CfwdUFbF2Qf | Arroz de frango com batata e pimentos | 4 |  | 4 coxas de frango com pele; 1 cubo de caldo de galinha; tomilho q.b.; 1 pitada de pimenta de caiena; alho em pó q.b.; gengibre em pó q.b.; 1 cebola; 2 pimentos; 4 dentes de alho; 1 batata; 2 chávenas de arroz; 4 chávenas de água; 2 colheres de sopa de pasta de malagueta e alho; 1 colher de sopa de molho de soja; 1 colher de sopa de óleo de sésamo; 1 lima; azeite q.b.
+Ce1WWUqlHOT | Barriga de porco e ovos à vietnamita | 4 |  | 1 lb pork belly, cut into 1-2” cubes; 1 shallot, diced; 6 cloves garlic, minced; 4 hard boiled eggs; 1 tsp sugar; 1 can coconut soda; ½ tsp black pepper; ½ tsp salt; water as needed; (topping) green onions
+CfngEmvF-vp | Chow mein de camarão | 2 |  | 12x prawns; 4x dried mushrooms; 20g carrots; 1 bok choy; 2 cup flavoured Bone stock; Chow mein egg noodles
+CfeSZvzg_3Q | Lombinho de porco com alho na brasa | 4 |  | 2 cabeças de alho; 100ml de óleo; 3 colheres de sopa de maionese; Sal; pimenta; 1kg filé mignon suíno
+Ce4eR9jqjkK | Soba fria | 2 |  | 200 g de noodles soba; cebolinho q.b.; nabo ralado; wasabi q.b.; sementes de sésamo q.b.; 1 chávena de água; ¼ chávena de molho de soja; ¼ chávena de mirin; 1 colher de chá de caldo dashi em pó; 1 colher de sopa de açúcar
+CfBfUFtI2pb | Carbonara clássica para um | 1 |  | 100g of Pasta; 3 egg yolks; 1 cup of Pancetta / Guanciale cube; 25g of Pecorino Romano; 25g of Parmesan Cheese; 1 tbsp of black pepper; Pasta water - adjust using your FEELING; 1 tbsp of olive oil ( If you use guanciale , you don’t need any oil); Salt to taste
+Cea3u9uKAHT | Esparguete picante com manteiga de alho | 2 |  | 200g spaghetti; 3 tbsp olive oil; 4 garlic cloves, finely sliced; 2 tbsp of butter; 1 tbsp chilli flakes; 30g grated parmesan; 2 tbsp minced chives; 1 tsp of sesame seeds to garnish
+Cd8ydItIbY0 | Wrap de frango com jalapeño e bacon | 1 |  | 120 g de peito de frango; 1 tortilha; 2 colheres de sopa de jalapeños; 2 fatias de bacon; 30 g de queijo creme light; 20 g de queijo cheddar ralado
+CeEQxjBAWG9 | Pão de queijo mozzarella e amêndoa | 4 | forno | 1 ¾ cups mozzarella, shredded; ¾ cup almond flour; 1/2 tbsp Italian seasoning; 1/2 tbsp garlic minced; 1 tsp baking powder; 1/2 tsp salt; 1 whole egg; 1/2 cup mozzarella, shredded; 1 tbsp parsley fresh, chopped
+Cdaf6k1IMFT | Noodles com óleo de chili em 10 minutos | 2 |  | 2 packs of your favorite noodles; 1 tbsp of Chili Oil ( I used The OG Lao Gan Ma); 1 tbsp of Rice Wine Vinegar; 1 tbsp of Crushed Red Chilli Flakes; 1/2 tbsp of Sesame Seeds; Oil; 3 cloves of Garlic minced; Green Onion; 1 Egg
+CeCdIaDlBVr | Caril katsu com porco panado | 4 |  | 1 tsp oil; 1 onion, diced; 2 potatoes , peeled and diced; 2 carrots, peeled and diced; 4 cups broth or water (I use chicken bone broth); curry roux (I use Vermont, hot); 1 tbsp okonomiyaki sauce *optional; 1 tbsp sriracha *optional; 1 tsp fish sauce *optional; 1 lb boneless pork chops; salt and pepper; 1 cup flour; 2 eggs, beaten; 1 cup panko breadcrumbs; oil for frying
+CdWoU8AFVfw | Cookie de 1 minuto no micro-ondas | 1 | microondas | 1 ½ Tbsp. (20g) Butter; 1 ¾ Tbsp. (25g) Brown Sugar; ¾ Tbsp. (10g) Milk; ⅓ Cup (40g) Flour; ⅛ Tsp. Baking Soda; Chocolate Chips
+CeE2fiGA433 | Hambúrguer com piscina de queijo | 1 |  | 200 g de carne picada; 1 pão brioche; manteiga q.b.; 150 g de queijo cheddar; 150 g de queijo mozzarella; 250 ml de natas; sal q.b.; pimenta q.b.
+Cdn_bSYo9wx | Ninhos de batata com fiambre | 4 |  | 4 potatoes; 4 egg yolks; 120g (1 cup) ham; 1 egg; 60g (4 tbsp) all-purpose flour; Salt and pepper to taste; Vegetable oil
+Cc-xHo6gJx2 | Cookies de manteiga noisette | 12 | forno | 2 cups heavy cream; Pinch of salt; 2 +1/2 cups flour (for thinner cookies: 2+1/4 cups flour); 1 tsp baking soda; 1 stick brown butter; 1 stick softened butter; 1 cup dark brown sugar; 1/2 cup granulated sugar; 2 eggs (room temp); 1 tsp vanilla extract; 1/2 cup hazelnut; 1 cup chocolate chips
+Cc8PdokF849 | Strogonoff de frango | 5 |  | 1 kg de peito de frango; 3 colheres de mostarda; 1 alho; 1 cebola; 60 gramas de manteiga; 3 colheres de ketchup; 1 copo de molho de tomate; 15 champignons; 1 lata de natas; 1 dose de whiskey ou cognac (opcional); Sal e pimenta
+Cc3nD63gAPR | Bolo de cenoura com chocolate | 10 | forno | 180g de farinha de trigo; 150g de açúcar; 200g de cenoura picada; 100ml de óleo; 3 ovos; 1 colher de sopa (10g) de fermento em pó para bolo; 2 colheres de sopa de manteiga; 4 colheres de sopa de chocolate em pó; 1 caixinha de leite condensado
+Cc0by29qYEP | Churros | 4 |  | 1/4 chávena de manteiga com sal; 1 chávena de água; 1 colher de sopa de açúcar; 1 chávena de farinha de trigo + 1 ovo grande (ou 2 pequenos); Óleo para fritar; Açúcar e canela para cobrir
+Ccv8ivNAPrU | Mousse de fígado de galinha | 8 |  | 1 lb chicken liver; 2 c milk; 2 strips or around 2oz bacon; 3 shallots; 5 cloves garlic; 5 sprigs thyme- picked; 1/4 c apple brandy; 2 sticks (1c) butter; 1/2 tsp pink curing salt (optional)
+CclFUnQgztz | Esparguete caseiro com pesto de pistácio | 4 |  | 2 1/2 cups 00 flour or all-purpose; 3 whole eggs ( medium); 2 eggs yolks; 1/2 tsp lemon juice; 1/2 tsp salt; Pinch of granulated sugar; 3 cloves garlic; 1/4 cup pistachios; 2 cups fresh basil; 1/2 cup grated parmesan; 1/2 cup olive oil; 1/2 cup pistachio pesto; 1/2 cup boiling water; 1/4 cup parmesan cheese; Parmasen cheese; Fresh basil
+CbyFlxZAiJb | Bomba de cebola recheada com linguiça | 4 | forno | 4 cebolas; 500g linguiça sem pele; 200g bacon picado; 200g mozzarella; salsa picada a gosto
+CbSG92tqmrD | Rolinhos de batata com fiambre e queijo | 4 |  | 600g potatoes; 100g parmesan cheese; salt; pepper; 2 tbsp olive oil; 250g flour; ham; cheese
+CavZcBvgq2j | Pizza expresso com molho de tomate | 8 | forno | 1 kg de farinha de trigo; 7 g de fermento de padeiro; 18 g de sal; 650 ml de água; 6 tomates; azeite q.b.; 2 dentes de alho; manjericão q.b.; pimenta q.b.
+CaMcKdlFNDb | Hambúrguer zinger leve | 1 | airfryer | 20g Plain Flour; 1/2 Tsp Garlic Powder; 1/2 Tsp Onion Powder; 1 Tsp Paprika; 1/2 Tsp Chives; 1/2 Tsp Oregano; 1/2 Tsp Tarragon; 1/2 Tsp Cajun Seasoning; 1/2 Tsp Parsley; 1/2 Tsp Thyme; 1/2 Tsp Chicken Salt; 1/2 Tsp Salt; 1/2 Tsp Pepper; 20g Egg Whites; 5ml Hot Sauce; 10ml Almond Milk; 120g Chicken Breast; 10g Shredduce; 25g 99% Fat Free Mayo; 1 x Seeded Brioche Bun
+CaINa-Aos4x | Vieiras ao vapor com alho e vermicelli | 2 |  | 6 cloves of garlic, minced; 1/2 tbsp Chinese cooking wine/ rice wine. Sub with some stock; 1/2 tbsp sugar; 1 bunch of vermicelli noodles, mine were mung bean ones; handful of finely chopped spring onions
+CaiqjpVDwli | Linguine com molho de pimento assado | 2 |  | 2x long red peppers; 1x medium shallot, finely diced; 3x cloves garlic, minced; 150ml veggie stock; 1/2 tbsp chilli flakes; 1/2 tsp smoked paprika; 50ml soy milk; 1 tbsp spring onions, finely chopped
+CaiK10JIEGs | Brownie cheesecake | 10 | forno | 3 ovos; 160 g de açúcar; 100 g de manteiga; 180 g de chocolate; 80 g de farinha de trigo; baunilha q.b.; 300 g de queijo creme; pepitas de chocolate q.b.
+CaKb-VPo7f0 | Sanduíche japonesa de ovo | 2 |  | 4 ovos; 2 colheres de sopa de maionese; 1 colher de chá de mostarda; 1 colher de sopa de cebolinho; 4 fatias de pão; delícias do mar ou sapateira (opcional)
+CafGEOiK415 | Brownies de Nutella | 12 | forno | 170g unsalted butter, melted & cooled slightly; 250g caster sugar; 3 large eggs; 250g dark chocolate, melted & cooled slightly; 150g Nutella; 100g plain flour; 30g cocoa powder; 1 tsp salt; 150g chocolate chips
+Cacpromgjrh | Brioche com pepitas de chocolate | 10 | forno | 2 1/4 tsp dry yeast; 1/4 cup warm water; 4 1/2 cups flour; 6 tbsp granulated sugar; 1 pinch of salt; 1 1/4 cup milk; 2 eggs; 100 g butter; 1 1/4 cup chocolate chips; 1 egg; 1 tsp vegetable oil
+CaTofWFDS_o | Sanduíche de carne assada com molho de queijo | 3 |  | 80 g de manteiga; 1 colher de sopa de farinha de trigo; 250 ml de leite; 150 g de queijo; jalapeños; bife de vaca; 1 tomate; 1 cebola; 1 abacate; coentros q.b.; 1 malagueta; 1 lima; pão; sal q.b.; pimentão-doce q.b.
+CaQR8f5B9do | Wrap Caesar de frango picante | 4 |  | 1 chávena de maionese picante; 1 ½ colheres de sopa de molho de peixe; 1 colher de chá de mostarda de Dijon; 1 colher de chá de molho inglês; ⅓ chávena de parmesão; 2 dentes de alho; 1 colher de sopa de sumo de limão; 1 colher de chá de pimenta; 1 pitada de sal; alface romana; peito de frango panado; bacon; 4 tortilhas
+CZzVJBPjhIM | Crocante de salmão | 2 |  | 150 g de arroz para sushi ou basmati; 180 ml de água; 80 ml de vinagre de arroz; 150 g de salmão; maionese q.b.; sriracha q.b.; molho de soja q.b.; cebolinho q.b.; sementes de sésamo q.b.
+CZLDFw_hIfe | Espetadas de frango à filipina | 8 |  | 3 lb boneless skinless chicken thighs cut into bite sized pieces; 1/2 cup banana ketchup or sub with regular ketchup and add a little more sugar; 1 cup sprite or 7-Up; 1 cup brown sugar; 1/2 cup white vinegar; 10-12 cloves minced garlic; 1/4 cup calamansi/lime/or lemon juice; 2 tsp ground black pepper; 1/2 cup banana ketchup; 1 1/2 tbsp sesame oil
+CY4Gcf1KQMW | Asas de frango com mel e alho | 4 | forno | 1 kg de asas de frango; tempero barbecue q.b.; 4 colheres de sopa de manteiga; 3 dentes de alho; ½ chávena de molho picante; ¼ chávena de mel; sal q.b.; pimenta q.b.
+CYXF5NlK0oE | Pãezinhos de batata | 6 | forno | 2 3/4 cups bread flour (330g); 1/3 cup cooked potatoes (3.5 ounces); 2 Tbsp sugar (30g); 2 tsp active dry yeast; 1 tsp salt; 1/3 cup+1 Tbsp warm milk (90ml); 1/3 cup warm water (75ml); 2 egg yolks; 4 Tbsp unsalted butter (1/2 stick)
+CWtq6qHjipU | Pudim na caixa de leite | 8 |  | 1 chávena de açúcar; ½ chávena de água; 400 ml de leite; 1 caixas de leite condensado; 1 pacote de natas; 2 sachês de gelatina sem sabor; 40 g de leite em pó
+CJdnnihlDpg | Paneer tikka na frigideira | 3 |  | 400 g de queijo paneer; 3 colheres de sopa de farinha de grão tostada; ½ chávena de iogurte natural; 2 colheres de sopa de óleo de mostarda; 1 colher de chá de pasta de alho e gengibre; 1 colher de chá de feno-grego; 1 pimento; 1 cebola; ½ colher de chá de curcuma; 1 colher de chá de garam masala; malagueta em pó q.b.; sal q.b.
+
+# ---------- Só vídeo ----------
+DfNexvgp4CJ | Frango frito estilo KFC
+Dg-0drFT7kM | Pizza caseira
+DgOALqQz1_o | Carne assada com molho
+Df90gLvhahE | Strogonoff de coração
+DerzClJtWWv | Pudim de pão
+DecsqS9hlh3 | Peito de frango suculento
+DeUP_1HzuJF | Cebola tirolesa
+Dd1WoajR9PD | Sopa de bife e batata
+DdrPznPRQvJ | Mac and cheese de abóbora
+Dc85KVyJ_zt | Barrinhas de cereais
+Dcl_YHWtbkT | Pão achatado de batata com atum e ovo
+DX15q6aRyoz | Arroz de camarão
+DbqgRMrO9og | Orzo com chouriço numa panela
+DcGSN3PNiAu | Tarte banoffee
+Db33tuBqm4n | Focaccia de batata, tomilho e alho
+Db_SwIftWDQ | Bacalhau à Brás sem óleo
+DYNCUV6o1nF | Dorayakis
+DakWjE0M22_ | Butter chicken
+DaGMLZKRDC8 | Cachorros com pão de alho e queijo
+DYj5eCgO8KH | Carbonara calabresa
+DWl_WoqjqYX | McGriddles de salsicha, ovo e queijo
+DXhag7TDQiI | Costelinhas na air fryer em 30 minutos
+DYa_zQRIQ0i | Sanduíche de mortadela, pesto de pistácio e burrata
+DWmXfe1gvv1 | Aioli de batata
+DXZ7eKcglRR | Prego em bolo do caco
+DUoWE28knf5 | Mousse de chocolate com ovo cozido
+DTJRWCKEqAW | Panqueca de camarão com mel e alho
+DRPk843jMoX | Burrito de batatas fritas
+DRxOk-Ugj-8 | Orzo de frango e tomate seco
+DSsJzfegQWh | Salmoura argentina para churrasco
+DRURNsLk5VX | Arroz frito com carne e brócolos
+DRXqq_vEgeq | Entrecosto barbecue perfeito
+DL0StVyNWkA | Manti turco
+DQHcvFLDkRd | Pão de alho recheado
+DQepABAkSHE | Frango à parmegiana
+DQpat4djN30 | Quatro pães, quatro recheios
+DPg5TrcCHL9 | Cebolas caramelizadas
+DO1ERIwkfZO | Cebolas recheadas
+DJ46ZIoxq2A | Hamburgão de forno
+DOOmhJ5DGRG | Croissants preguiçosos de chocolate
+DMAxKFlM9Sw | Pizza de butter chicken
+DKFbHKzs9ag | Entrecosto no forno estilo M&M
+DNxlwqS0Pav | Pão de carne e cheddar
+DNl1Wday5pE | Sanduíche de frango com molho ranch
+DKXVQ5TJ1hY | Frango frito com mel picante
+DN28I29Wotq | Cacio e pepe
+DKSJa1GKIML | Salada de batata crocante com tahini
+DIyo8A6s3EC | Carbonara nostálgica
+DLnVx_qxZEl | Rolos de lasanha de carne
+DIwlyWZsPJY | Carbonara tuga com tomate e linguiça
+DNOtAPPy23v | Recheio de frango para pão de batata
+DMa6yxyhSSt | Frango toscano cremoso
+DLvfVidSPjx | Molho à bolonhesa clássico
+DAyJSUBsg6D | Bife à café
+DGrAD5Xy-cA | Creme francês
+DGtUlzLyS0l | Taça de sushi de salmão
+DF-u1ZMO9mN | Bife com massa
+DGOZNfXtsmW | Butter chicken cremoso
+DGdVjvYJVrv | Lemon pepper caseiro
+DGX6ZbQxKgk | Batata chips
+DGVlDMHuqOt | Molho de tomates assados
+DGT8k-JRkMT | Salmão com gochujang
+DGQOWjVMggm | Entrecosto crocante com puré
+DGRPKSGyjfZ | Coxinha de costela com queijo creme
+DBwbOI_tEQv | Frango frito coreano
+DF2fjRfuR03 | Tosta mista no pão de alho
+DF0W96eRjrJ | Sushi de salmão no forno
+DF09qftuwWB | Carne com creme de batata
+C-6QFX5PDrE | Pizza na frigideira
+DFP4oNiPv_s | Frango cajun cremoso
+DE5jUtkvbGg | Catupiry caseiro
+DAvj3TYx5v8 | Frango Alfredo
+DBcXSYRPY7I | Oyakodon
+DCfWaykPE_6 | Katsukare, caril com porco panado
+DB8yw3lPx6g | Frango Alfredo cremoso
+DAlTcFdKtgD | Hambúrguer caprese de frango
+DAqDeH2AbRn | Karaage de dois sabores
+DFOW6oGPsy2 | Parmegiana de frango
+C_8ch_iojXj | Pão achatado de batata recheado com queijo
+DEaZJmqs_pb | Burrito envolto em pele de frango
+DBmCrdixgWQ | Tiras de frango picantes de Nashville
+C9n_yKvxQn5 | Sanduisushi de salmão
+C9AUmoru_eM | Costela de vaca estufada
+C5TmhQ-uAtP | Pão recheado de frango e queijo
+CyG9pCfpkG3 | Arroz com fraldinha na mesma panela
+CtrQntNRA6L | Frango com laranja à chinesa
+CqoHStHOBzA | Strogonoff
+CpHtP5ruXJK | Pão de alho assado com chalota
+Cjn7XqegJmN | Lasanha de salmão e espinafres
+Cjsvi6iDVxN | Carbonara pro
+CjOKC9mj8Rf | Macarrão com tomate e natas
+CjiwWB4jLnH | Massa fácil com espinafres e tomate
+CiIXdQVJWDQ | Esparguete com abóbora assada
+CgK3Om7jdTM | Mochi
+ChZ1ImfggU6 | Esparguete cremoso picante
+CiXOJK6N_VY | Massa com pesto
+Ch-KYjyMuRl | Noodles cremosos de sésamo em 10 minutos
+Cie7WBgjWPJ | Tártaro de robalo
+CiIPmskg67f | Carbonara italiana
+Chppmr3ggBJ | Massa de tomate perfeita
+Cgm1GewpBJD | Crepes chineses
+Cf6onysl8t- | Crème brûlée
+CfXUs1xJs5z | Strogonoff saudável
+CfFTH18JMSb | Tosta banoffee
+CetiEuzpB4- | Dumplings com base crocante
+CfuoIU0FQjq | Hambúrguer com queijo azul
+CftkZFplouJ | Philly cheesesteak no forno
+CfEXfznFMeC | Noodles de camarão e alho
+Cey_i1klgQm | Linguine com camarão e salmão
+CfcTPt0FNZ_ | Waffle burger
+CfCEQBIFrc8 | Sanduíche de bife
+Ce1ICOhFdwX | Sopa chinesa de ovo em 10 minutos
+CeyvWWhlpBU | Frango shoyu
+CewJlC3F99y | Queso fácil
+CeoO8PClv5Z | Pizza de pão francês
+CetpGDZpUoq | Palitos de beringela à parmesã
+CetFNw3Fp5F | Taça de borrego com cominhos
+CdcYyDrDVPq | Bife com batatas
+Cc257C_omLE | Frango toscano
+Cc9nRe8Bezc | Porco desfiado clássico
+Ccy5YnoJRtg | Sanduíche Philly cheesesteak
+Ccv-YefsHkV | Lentilhas com chouriço
+Ccow1_OLIA2 | Pimentos recheados com carne
+Ccq0LyLhQhP | Tosta de couve
+CcZ7-uWFxGJ | Tosta de queijo e sopa de tomate assado
+CcquAYgg499 | Choripán
+CcpUuu0o1sz | Burrito de birria
+CchqtAAjCc9 | Creme de abóbora
+CcTi_K6gnjW | Espetadas de tilápia
+Cbikc5Zj2c2 | Palha italiana de Oreo
+Cb0nUw2gJLl | Lemon pepper feito em casa
+Cbcyd0DDACA | Burritos de pequeno-almoço
+Ca5FLTLFcKn | Tteokbokki de papel de arroz com mozzarella
+CbF1VnEOB3V | Frango com mel e alho
+Ca2SJz0Fmrw | Tosta de queijo com jalapeño
+CbDglTSDMsL | Frango parmesão crocante
+Cas5xs-jcMV | Patacones com hogao
+CasmVekrkJy | Tequeños
+Cap3gALo4wg | Pudim de pão velho
+CanIO60oE3z | Mac and cheese
+Caz91pCo0s4 | Fettuccine Alfredo
+CZ__ozVlLJw | Rosas de maçã e canela em massa folhada
+CZ2kmz0hL_S | Carbonara à maneira certa
+Cadf_OWjxmC | Cheesecake de rolo de canela
+CacYPAWAxfg | Sopa de ratatouille com pesto
+CayFJ8Egyla | Mac and cheese cremoso
+CailmXUgj1e | Barriga de porco com maple e bourbon
+CaVRhh2Db5E | Ribeye com manteiga de alho negro
+CZ2RJ9ZJE5Y | Sanduíche de frango com pesto
+CZhfkFLB4MW | Tarteletes de café e chocolate
+CaR7A8KhXK8 | Sliders de peru, bacon e ranch
+CaQwCUWJZbR | Sanduíche de frango picante
+CaHPa08IIzc | Sanduíche de peito de pato
+CY5f1qst_QQ | Sanduíche de bife com anéis de cebola
+CZAX7LyqbGE | Crunchwrap de frango birria
+CZA0igfA6Fu | Massa com camarão
+CZAiCRzo3XO | Batatas fritas com frango buffalo
+CZMOeIYlESN | Cookies de chocolate sem ovo
+CY7StM1JfaB | Brownie
+CM0qshGH0Up | Katsu de frango e queijo
+CLbnz-yH77O | Batatas fritas com queijo
+CLWEUW0HrfU | Hambúrguer de frango com queijo
+CKJa7nil8AY | Pão achatado de aveia
+CJtI05aHUJt | Momos
+CI7uyLOnWxc | Frango ao vapor
+CI2nE0ChqcN | Salsichas crocantes com queijo
+CIwY5Z7JcKi | Rolinhos de pizza
+CIgHNGUpqLU | Pizza de pão de forma
+CHudhKCpPH4 | Milho grelhado
+CHh3sy0pnl0 | Pão com ovo e queijo
+CHXlPzwH5hQ | Halwa de chocolate

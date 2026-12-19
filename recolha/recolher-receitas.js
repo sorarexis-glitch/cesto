@@ -10,7 +10,7 @@
 // ============================================================
 import { readFile, writeFile } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';
-import { lerReceita } from './ler-receitas.js';
+import { lerReceita, fotoExiste } from './ler-receitas.js';
 
 const opcao = (nome, padrao) => { const i = process.argv.indexOf('--' + nome); return i < 0 ? padrao : Number(process.argv[i + 1]); };
 const SO = process.argv.includes('--so') ? process.argv[process.argv.indexOf('--so') + 1] : null; // só um site
@@ -23,7 +23,7 @@ const FICHEIRO = new URL('receitas-base.json', import.meta.url);
 const SITES = {
   'SaborIntenso': { mapas: ['https://www.saborintenso.com/sitemap_1.xml.gz'], filtro: /\/f(12|16|17|64|65|66|69|70|72|74|91|95|98)\/[^/]+\/$/, pausa: 2 },
   'Food From Portugal': { mapas: ['http://www.foodfromportugal.com/post-sitemap.xml', 'http://www.foodfromportugal.com/post-sitemap2.xml', 'http://www.foodfromportugal.com/post-sitemap3.xml'], filtro: /\/recipes\/./, pausa: 2 },
-  'Gastronomias': { mapas: ['https://www.gastronomias.com/sitemap.xml'], filtro: /\/receitas\/rec\d+\.htm/, pausa: 2, semNome: true },
+  // O Gastronomias saiu: é um site antigo, sem fotografias. As receitas que já cá estavam ficam.
   '24Kitchen': { mapas: ['https://www.24kitchen.pt/sitemap.xml'], filtro: /\/receita\/./, pausa: 5 },
   'Teleculinária': { mapas: [1, 2, 3, 4, 5, 6].map((n) => `https://teleculinaria.pt/wprm_recipe-sitemap${n}.xml`), filtro: /\/receitas\/./, pausa: 2 },
   'Clara de Sousa': { mapas: ['https://claradesousa.pt/receita-sitemap.xml'], filtro: /\/receita\/./, pausa: 120 },
@@ -79,9 +79,10 @@ await Promise.all(Object.entries(SITES).filter(([n]) => !SO || n === SO).map(asy
       await esperar(site.pausa);
       try {
         const r = lerReceita(await abrir(url));
-        // O Gastronomias não tem o nome no link: só aqui dá para ver se é doce
+        // Há sites sem o nome no link: só aqui dá para ver se é doce
         const nome = r?.titulo.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, '-') ?? '';
         if (!r || DOCE.test(nome) || (site.semNome && !PRATO.test(nome))) { recusadas.add(url); continue; }
+        if (r.foto && !await fotoExiste(r.foto)) r.foto = null;
         base.receitas[url] = { fonte, ...r };
         faltam--; novas++; erros = 0;
       } catch (e) { erros++; if (/404|410/.test(e.message)) recusadas.add(url); }

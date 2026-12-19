@@ -49,6 +49,24 @@ function ingredientesDoTexto(texto) {
   return []; // nunca apareceu a preparação: não era mesmo uma lista de ingredientes
 }
 
+// O ENDEREÇO da fotografia que o próprio site indica para partilhar.
+// A foto não é copiada: a app mostra-a a partir do site original.
+export function lerFoto(html, ficha = fichaGoogle(html)) {
+  const meta = [...html.matchAll(/<meta\b[^>]*>/gi)].map((m) => m[0]).find((m) => /(property|name)=["']og:image["']/i.test(m));
+  const daFicha = [ficha?.image].flat()[0];
+  const foto = meta?.match(/content=["']([^"']+)/i)?.[1] ?? (typeof daFicha === 'string' ? daFicha : daFicha?.url);
+  if (!/^https?:\/\//.test(foto ?? '') || /logo|placeholder|default/i.test(foto)) return null;
+  return foto.replace(/&amp;/g, '&').replace(/^http:/, 'https:');
+}
+
+// A fotografia ainda existe? Há páginas antigas que apontam para imagens já apagadas
+export async function fotoExiste(foto) {
+  try {
+    const r = await fetch(foto, { method: 'HEAD', headers: { 'User-Agent': 'cesto-app/1.0 (lista de compras familiar)' }, signal: AbortSignal.timeout(20000) });
+    return r.status !== 404 && r.status !== 410;
+  } catch { return true; } // falha de rede: na dúvida, fica
+}
+
 export function lerReceita(html) {
   const ficha = fichaGoogle(html);
   const corpo = html.replace(/<head[\s\S]*?<\/head>/i, '').replace(/<(script|style|noscript)[\s\S]*?<\/\1>/gi, '');
@@ -64,7 +82,7 @@ export function lerReceita(html) {
     ?? texto.match(/(\d{1,2})\s*\n?\s*(?:pessoas|por[cç][oõ]es|doses|servings)/i)?.[1]);
   const tudo = semAcentos(`${titulo} ${texto}`);
   return {
-    titulo, ingredientes,
+    titulo, ingredientes, foto: lerFoto(html, ficha),
     pessoas: pessoas >= 1 && pessoas <= 20 ? pessoas : null,
     minutos: lerTempo(ficha?.totalTime) ?? lerTempo(ficha?.prepTime),
     aparelhos: Object.keys(APARELHOS).filter((a) => APARELHOS[a].test(a === 'forno' ? tudo : semAcentos(titulo))),

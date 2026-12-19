@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { escalar, lerIngrediente } from '../docs/ingredientes.js';
 import { preparar as prepararPrecos, quantas, custo, produtosDoItem } from '../docs/precos.js';
 import { PREFERENCIAS, filtrar, cabaz, gerar, trocar } from '../docs/plano.js';
-import { preparar } from '../recolha/preparar-receitas.js';
+import { preparar, lerGuardadas } from '../recolha/preparar-receitas.js';
 import { lerReceita, lerTempo } from '../recolha/ler-receitas.js';
 
 const produto = (id, nome, embalagem, preco, precoUnidade, unidade, categoria = 'Mercearia') =>
@@ -88,5 +88,16 @@ test('aumenta as quantidades da receita', () => {
     ['1 1/2 colher de azeite', 2, '3 colher de azeite'], ['1,5 kg de batatas', 1.5, '2,25 kg de batatas'], ['2-3 cenouras', 2, '4-6 cenouras'],
     ['Sal q.b.', 2, 'Sal q.b.'], ['uma lata de atum', 2, '2 lata de atum'], ['Manteiga 50g', 2, 'Manteiga 100g'],
     ['1 kg (2 1/4 pounds) potatoes', 2, '2 kg potatoes'], ['2 x 400g cans beans', 1.5, '3 x 400g cans beans'],
-    ['1½ tsp salt', 2, '3 tsp salt'], ['300 g de frango', 1, '300 g de frango'], ['3 ovos', 0.5, '1 ½ ovos']]) assert.equal(escalar(linha, fator), certo);
+    ['1½ tsp salt', 2, '3 tsp salt'], ['300 g de frango', 1, '300 g de frango'], ['3 ovos', 0.5, '1 ½ ovos'],
+    ['½ cup (114g) butter', 0.5, '¼ cup (57g) butter'], ['Carne picada (600g)', 2, 'Carne picada (1200g)'], ['2 latas (400g) de grão', 2, '4 latas (400g) de grão']]) assert.equal(escalar(linha, fator), certo);
+});
+
+test('lê as receitas guardadas no TikTok e no Instagram', () => {
+  const [a, b, c] = lerGuardadas('# comentário\nAAA | Arroz de frango | 4 | forno | 300 g de arroz; 500 g de frango; 1 cebola\nBBB | Bolo rápido | 8 | | 200 g de farinha; 3 ovos; 100 g de açúcar\nCCC | Só no vídeo', 'Instagram', 'https://www.instagram.com/p/').map(([l, r]) => preparar(l, r));
+  assert.equal(a.link, 'https://www.instagram.com/p/AAA/'); assert.equal(a.refeicao, true); assert.deepEqual(a.aparelhos, ['forno']);
+  assert.equal(b.refeicao, false); // os doces aparecem nas receitas, mas não entram no plano
+  assert.equal(c.soVideo, true); assert.equal(c.refeicao, false);
+  // quem evita alguma coisa não vê receitas em que não se sabe o que levam
+  assert.equal(filtrar([c], { ...PREFERENCIAS, evitar: ['marisco'] }).length, 0);
+  assert.equal(filtrar([c], PREFERENCIAS).length, 1);
 });

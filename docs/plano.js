@@ -29,6 +29,8 @@ export function filtrar(receitas, prefs) {
   // "coentros" também tem de apanhar "coriander" nas receitas inglesas
   const nomesRecusados = new Set(INGREDIENTES.filter((i) => recusados.some((x) => semAcentos(i.nome).includes(x))).map((i) => i.nome));
   return receitas.filter((r) => {
+    // Só em vídeo: não se sabe o que leva, por isso não se mostra a quem evita alguma coisa
+    if (r.soVideo && (prefs.evitar.length || recusados.length)) return false;
     if (r.aparelhos.some((a) => !prefs.aparelhos.includes(a))) return false;
     if (prefs.minutos && (!r.minutos || r.minutos > prefs.minutos)) return false;
     if (prefs.evitar.some((m) => r.marcas.includes(m))) return false;

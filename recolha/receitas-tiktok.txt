@@ -1,0 +1,173 @@
+# RECEITAS GUARDADAS DO TIKTOK
+# Só o título, os ingredientes e o número do vídeo. O modo de fazer vê-se no vídeo.
+# @autor/video/numero | título | pessoas | aparelhos | ingredientes separados por ;
+# Sem ingredientes = a descrição do vídeo não os diz.
+@cozinhandocomtalita/video/7446506645796048134 | Frango cremoso com cogumelos e batatas na air fryer | 4 | airfryer | 800 g de peito de frango; 1/2 cebola; 1/2 alho-francês; 3 dentes de alho; 200 g de cogumelos; 2 colheres de sopa de manteiga; 1 colher de sopa de farinha de trigo; 1 colher de sopa de ketchup; 300 ml de natas; parmesão q.b.; salsa q.b.; 600 g de batatas; pimentão-doce q.b.; pimenta q.b.; sal q.b.; azeite q.b.
+@chefvinicordeiro/video/7425978891447110917 | Carbonara vegetariana de cogumelos | 2 | | 150 g de esparguete; 2 dentes de alho; 3 gemas; 40 g de parmesão; 200 g de cogumelos
+@patriciocarvalho21/video/7440124288256003383 | Esfirra de batata | 2 | | 300 g de batata cozida; 40 g de farinha de aveia; 90 g de farinha de milho; sal q.b.; pimenta q.b.
+@fairfiteats/video/7440927656394313006 | Burritos de frango com mel e chipotle | 10 | | 1700 g de peito de frango; 2 colheres de sopa de alho em pó; 1 colher de sopa de cebola em pó; 200 g de pimentos chipotle; 3 colheres de sopa de mel; 225 g de queijo cottage; 240 g de molho de tomate; 4 dentes de alho; 120 ml de leite magro; 180 g de arroz; 500 g de queijo mozzarella; 10 tortilhas
+@cozinheirotommy/video/7433794716770094341 | Sanduíche americana de carne, cebola e cheddar | 4 | | 2 cebolas; 15 g de manteiga; 500 g de carne picada; 8 fatias de queijo cheddar; 100 g de massa tenra; sal q.b.; pimenta q.b.
+@patriciocarvalho21/video/7441329239212821816 | Sopa de lasanha | 6 | | 1 kg de carne picada; 250 g de massa de lasanha; 2 cebolas; 3 dentes de alho; 2 colheres de sopa de concentrado de tomate; 600 g de polpa de tomate; 200 ml de natas; 150 g de queijo mozzarella; 150 g de fiambre; 1 colher de sopa de açúcar; 1 colher de chá de orégãos; 1 colher de sopa de pimentão-doce; 1 colher de sopa de salsa; manjericão q.b.; 2 folhas de louro; sal q.b.; pimenta q.b.
+@felipekoiff/video/7439484722721443128 | Cookie de frigideira | 8 | forno | 230 g de manteiga; 150 g de açúcar; 150 g de açúcar mascavado; 1 colher de sopa de baunilha; 1 ovo; 2 gemas; 300 g de farinha de trigo; 9 g de fermento em pó; 4 g de bicarbonato de sódio; 300 g de pepitas de chocolate; 1 pitada de sal
+@cheffotto/video/7421351253080296736 | Gorditas de leite condensado | 8 | | 1 lata de leite condensado; 2 ovos; 100 g de manteiga; 1 colher de chá de baunilha; 3 chávenas de farinha de trigo; 1 colher de sopa de fermento em pó; 1 pitada de sal
+@derekkchen/video/7426770550166408490 | Hong Shao Rou, barriga de porco estufada | 4 | | 680 g de barriga de porco; 6 cebolinhos; 6 fatias de gengibre; 120 ml de vinho de arroz; 2 colheres de sopa de óleo; 2 colheres de sopa de açúcar; 2 estrelas de anis; 1 pau de canela; 2 folhas de louro; 3 malaguetas; 4 colheres de sopa de molho de soja
+@kauaober/video/7420529185518636294 | Rondelli de frigideira à bolonhesa | 4 | | 300 g de carne picada; 100 g de bacon; 340 g de molho de tomate; 1/2 cebola; 2 dentes de alho; 250 g de massa de lasanha; 100 g de requeijão; 150 g de fiambre; 200 g de queijo mozzarella; manjericão q.b.; sal q.b.; pimenta q.b.
+@chefejamon/video/7418652098365099297 | Bacalhau sem natas | 4 | airfryer | 2 postas de bacalhau; 3 folhas de louro; 3 dentes de alho; 500 ml de leite; azeite q.b.; 4 batatas grandes; pimentão-doce q.b.; 30 g de manteiga; 30 g de farinha; alho em pó q.b.; noz-moscada q.b.; 1 cebola; 100 g de queijo mozzarella; sal q.b.
+@chefejamon/video/7416420351447502112 | Bifanas à moda do Porto | 3 | | 300 g de bifanas de porco; 1 cebola; 1 dente de alho; 2 folhas de louro; 1 colher de sobremesa de cominhos; 1 colher de sopa de concentrado de tomate; 1 colher de sopa de massa de pimentão; 660 ml de cerveja; azeite q.b.; picante q.b.; sal q.b.; 3 pães
+@chefvinicordeiro/video/7357333016152116486 | Arroz de couve com linguiça | 2 | | 1 chávena de arroz; 1 molho de couve; 120 g de linguiça; 1/2 cebola; 1 tomate; 2 dentes de alho; sal q.b.; pimenta q.b.
+@martimmgil/video/7384795772841217286 | T-bone com cebola caramelizada e esparguete | 2 | | 800 g de costeleta de novilho; 5 cebolas; 3 colheres de sopa de manteiga; 200 ml de natas; 1 colher de sopa de queijo creme; 150 g de cogumelos; 150 g de esparguete; sal q.b.; pimenta q.b.
+@chefvinicordeiro/video/7382220405668318469 | Dadinhos de tapioca | 6 | | 250 g de tapioca granulada; 300 g de queijo coalho; 500 ml de leite; sal q.b.; pimenta q.b.
+@cookinginthemidwest/video/7349186517744635182 | Frango barbecue com batatas e queijo | 4 | airfryer | 2 peitos de frango; 5 batatas; azeite q.b.; 2 colheres de chá de pimentão-doce; 1 colher de chá de cebola em pó; alho em pó q.b.; 2 colheres de sopa de manteiga; 3 dentes de alho; 120 ml de molho barbecue; 100 g de queijo mozzarella; sal q.b.; pimenta q.b.
+@chefvinicordeiro/video/7372918950390205701 | Arroz de pato com vinho do Porto | 4 | | 800 g de pato; 2 cebolas; 1 alho-francês; 2 cenouras; 1/2 chávena de vinho do Porto; 2 chávenas de arroz; 100 g de bacon; 1 paio; 1 colher de sopa de malagueta
+@cozidoni/video/7346628142481558789 | Massa para duas pizzas | 4 | forno | 750 g de farinha de trigo; 12 g de fermento de padeiro; 100 g de manteiga; 20 g de sal
+@ruimorschel/video/7331108026230770950 | Frango marinado com mostarda e mel | 2 | | 400 g de peito de frango; 50 g de mostarda; 20 g de mel; 30 g de alho; sal q.b.; pimenta q.b.
+@chefzealand/video/7327416260466183467 | Katsudon, costeleta panada com ovo e arroz | 2 | | 1 costeleta de porco; 4 ovos; farinha q.b.; 60 g de pão ralado; óleo q.b.; 1 cebola grande; 480 ml de caldo de galinha; 2 colheres de sopa de açúcar; 60 ml de molho de soja; 60 ml de mirin; 160 g de arroz; 1 cebolinho; sal q.b.; pimenta q.b.
+@igorochareceitas/video/7321746927010254085 | Bolo gelado de brigadeiro | 12 | forno | 3 ovos; 700 ml de leite; 100 ml de óleo; 300 g de açúcar; 9 colheres de sopa de chocolate em pó; 2 chávenas de farinha de trigo; 1 colher de sopa de fermento em pó; 1 colher de chá de bicarbonato de sódio; 2 colheres de sopa de manteiga; 2 latas de leite condensado; 400 ml de natas; 200 g de chocolate
+@tpmjuferraz/video/7320942217047117061 | Bolo de brigadeiro cremoso | 12 | forno | 3 ovos; 600 ml de leite; 120 ml de óleo; 300 g de açúcar; 2 chávenas de farinha de trigo; 2 chávenas de chocolate em pó; 1 colher de sopa de fermento em pó; 2 colheres de sopa de manteiga; 1 lata de leite condensado; 100 ml de natas; 120 g de chocolate de leite
+@ferrarirecomenda/video/7298462083224538374 | Salgado recheado com linguiça e queijo | 7 | forno | 300 ml de leite; 100 ml de óleo; 1 ovo; 5 g de fermento de padeiro; 2 colheres de sopa de açúcar; 500 g de farinha de trigo; 1 linguiça; 200 g de queijo mozzarella; 1 tomate; 1/2 cebola; orégãos q.b.; sal q.b.
+@chihirocooks/video/7273213729313967403 | Caril japonês com porco panado | 4 | | 230 g de caril japonês em cubos; 3 cebolas; 2 cenouras; 15 g de alho; 15 g de gengibre; 1 colher de chá de cominhos; 600 g de lombo de porco; farinha q.b.; 2 ovos; 100 g de pão ralado; 300 g de arroz; óleo q.b.; sal q.b.
+@kauaober/video/7272466807246572806 | Bife ao molho de alho e queijo | 2 | | 4 bifes de vaca; 2 dentes de alho; 1 colher de sopa de manteiga; 1 colher de sopa de farinha de trigo; 350 ml de leite; 70 g de queijo mozzarella; cebolinho q.b.; sal q.b.; pimenta q.b.
+@chihirocooks/video/7260647066223889706 | Tonkatsu com molho de miso | 2 | | 400 g de lombo de porco; farinha q.b.; 1 ovo; 60 g de pão ralado; 160 g de arroz; 150 g de couve; sementes de sésamo q.b.; 100 g de miso; 100 ml de mirin; 1 colher de sopa de molho de soja; 4 colheres de sopa de açúcar; sal q.b.
+@patriciocarvalho21/video/7257649951851695365 | Tosta mista crocante com piscina de cheddar | 2 | | 4 fatias de pão de forma; 6 fatias de fiambre; 10 fatias de queijo mozzarella; 2 colheres de sopa de manteiga; 200 ml de leite; 1 colher de sopa de farinha de trigo; 200 g de queijo cheddar; noz-moscada q.b.; pimentão-doce q.b.; sal q.b.
+@brucduarte/video/7257196103437798661 | Nuggets saudáveis na air fryer | 2 | airfryer | 250 g de peito de frango; 1 batata grande; 1 ovo; 1/2 cebola; 35 g de farinha de aveia; sal q.b.
+@aussiefitness/video/7244493688326458631 | Hambúrguer de frango crocante com bacon e queijo | 2 | airfryer | 200 g de peito de frango; 1 ovo; 40 g de cornflakes; alface q.b.; 2 fatias de queijo cheddar; 40 g de bacon; 50 g de maionese; 10 g de picante; 2 pães de hambúrguer; pimentão-doce q.b.; alho em pó q.b.; sal q.b.
+@aussiefitness/video/7239663920401730824 | McChicken duplo caseiro | 2 | airfryer | 440 g de frango picado; 2 colheres de chá de alho em pó; 1 colher de chá de cebola em pó; 40 g de pão ralado; 2 pães de hambúrguer; alface q.b.; 50 g de maionese; 1 colher de chá de mostarda; sal q.b.; pimenta q.b.
+@ferrarirecomenda/video/7208228984717413638 | Temperos caseiros: lemon pepper, cebola e alho em pó | 20 | | 8 limas; 15 g de pimenta; 1 kg de cebola; 500 g de alho
+@mmreceitasbr/video/7196058092977523974 | Joelho de fiambre e queijo | 8 | forno | 500 g de farinha de trigo; 250 ml de leite; 1 ovo; 1 gema; 2 colheres de sopa de margarina; 2 colheres de sopa de açúcar; 10 g de fermento de padeiro; 200 g de queijo mozzarella; 200 g de fiambre; requeijão q.b.; orégãos q.b.; sal q.b.
+@stealth_health_life/video/7174184843670981930 | Sanduíche de frango crocante com sriracha | 2 | airfryer | 340 g de peito de frango; 10 g de farinha; 2 ovos; 40 g de cornflakes; 2 pães de hambúrguer; 90 g de iogurte grego; 30 g de picante; pepino em conserva q.b.; alho em pó q.b.; sal q.b.
+@derekkchen/video/7177053765927914798 | Sopa chinesa de ovo | 4 | | 1200 ml de caldo de galinha; 3 cebolinhos; 3 fatias de gengibre; 3 dentes de alho; 4 colheres de sopa de amido de milho; 3 ovos; 1 colher de chá de óleo de sésamo; pimenta q.b.; sal q.b.
+@joaopinheeiro/video/7174011837317385477 | Tirinhas de frango crocantes com aioli | 4 | | 800 g de coxas de frango; 50 g de cebola; 30 g de alho; pimentão-doce q.b.; 300 g de farinha de trigo; 1 ovo; 100 g de maionese; óleo q.b.; pimenta q.b.; sal q.b.
+@patriciocarvalho21/video/7177388202234350853 | Pão de bacon | 4 | airfryer | 120 g de bacon; 4 colheres de sopa de maionese; 2 colheres de sopa de requeijão; 2 dentes de alho; 100 g de queijo mozzarella; 1 colher de sopa de cebolinho; 1 baguete; sal q.b.; pimenta q.b.
+@kauaober/video/7174128857157553414 | Massa ao limão | 5 | | 500 g de esparguete; 3 limões; 3 dentes de alho; 70 g de manteiga; 50 ml de azeite; malagueta q.b.; manjericão q.b.
+@ggbrasa/video/7171188877464587525 | Perna de borrego com tomate seco e harissa | 8 | forno | 2 kg de perna de borrego; 3 colheres de sopa de tomate seco; 1 chávena de azeitonas; 7 dentes de alho; 60 g de pinhões; 2 colheres de sopa de alecrim; 2 colheres de sopa de tomilho; 3 colheres de sopa de concentrado de tomate; 1 colher de chá de coentros em pó; 1 colher de chá de cominhos; 1 colher de chá de pimentão-doce; 1 colher de sopa de picante; 25 ml de vinagre; 1/2 cebola roxa; azeite q.b.; sal q.b.
+@amopaocaseiro/video/7168589587432951045 | Pão caseiro simples | 6 | forno | 500 g de farinha de trigo; 10 g de sal; 5 g de fermento de padeiro; 15 g de azeite
+@casalperdidinho/video/7154149289181056261 | Donuts da tia Glória | 10 | | 250 ml de leite; 10 g de fermento de padeiro; 4 colheres de sopa de açúcar; 2 ovos; 100 g de margarina; 4 chávenas de farinha de trigo; óleo q.b.; sal q.b.
+@eeeats_s/video/7143339095161425157 | Frango cremoso com parmesão | 3 | | 2 peitos de frango; 1 colher de chá de alho em pó; 1 colher de chá de cebola em pó; 1/2 cebola; 20 ml de vinho branco; 200 ml de natas; 30 g de queijo mozzarella; 20 g de parmesão; azeite q.b.; sal q.b.; pimenta q.b.
+@riq_monteiro/video/7120014993197649157 | Pãezinhos chineses a vapor com porco | 4 | | 300 g de farinha; 185 ml de leite; 30 g de açúcar; 1 colher de sopa de óleo; 2 colheres de chá de fermento de padeiro; 300 g de lombo de porco; 2 colheres de sopa de molho de soja; 2 colheres de sopa de molho de ostras; 1 colher de chá de óleo de sésamo; 1 colher de sopa de amido de milho; 1/2 cebola; 1 molho de cebolinho; sal q.b.
+@chefvinicordeiro/video/7411139580994292998 | Mojito | 1 | | 1 molho de hortelã; 2 colheres de chá de açúcar; 1 lima; 50 ml de rum; 150 ml de água com gás
+@chefvinicordeiro/video/7380736268113562885 | Nhoque à carbonara | 2 | | 3 batatas; 4 gemas; 80 g de parmesão; 100 g de farinha de trigo; 50 g de bacon; sal q.b.
+@chefvinicordeiro/video/7372557909768621317 | Batatas com bacon, queijo e molho ranch | 4 | | 600 g de batatas fritas congeladas; 100 g de bacon; 100 g de queijo flamengo; 100 g de queijo mozzarella; 1/2 chávena de maionese; 125 g de iogurte natural; cebolinho q.b.; salsa q.b.; alho em pó q.b.; sal q.b.; pimenta q.b.
+@decopadilla/video/7286212879429176582 | Pãozinho de iogurte recheado com carne e queijo | 4 | | 200 g de farinha de trigo; 170 g de iogurte natural; 400 g de carne picada; 4 fatias de queijo mozzarella
+@decopadilla/video/7179349256891813125 | Nuggets com bacon na air fryer | 3 | airfryer | 500 g de coxas de frango; 60 g de bacon; 2 dentes de alho; 2 ovos; 50 g de farinha de trigo; 80 g de pão ralado; sal q.b.
+@kauaober/video/7172272796028980486 | Salsichas em massa de pastel | 4 | airfryer | 8 salsichas; 250 g de massa folhada
+@decopadilla/video/7156716771066596614 | Camembert panado com mel na air fryer | 4 | airfryer | 1 queijo camembert; 30 g de farinha de trigo; 1 ovo; 50 g de pão ralado; mel q.b.
+@tvchurrasco/video/7151851483007356166 | Bife na air fryer | 2 | airfryer | 2 bifes de vaca; sal q.b.; pimenta q.b.
+@decopadilla/video/7143356635623279878 | Burrata com pesto, alho confitado e mortadela | 4 | | 1 burrata; 100 g de mortadela; 3 molhos de manjericão; 1/2 limão; 50 g de cajus; 30 g de parmesão; 2 cabeças de alho; 150 ml de azeite; sal q.b.
+# ---------- Só vídeo ----------
+@ruimorschel/video/7456897163642113286 | Tapioca perfeita
+@thegoldenbalance/video/7422273073434365215 | Frango Alfredo com massa
+@lucasfbrigato/video/7358542413712985349 | Tirinhas de carne com creme de batata e bacon
+@thegoldenbalance/video/7357022993140256043 | Frango pipoca com manteiga e mel
+@cookingwithbello/video/7302495795457035553 | Pasta crocchè
+@soul_milk_kiss_lil_six/video/7301854324009766186 | Naco, o taco com nachos
+@testtips.us/video/7288476167898729774 | Jantar de batata e carne
+@hyzer_tc/video/7278020383201152289 | Marry-me chicken, frango cremoso
+@receitassdevo/video/7268654230121237765 | Palha italiana recheada
+@thechefspice/video/7257677656525753642 | Dip de frango buffalo
+@receitassdevo/video/7265094090285436165 | Fricassé de linguiça na frigideira
+@arthurpaek/video/7256529111068282154 | Tonkatsu, porco panado japonês
+@maxthemeatguy/video/7258704081596763438 | Picanha chip
+@andy_cooks/video/7254514619576831234 | Sopa com tosta de queijo
+@chane_park/video/7250427174916869378 | Mille-feuille nabe, couve e carne em caldo
+@ice.karimcooks/video/7241401746092838187 | Sanduíche de frango com alho e parmesão
+@bankiii/video/7257480975414824198 | Camarão frito
+@thechefziad/video/7257983323748846874 | Barriga de porco estufada
+@receitaefacil/video/7253186600216055046 | Almoço rápido de uma panela
+@cooker.girl/video/7161007140952395014 | Frango à caçadora
+@ggbrasa/video/7187883363468905733 | Burrata caseira
+@foodinfivemins/video/7185864417119063301 | Wraps para a semana
+@chwybacon/video/7155544906520464646 | Pão naan
+@ogro.zera/video/7181992669038611717 | Farofa de bacon
+@jujumaoo/video/7179946360643292442 | Crepes crocantes de inspiração japonesa
+@mattiastable/video/7160693133133548806 | Chimichurri
+@laurent.dagenais/video/7177764657577430278 | Aligot, puré de batata com queijo
+@gohanplz/video/7165716422558043397 | Caril caseiro
+@salt_hank/video/7165957959808339243 | Cheesy gordita crunch
+@mattiastable/video/7175163506491165957 | Agridoce à chinesa
+@riq_monteiro/video/7148542292754713862 | Arroz frito
+@eopratododiahj/video/7173623311446871302 | Pão de alho
+@firstwefeast/video/7175911110502026539 | Molho do Big Mac
+@andy_cooks/video/7156183087213333761 | Biryani de frango
+@itsqcp/video/7174530242101464362 | Massa com molho de carne
+@ggbrasa/video/7172545635483127046 | Bacalhau na brasa
+@ice.karimcooks/video/7166831372118658350 | Frango com sésamo na air fryer
+@cookingwithbello/video/7168524762501631237 | Sofficini, crepes panados recheados
+@mayckecoimbra/video/7170828568891526406 | Francesinha do Porto
+@foodkagechris/video/7146858990863912198 | Udon de caril
+@chihirocooks/video/7137817773501205802 | Sopa de somen com frango
+@usajalandhar/video/7169674805342588206 | Frango na manteiga indiano
+@owen.han/video/7166259864640048427 | Gerber sandwich, pão de alho com fiambre e queijo
+@thiagosodre_/video/7164891753424768261 | Hambúrguer Mc Brasil caseiro
+@foodiechina888/video/7154772229794909442 | Ovos fritos agridoces
+@danichoma/video/7161072431816363269 | Massa cozida no leite
+@patrickzeinali/video/7161200158858890539 | Brownie
+@two.plaid.aprons/video/7156272108861984043 | Frango com laranja
+@piuecabelo/video/7140766984270089477 | Pão com ovo
+@derekkchen/video/7163695669444660522 | Sopa de massa com carne à taiwanesa
+@cookshowtrevor/video/7154462020451077422 | Pizza fettuccine Alfredo
+@chef.jeannours/video/7158878117887528197 | Queijo Mont d'Or no forno com enchidos
+@balkandad/video/7131040137399504129 | Filet-o-fish caseiro
+@cookingwithbello/video/7163344878783548678 | Mozzarella caseira
+@ericknaoki_/video/7151143554620968198 | Mini tarte de maçã
+@thehealchef/video/7140648067291761925 | Sopa de cebola francesa
+@babeishungry/video/7148352674075806978 | Coxinha
+@almanaquesos/video/7161900013583404294 | Panqueca de pão de queijo
+@airfrypapi/video/7144857888526257451 | Pão achatado com camarão, limão e alho
+@g_bque/video/7134798946504838442 | Tiras de frango com mel e chipotle
+@chefmaxmariola/video/7154780400844426502 | Massa à amatriciana
+@kauaober/video/7154090797099388165 | Hash brown de batata
+@patrickzeinali/video/7154149678618021162 | Bolo fofo japonês
+@flakeysalt/video/7126607846371970350 | Batatas fritas
+@danichoma/video/7148074169652006150 | Fricassé de frango com requeijão
+@riq_monteiro/video/7147438775570877701 | Batata frita perfeita
+@riq_monteiro/video/7147062131114904838 | Carbonara
+@canseideserchef/video/7144429494944795909 | Arroz de costela
+@ggbrasa/video/7137306697680375046 | Hambúrguer cubano
+@riq_monteiro/video/7136596174433160454 | Muffin inglês
+@decopadilla/video/7132235870626680069 | Carbonara com alho
+@riq_monteiro/video/7144094055377554694 | Pão de hambúrguer
+@appetite.life/video/7123638709479558406 | Panquecas estaladiças
+@rickbolzani/video/7140034939273104646 | X-Bacon
+@flakeysalt/video/7113289147913178411 | Pastrami
+@oandresim/video/7133168181048347910 | Barcos de batata com almôndegas
+@decopadilla/video/7132985360098921733 | Pão com linguiça e queijo na air fryer
+@veganbunnyelle/video/7128477601026411822 | Crunchwrap vegan
+@kauaober/video/7129573853864430854 | Chili mexicano
+@cheffotto/video/7128443613503048965 | Maionese de bacon
+@rickbolzani/video/7127408350425386246 | Yakisoba na brasa
+@evelynliu/video/7126171664571796742 | Ovos marinados com arroz
+@chefhelena/video/7126685424717761798 | Bibimbap
+@ramonvitor/video/7125993940565708037 | Tarte de manteiga escocesa
+@rangotapronto/video/7099976312772709638 | Banoffee
+@mohindi/video/7122083443999132933 | S'mores
+@riq_monteiro/video/7124009392986672390 | Cookie da Levain Bakery
+@rickbolzani/video/7123708533551418629 | Peito de frango suculento com risoto de limão
+@rickbolzani/video/7123339476092439814 | Picanha grelhada inteira
+@decopadilla/video/7122230655517199622 | Cascas de batata na air fryer
+@fabio_masterchef/video/7121347274818571525 | Sopa de abóbora com caril e leite de coco
+@kauaober/video/7120636979309563142 | Pudim de café
+@samseats/video/7117661224942259462 | Entrecosto barbecue
+@fe.mendes.fe/video/7121454905906253061 | Arroz para sushi
+@anmunix/video/7118185282016496901 | Farofa de mortadela
+@terapianofogo/video/7114401997276597509 | Sandes de camarão
+@fileminholi/video/7115125500460223750 | Waffle burger
+@rickbolzani/video/7115521824947031301 | Cachaço assado e batatas com cheddar
+@pizzeria.vulcanica/video/7102583737015209222 | Pizza capricciosa
+@cookingwithbello/video/7089106793342831877 | Carbonara italiana
+@thehealchef/video/7110997052758314246 | The Gatsby, sanduíche sul-africana
+@thehealchef/video/7108356822557314310 | Entrecosto agridoce
+@thepantryboy/video/7107878868714917122 | Udon de caril com porco panado
+@bamboooyah/video/7107746684091911466 | Caril katsu
+@theroamingchef/video/7106835165468511494 | Porco salteado com espinafres e ugali
+@rickbolzani/video/7105489907610684678 | Costela desossada recheada no espeto
+@chefbda/video/7105658373894311174 | Hambúrguer de alheira
+@thigas/video/7105112095443684614 | Maionese de alho e mostarda
+@cheffotto/video/7105049068195417350 | Molho branco fácil
+@rickbolzani/video/7105134199316761862 | Rabada
+@dan.sum/video/7104366816083954949 | Mini tanghulu de morango
+@ofefaz/video/7103915812251077894 | Mocha branco
+@thomas_straker/video/7104283097365007621 | Manteiga de beterraba
+@rickbolzani/video/7103641253106978053 | Salmão grelhado em folha de cedro
+@itsqcp/video/7097342976418008366 | Massa de limão
+@danielerossichef/video/7102007109235100933 | Paccheri com bacalhau e tomate
+@cucinaconruben/video/7101668877943196933 | Lasanha verde

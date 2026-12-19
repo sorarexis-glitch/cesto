@@ -39,10 +39,22 @@ const hoje = () => new Date().toLocaleDateString('sv-SE'); // "2026-12-19"
 const botao = (texto, classe, aoTocar) => el('button', { type: 'button', className: classe, textContent: texto, onclick: aoTocar });
 const descricao = (r) => [r.fonte, r.minutos ? `${r.minutos} min` : null].filter(Boolean).join(', ');
 
+// Fotografia da receita. As dos sites vêm do próprio site; se falhar, fica só o fundo
+function foto(r, classe) {
+  const caixa = el('span', { className: classe });
+  if (r.foto) {
+    const img = el('img', { src: r.foto, alt: '', loading: 'lazy', decoding: 'async', referrerPolicy: 'no-referrer' });
+    img.onerror = () => img.remove();
+    caixa.append(img);
+  }
+  return caixa;
+}
+
 // Uma receita numa lista
 function linhaReceita(r, titulo, ...botoes) {
   return el('li', { className: 'refeicao' },
-    el('button', { type: 'button', className: 'artigo', onclick: () => abrirReceita(r) },
+    el('button', { type: 'button', className: 'artigo com-foto', onclick: () => abrirReceita(r) },
+      foto(r, 'miniatura'),
       titulo ? el('span', { className: 'detalhe', textContent: titulo }) : null,
       el('span', { className: 'nome', textContent: r.titulo }),
       el('span', { className: 'detalhe', textContent: descricao(r) })),
@@ -122,7 +134,7 @@ function abrirPerguntas() {
       loja: f.get('loja'), minutos: Number(f.get('minutos')),
       aparelhos: f.getAll('aparelhos'), evitar: f.getAll('evitar'), naoGosto: f.get('naoGosto').trim(),
     };
-    const resultado = gerar(receitas.filter((r) => r.refeicao), novas, lojas);
+    const resultado = gerar(receitas.filter((r) => r.refeicao && r.foto), novas, lojas);
     if (!resultado) { avisoNoEcra('Nenhuma receita serve para estas respostas. Tira alguma restrição.'); return; }
     $('janela-plano').close();
     guardar({ prefs: novas, refeicoes: resultado.refeicoes.map((r) => r.link), inicio: hoje(), noCesto: false });
@@ -190,11 +202,24 @@ function abrirReceita(r, pessoas = prefs().pessoas) {
   const p = { ...prefs(), pessoas };
   const { loja, total } = lojaMaisBarata(lojas, [r], p);
   const mudar = (n) => { const y = $('janela-plano').scrollTop; abrirReceita(r, n); $('janela-plano').scrollTop = y; };
+  const ver = el('a', { className: 'ligacao', href: r.link, target: '_blank', rel: 'noopener noreferrer', textContent: r.guardada ? `Ver no ${r.fonte}` : `Ver como se faz em ${r.fonte}` });
   const noPlano = guardado().refeicoes?.includes(r.link);
   const janela = $('janela-plano');
+  // Guardada sem ingredientes escritos: mostra-se a foto e o link, sem inventar nada
+  if (r.soVideo) {
+    janela.replaceChildren(
+      el('h2', { textContent: r.titulo }),
+      foto(r, r.guardada ? 'foto-grande ao-alto' : 'foto-grande'),
+      el('p', { textContent: `Os ingredientes desta receita só aparecem no ${r.fonte}. Por isso não dá para fazer contas nem lista de compras.` }),
+      ver, el('div', { className: 'acoes' }, botao('Fechar', 'discreto', () => janela.close())));
+    if (!janela.open) janela.showModal();
+    janela.scrollTop = 0;
+    return;
+  }
   janela.replaceChildren(
     el('h2', { textContent: r.titulo }),
     el('p', { className: 'pequeno', textContent: [descricao(r), `receita para ${r.pessoas}${r.certo ? '' : ' (estimativa)'}`, ...r.aparelhos.map((a) => APARELHOS[a].toLowerCase())].join(', ') }),
+    foto(r, r.guardada ? 'foto-grande ao-alto' : 'foto-grande'),
     el('div', { className: 'quantidade' },
       el('button', { type: 'button', textContent: '−', ariaLabel: 'Menos uma pessoa', disabled: pessoas <= 1, onclick: () => mudar(pessoas - 1) }),
       el('strong', { textContent: `${pessoas} ${pessoas === 1 ? 'pessoa' : 'pessoas'}` }),
@@ -203,8 +228,8 @@ function abrirReceita(r, pessoas = prefs().pessoas) {
     botao('Fazer lista de compras', 'principal', () => abrirCompras([r], p, loja, true)),
     el('ul', { className: 'ingredientes' }, ...r.ingredientes.map(([linha, nome]) =>
       // Nas receitas inglesas, o nome em português vem à frente
-      el('li', {}, INGLESES.includes(r.fonte) && nome ? el('strong', { textContent: `${nome}: ` }) : null, escalar(linha, pessoas / r.pessoas)))),
-    el('a', { className: 'ligacao', href: r.link, target: '_blank', rel: 'noopener noreferrer', textContent: `Ver como se faz em ${r.fonte}` }),
+      el('li', {}, (r.ingles || INGLESES.includes(r.fonte)) && nome ? el('strong', { textContent: `${nome}: ` }) : null, escalar(linha, pessoas / r.pessoas)))),
+    ver,
     el('div', { className: 'acoes' },
       botao('Fechar', 'discreto', () => janela.close()),
       noPlano ? botao('Tirar do plano', '', () => {
@@ -228,16 +253,17 @@ export async function desenharReceitas(novasLojas) {
   await carregar();
   if (!receitas) return;
   const termos = semAcentos($('texto-receitas').value).split(/[,\s]+/).filter((x) => x.length > 1);
-  const base = $('so-servem').checked ? filtrar(receitas, prefs()) : receitas;
+  const base = ($('so-servem').checked ? filtrar(receitas, prefs()) : receitas).filter((r) => r.guardada || !$('so-guardadas').checked);
   // Cada palavra tem de aparecer no título ou nos ingredientes; título primeiro
   const achadas = base.map((r) => {
     const titulo = semAcentos(r.titulo);
     const tudo = `${titulo} ${semAcentos(r.ingredientes.flatMap(([l, n]) => [l, n ?? '']).join(' '))}`;
     return { r, n: termos.every((t) => titulo.includes(t)) ? 2 : termos.every((t) => tudo.includes(t)) ? 1 : 0 };
-  }).filter((x) => x.n).sort((a, b) => b.n - a.n).map((x) => x.r);
+  }).filter((x) => x.n).sort((a, b) => b.n - a.n || Boolean(b.r.foto) - Boolean(a.r.foto)) // as que não têm foto ficam para o fim
+    .map((x) => x.r);
   $('conta-receitas').textContent = `${achadas.length} ${achadas.length === 1 ? 'receita' : 'receitas'}`;
   $('lista-receitas').replaceChildren(...achadas.slice(0, quantasMostrar).map((r) => {
-    const preco = custoPorPessoa(r);
+    const preco = r.soVideo ? 0 : custoPorPessoa(r);
     return linhaReceita(r, null, preco ? el('span', { className: 'preco', title: 'Por pessoa', textContent: `${euros(preco)}/pes.` }) : null);
   }));
   $('mais-receitas').hidden = achadas.length <= quantasMostrar;
@@ -255,4 +281,5 @@ function custoPorPessoa(r) {
 }
 $('texto-receitas').oninput = () => { quantasMostrar = 30; desenharReceitas(lojas); };
 $('so-servem').onchange = () => desenharReceitas(lojas);
+$('so-guardadas').onchange = () => { quantasMostrar = 30; desenharReceitas(lojas); };
 $('mais-receitas').onclick = () => { quantasMostrar += 30; desenharReceitas(lojas); };
