@@ -1,5 +1,5 @@
 {"lojas":{
-"continente":{"atualizado":"2026-12-19T02:12:00.446Z","produtos":[
+"continente":{"atualizado":"2026-12-19T02:29:43.658Z","produtos":[
 {"id":"2001328","nome":"Óleo Alimentar Fula","marca":"Fula","embalagem":"3 lt","preco":6.39,"precoUnidade":2.13,"unidade":"l","categoria":"Mercearia/Azeite, Óleo e Vinagre/Óleo"},
 {"id":"2002056","nome":"Pickles sem Glúten Ferbar","marca":"Ferbar","embalagem":"345 gr (peso escorrido 180 gr)","preco":1.6,"precoUnidade":8.89,"unidade":"kg","categoria":"Mercearia/Conservas/Cogumelos, Milho, Ervilhas"},
 {"id":"2002229","nome":"Molho de Alho Calvé","marca":"Calvé","embalagem":"250 ml","preco":1.94,"precoUnidade":7.76,"unidade":"kg","categoria":"Mercearia/Molhos, Temperos e Sal/Molhos"},
@@ -9627,6 +9627,7 @@
 {"id":"8766347","nome":"The Miracle Window&Glass Cleaner The Pink Stuff","marca":"The Pink Stuff","embalagem":"750 ml","preco":2.49,"precoUnidade":3.32,"unidade":"l","categoria":"Limpeza/Chão e Superfícies/Limpa Vidros"},
 {"id":"8766377","nome":"Desodorizante Spray Invisible Black&White Original Nivea","marca":"Nivea","embalagem":"250 ml","preco":3.99,"precoUnidade":15.96,"unidade":"l","categoria":"Higiene e Cuidado Pessoal/Corpo/Desodorizantes"},
 {"id":"8766395","nome":"Bem-Estar Líquido Pêssego e Maracujá sem Lactose Continente Equilíbrio","marca":"Continente Equilíbrio","embalagem":"640 gr (4 un)","preco":1.79,"precoUnidade":2.8,"unidade":"kg","categoria":"Laticínios e Ovos/Iogurtes e Outros Lácteos/Líquidos"},
+{"id":"8766532","nome":"Bem-Estar Líquido Cereais e Sementes sem Lactose Continente Equilíbrio","marca":"Continente Equilíbrio","embalagem":"640 gr (4 un)","preco":1.79,"precoUnidade":2.8,"unidade":"kg","categoria":"Laticínios e Ovos/Iogurtes e Outros Lácteos/Líquidos"},
 {"id":"8766548","nome":"Bem-Estar Líquido Frutos Vermelhos sem Lactose Continente Equilíbrio","marca":"Continente Equilíbrio","embalagem":"640 gr (4 un)","preco":1.79,"precoUnidade":2.8,"unidade":"kg","categoria":"Laticínios e Ovos/Iogurtes e Outros Lácteos/Líquidos"},
 {"id":"8766658","nome":"Bem-Estar Pedaços Frutos Vermelhos sem Lactose Continente Equilíbrio","marca":"Continente Equilíbrio","embalagem":"500 gr (4 un)","preco":1.79,"precoUnidade":3.58,"unidade":"kg","categoria":"Laticínios e Ovos/Iogurtes e Outros Lácteos/Pedaços"},
 {"id":"8766659","nome":"Bem-Estar Pedaços Cereais e Sementes sem Lactose Continente Equilíbrio","marca":"Continente Equilíbrio","embalagem":"500 gr (4 un)","preco":1.79,"precoUnidade":3.58,"unidade":"kg","categoria":"Laticínios e Ovos/Iogurtes e Outros Lácteos/Pedaços"},
@@ -10851,7 +10852,7 @@
 {"id":"t&aacute;bua4","nome":"Tábua Sabores da Nossa Terra","marca":"","embalagem":"","preco":24.42,"precoUnidade":null,"unidade":"","categoria":"Charcutaria e Queijos/Tábuas e Aperitivos"},
 {"id":"t&aacute;bua5","nome":"Tábua Seleção Europeia","marca":"","embalagem":"","preco":30.03,"precoUnidade":null,"unidade":"","categoria":"Charcutaria e Queijos/Tábuas e Aperitivos"}
 ]},
-"pingodoce":{"atualizado":"2026-12-19T02:03:46.475Z","produtos":[
+"pingodoce":{"atualizado":"2026-12-19T02:23:13.371Z","produtos":[
 {"id":"1000005","nome":"Polvo Limpo Congelado 0,8 a 1,5kgs","marca":"Nossa Peixaria","embalagem":"cerca de 1 kg","preco":10.99,"precoUnidade":10.99,"unidade":"kg","categoria":"Peixaria/Congelado"},
 {"id":"1000109","nome":"Barras de Muesli Sabor Caramelo Salgado","marca":"Pingo Doce","embalagem":"0.16 Kg","preco":1.99,"precoUnidade":12.44,"unidade":"kg","categoria":"Bolachas, Cereais e Guloseimas/Barras de Cereais"},
 {"id":"1000183","nome":"Iogurte Magro Cremoso Pêssego e Maracujá","marca":"Pingo Doce","embalagem":"0.5 Kg","preco":1.29,"precoUnidade":2.58,"unidade":"kg","categoria":"Iogurtes e Sobremesas/Iogurtes Magros"},
