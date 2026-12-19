@@ -17,9 +17,9 @@ permissions:
   pages: write       # publicar o site
   id-token: write    # exigido pelo GitHub Pages
 
-# Nunca duas vezes ao mesmo tempo
+# Nunca duas recolhas ao mesmo tempo. Publicar código novo não espera pela recolha, que é demorada
 concurrency:
-  group: cesto
+  group: cesto-${{ github.event_name == 'push' && 'publicar' || 'recolher' }}
   cancel-in-progress: false
 
 jobs:
@@ -58,7 +58,9 @@ jobs:
           git config user.name "robo-dos-precos"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/dados recolha/receitas-base.json recolha/codigos-vistos.json
-          git diff --cached --quiet || (git commit -m "Preços de $(date +%d/%m/%Y)" && git push)
+          git diff --cached --quiet || git commit -m "Preços de $(date +%d/%m/%Y)"
+          git pull --rebase   # o código pode ter mudado durante a recolha
+          git push
 
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
