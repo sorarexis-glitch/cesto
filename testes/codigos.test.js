@@ -1,5 +1,6 @@
 // Testes dos códigos de barras
 import test from 'node:test';
+import { arrumar, corredor } from '../docs/corredores.js';
 import assert from 'node:assert/strict';
 import { codigoValido, chave, mesmoNome, obvio, parecidos } from '../docs/codigos.js';
 import { custo, lojaDaFamilia, preparar, produtosDoItem } from '../docs/precos.js';
@@ -38,4 +39,12 @@ test('só risca sem perguntar quando é óbvio', () => {
   assert.equal(obvio('Arroz Agulha', itens)?.nome, 'arroz');
   for (const n of ['Leite de coco', 'Chocolate de leite', 'Bolacha Maria', '']) assert.equal(obvio(n, itens), null, n);
   assert.equal(obvio('Leite Magro', [...itens, { id: 9, nome: 'leite magro' }]), null); // dois possíveis: pergunta
+});
+
+test('arruma a lista por corredores', () => {
+  for (const [c, certo] of [['Frutas e Vegetais/Cogumelos', 'Frutas e legumes'], ['Porco', 'Talho'], ['Peixaria/Marisco Congelado', 'Congelados'], ['Mercearia/Leite Condensado e de Coco', 'Mercearia'],
+    ['Bebidas de Cereais', 'Mercearia'], ['Bebidas e Garrafeira/Vinhos', 'Bebidas'], ['Leite e Bebidas Vegetais/Leite Magro', 'Leite, ovos e iogurtes'], ['Bebé e Criança/Fraldas T3-T4', 'Bebé'], [undefined, 'Outros']]) assert.equal(corredor(c), certo, c);
+  const itens = [{ id: 1, nome: 'detergente' }, { id: 2, nome: 'xpto' }, { id: 3, nome: 'maçã' }];
+  const produtos = new Map([[1, { a: { categoria: 'Limpeza/Roupa' } }], [3, { a: { categoria: '' }, b: { categoria: 'Frutas e Legumes/Frutas' } }]]);
+  assert.deepEqual(arrumar(itens, produtos).map((g) => g.nome), ['Frutas e legumes', 'Limpeza e casa', 'Outros']);
 });

@@ -60,7 +60,7 @@
 
     <main>
       <p id="lista-vazia">A lista está vazia. Escreve em cima o que falta em casa. Podes separar vários artigos com vírgulas.</p>
-      <ul id="por-comprar" class="lista"></ul>
+      <div id="por-comprar"></div>
       <section id="zona-riscados" hidden>
         <div class="titulo-riscados"><h2>No carrinho</h2><button id="limpar" class="discreto">Limpar riscados</button></div>
         <ul id="riscados" class="lista"></ul>
@@ -99,11 +99,16 @@
 
   <!-- Janela da câmara (ecra-camara.js) -->
   <dialog id="janela-camara" aria-label="Ler códigos de barras">
+    <div class="dois-modos" role="group" aria-label="O que fazer com o que leres">
+      <button type="button" data-modo="lista">Pôr na lista</button>
+      <button type="button" data-modo="carrinho">Já no carrinho</button>
+    </div>
     <div class="visor">
       <video id="video" playsinline muted hidden></video>
+      <button id="zoom" type="button" aria-pressed="false" hidden>Zoom</button>
       <button id="luz" type="button" aria-pressed="false" hidden>Luz</button>
     </div>
-    <label class="onde">Estou no
+    <label id="zona-onde" class="onde">Estou no
       <select id="onde-estou">
         <option value="">Continente ou Pingo Doce</option>
         <option value="intermarche">Intermarché (escrevo os preços)</option>
@@ -115,6 +120,8 @@
       <input id="numero-codigo" inputmode="numeric" maxlength="20" autocomplete="off" aria-label="Número do código de barras" placeholder="Ou escreve o número">
       <button>Procurar</button>
     </form>
+    <button id="tirar-foto" type="button">Não lê? Tirar fotografia ao código</button>
+    <input id="foto-codigo" type="file" accept="image/*" capture="environment" hidden>
     <button id="fechar-camara" class="principal" type="button">Fechar</button>
   </dialog>
 

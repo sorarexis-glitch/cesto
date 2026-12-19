@@ -10,6 +10,8 @@ import { NOMES as LOJAS, lojaDaFamilia, preparar, procurar, produtosDoItem, mesm
 import { $, el, avisoNoEcra, peso } from './ecra.js';
 import { desenharPlano, desenharReceitas } from './ecra-plano.js';
 import { abrirCamara } from './ecra-camara.js';
+import { arrumar } from './corredores.js';
+import { mesmoNome } from './codigos.js';
 
 const { estado } = dados;
 let lojasAutomaticas = {}; // preços que o robô recolhe
@@ -75,11 +77,14 @@ function desenhar() {
     : `No carrinho: ${euros(t.noCarrinho)} de ${euros(t.tudo)}`;
 
   // Linhas da lista
-  const linhas = (riscado) => estado.itens.filter((i) => i.riscado === riscado)
-    .sort((a, b) => a.criado_em.localeCompare(b.criado_em))
-    .map((i) => linha(i, produtos.get(i.id), atual));
-  $('por-comprar').replaceChildren(...linhas(false));
-  $('riscados').replaceChildren(...linhas(true));
+  const quais = (riscado) => estado.itens.filter((i) => i.riscado === riscado).sort((a, b) => a.criado_em.localeCompare(b.criado_em));
+  const linhas = (itens) => itens.map((i) => linha(i, produtos.get(i.id), atual));
+  // O que falta comprar vai arrumado por corredores. Se for tudo do mesmo, não vale a pena o título
+  const grupos = arrumar(quais(false), produtos);
+  $('por-comprar').replaceChildren(...grupos.map((g) => el('section', {},
+    grupos.length > 1 ? el('h3', { className: 'corredor', textContent: g.nome }) : null,
+    el('ul', { className: 'lista' }, ...linhas(g.itens)))));
+  $('riscados').replaceChildren(...linhas(quais(true)));
   $('zona-riscados').hidden = !estado.itens.some((i) => i.riscado);
   $('lista-vazia').hidden = estado.itens.length > 0;
 }
@@ -142,6 +147,13 @@ function desenharItem() {
     mudar({ preco_manual: texto ? n : null });
   };
 
+  // Mudar o nome procura os produtos outra vez
+  const nome = el('input', { value: item.nome, maxLength: 120 });
+  nome.onchange = () => {
+    const n = nome.value.trim();
+    if (n && n !== item.nome) mudar({ nome: n, escolhas: {} }); else nome.value = item.nome;
+  };
+
   const zonas = Object.keys(lojas).map((loja) => {
     const atual = escolhidos[loja];
     const opcoes = procurar(lojas[loja], item.nome, 20);
@@ -160,7 +172,12 @@ function desenharItem() {
 
   const [a, b] = Object.values(escolhidos);
   const apagar = el('button', { type: 'button', className: 'discreto perigo', textContent: 'Tirar da lista' });
-  apagar.onclick = () => { janela.close(); dados.apagar(item.id); };
+  apagar.onclick = () => {
+    janela.close();
+    const copia = { ...item };
+    dados.apagar(item.id);
+    avisoNoEcra(`${copia.nome} saiu da lista.`, { texto: 'Anular', acao: () => dados.adicionar(copia.nome, copia) });
+  };
   const fechar = el('button', { type: 'button', className: 'principal', textContent: 'Feito' });
   fechar.onclick = () => janela.close();
 
@@ -172,6 +189,7 @@ function desenharItem() {
     el('div', { className: 'quantidade' }, botao('−', 'Menos', -1), el('strong', { textContent: gramas ? peso(gramas) : qtd }), botao('+', 'Mais', 1)),
     !gramas && a && b && !mesmoTamanho(a, b) ? el('p', { className: 'nota', textContent: 'As embalagens escolhidas têm tamanhos diferentes. Compara pelo preço por litro ou quilo.' }) : null,
     ...zonas,
+    el('label', { textContent: 'Nome na lista' }, nome),
     el('label', { textContent: 'Preço à mão (vale para todas as lojas)' }, manual),
     el('div', { className: 'acoes' }, apagar, fechar),
   ].filter(Boolean));
@@ -186,7 +204,14 @@ function juntar(texto, extra) {
   // "leite, 2 arroz, pão" -> três artigos, o arroz com quantidade 2
   for (const parte of extra ? [texto] : texto.split(/[,\n;]+/)) {
     const [, n, nome] = parte.trim().match(/^(?:(\d{1,3})\s*x?\s+)?(.+)$/i) ?? [];
-    if (nome) dados.adicionar(extra ? texto : nome, { quantidade: extra ? 1 : Math.max(1, Number(n) || 1), ...extra });
+    if (!nome) continue;
+    const quantos = extra ? 1 : Math.max(1, Number(n) || 1);
+    const igual = estado.itens.find((i) => !i.gramas && mesmoNome(i.nome, extra ? texto : nome));
+    if (!igual) { dados.adicionar(extra ? texto : nome, { quantidade: quantos, ...extra }); continue; }
+    // Já lá está: soma em vez de repetir. Se estava riscado, volta à lista
+    const quantidade = igual.riscado ? quantos : Math.min(999, Number(igual.quantidade) + quantos);
+    dados.alterar(igual.id, igual.riscado ? { riscado: false, riscado_por: null, quantidade } : { quantidade });
+    avisoNoEcra(quantidade === 1 ? `${igual.nome} voltou à lista.` : `${igual.nome}: agora são ${quantidade}.`);
   }
   $('texto-juntar').value = '';
   $('sugestoes').hidden = true;

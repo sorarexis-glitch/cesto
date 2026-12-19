@@ -12,10 +12,11 @@ export function el(tipo, props = {}, ...filhos) {
 
 let relogio;
 const aviso = $('aviso'); // guardado aqui, porque as janelas apagam o que têm dentro quando mudam
-export function avisoNoEcra(texto) {
+// botao = { texto, acao }, para poder voltar atrás
+export function avisoNoEcra(texto, botao) {
   // Se houver uma janela aberta, o aviso tem de ir para dentro dela, senão fica tapado
   ([...document.querySelectorAll('dialog[open]')].at(-1) ?? document.body).append(aviso);
-  aviso.textContent = texto;
+  aviso.replaceChildren(texto, ...(botao ? [el('button', { type: 'button', textContent: botao.texto, onclick: () => { aviso.hidden = true; botao.acao(); } })] : []));
   aviso.hidden = false;
   clearTimeout(relogio);
   relogio = setTimeout(() => { aviso.hidden = true; }, 5000);

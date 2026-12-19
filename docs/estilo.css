@@ -56,6 +56,8 @@ header h1 { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; wh
 .preco { flex: none; background: var(--etiqueta); color: var(--sobre-etiqueta); font-weight: 700; font-variant-numeric: tabular-nums; padding: 3px 8px; border-radius: 4px; }
 .riscado .nome { text-decoration: line-through; color: var(--suave); }
 .riscado .preco { background: none; color: var(--suave); }
+/* Nome de cada corredor do supermercado */
+.corredor { font-size: .875rem; color: var(--verde); padding: 16px 0 2px; }
 .titulo-riscados { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; }
 
 /* Botão de instalar */
@@ -120,7 +122,10 @@ legend { padding: 0 0 6px; }
 .visor { position: relative; }
 .visor video { display: block; width: 100%; height: 34vh; object-fit: cover; border-radius: 10px; background: #000; }
 #luz { position: absolute; right: 8px; bottom: 8px; }
-#luz[aria-pressed=true] { background: var(--etiqueta); color: var(--sobre-etiqueta); }
+#zoom { position: absolute; left: 8px; bottom: 8px; }
+.dois-modos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dois-modos button[aria-pressed=true] { background: var(--verde); color: var(--sobre-verde); border-color: transparent; font-weight: 600; }
+#luz[aria-pressed=true], #zoom[aria-pressed=true] { background: var(--etiqueta); color: var(--sobre-etiqueta); }
 #resultado-codigo { display: grid; gap: 10px; }
 .onde { grid-template-columns: auto 1fr; align-items: center; gap: 10px; }
 .lido { font-size: 1.15rem; font-weight: 600; overflow-wrap: anywhere; }
@@ -154,3 +159,4 @@ dialog::backdrop { background: #0008; }
 .opcao[aria-pressed=true] { outline: 3px solid var(--verde); outline-offset: -3px; }
 .acoes { display: flex; justify-content: space-between; gap: 8px; }
 #aviso { position: fixed; left: 16px; right: 16px; top: 16px; z-index: 9; background: var(--texto); color: var(--fundo); border-radius: 10px; padding: 14px; text-align: center; }
+#aviso button { display: inline-block; min-height: 40px; margin-left: 10px; background: none; border-color: currentColor; font-weight: 600; }

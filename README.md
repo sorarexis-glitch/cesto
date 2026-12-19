@@ -15,6 +15,8 @@ Uso pessoal, sem ligação às lojas.
 | `docs/plano.js` | Escolhe as refeições da semana e faz as contas |
 | `docs/gostos.js` | Os 👍 e 👎 da família e o que o plano aprende com eles |
 | `docs/ecra-camara.js` | A câmara que lê códigos de barras |
+| `docs/leitor.js` | O leitor de códigos de barras, feito para esta app |
+| `docs/corredores.js` | Arruma a lista por corredores do supermercado |
 | `recolha/` | Os programas que vão buscar preços e receitas |
 | `base-de-dados/` | O que colar no Supabase |
 | `.github/workflows/` | O robô diário do GitHub |
