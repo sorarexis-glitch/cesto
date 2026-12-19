@@ -2,7 +2,7 @@
 import test from 'node:test';
 import { arrumar, corredor } from '../docs/corredores.js';
 import assert from 'node:assert/strict';
-import { codigoValido, chave, mesmoNome, obvio, parecidos } from '../docs/codigos.js';
+import { codigoValido, chave, mesmoNome, obvio, parecidos, vizinhos } from '../docs/codigos.js';
 import { custo, lojaDaFamilia, preparar, produtosDoItem } from '../docs/precos.js';
 
 test('confirma o algarismo de controlo', () => {
@@ -47,4 +47,11 @@ test('arruma a lista por corredores', () => {
   const itens = [{ id: 1, nome: 'detergente' }, { id: 2, nome: 'xpto' }, { id: 3, nome: 'maçã' }];
   const produtos = new Map([[1, { a: { categoria: 'Limpeza/Roupa' } }], [3, { a: { categoria: '' }, b: { categoria: 'Frutas e Legumes/Frutas' } }]]);
   assert.deepEqual(arrumar(itens, produtos).map((g) => g.nome), ['Frutas e legumes', 'Limpeza e casa', 'Outros']);
+});
+
+test('para um código desconhecido, sugere os da mesma empresa', () => {
+  const a = { 5601165006255: ['Molho de Alho', 'Calvé'], 5601165006279: ['Molho Cocktail', 'Calvé'], 5449000000996: ['Coca-Cola', ''] };
+  const b = { 5601165000000: ['molho de alho', ''], 5601165009999: ['Maionese', 'Calvé'] };
+  assert.deepEqual(vizinhos('5601165006262', [a, b]).map((x) => x.nome), ['Molho de Alho', 'Molho Cocktail', 'Maionese']);
+  assert.deepEqual(vizinhos('2012345', [a]), []);
 });

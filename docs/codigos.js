@@ -53,6 +53,25 @@ export function obvio(nomeProduto, itens) {
   return certos.length === 1 ? certos[0] : null;
 }
 
+// Código desconhecido: produtos com o código quase igual. Os primeiros algarismos são
+// da empresa, e cada empresa numera os produtos de seguida. Por isso, os códigos
+// vizinhos costumam ser da mesma marca e do mesmo género.
+// listas: vários { codigo: [nome, marca] }. Devolve os nomes, o mais próximo primeiro
+export function vizinhos(codigo, listas, maximo = 8) {
+  if (codigo.length !== 13 || codigo[0] === '2') return [];
+  const inicio = codigo.slice(0, 8), numero = Number(codigo.slice(0, 12)); // o último é só de controlo
+  const perto = new Map();
+  for (const lista of listas) {
+    for (const c in lista) {
+      if (c.length !== 13 || !c.startsWith(inicio) || c === codigo) continue;
+      const [nome, marca] = lista[c];
+      const id = palavras(nome).join(' '), longe = Math.abs(Number(c.slice(0, 12)) - numero);
+      if (id && !(perto.get(id)?.longe <= longe)) perto.set(id, { nome, marca, longe });
+    }
+  }
+  return [...perto.values()].sort((a, b) => a.longe - b.longe).slice(0, maximo);
+}
+
 // Pergunta o nome do produto à Open Food Facts (base de dados livre e grátis).
 // Só se envia o número do código. Devolve null se não souber ou se não houver rede.
 export async function nomeDoProduto(codigo) {

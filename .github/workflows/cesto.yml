@@ -25,7 +25,7 @@ concurrency:
 jobs:
   cesto:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     environment:
       name: github-pages
       url: ${{ steps.publicar.outputs.page_url }}
@@ -52,6 +52,11 @@ jobs:
         continue-on-error: true
         run: node recolha/recolher-codigos.js --maximo 900
 
+      - name: Juntar mais alguns nomes para o scan
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: node recolha/recolher-nomes.js --maximo 900
+
       - name: Renovar os nomes dos produtos (à segunda-feira)
         if: github.event_name != 'push'
         continue-on-error: true
@@ -62,7 +67,7 @@ jobs:
         run: |
           git config user.name "robo-dos-precos"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/dados recolha/receitas-base.json recolha/codigos-vistos.json
+          git add docs/dados recolha/receitas-base.json recolha/codigos-vistos.json recolha/nomes-vistos.json
           git diff --cached --quiet || git commit -m "Preços de $(date +%d/%m/%Y)"
           git pull --rebase   # o código pode ter mudado durante a recolha
           git push

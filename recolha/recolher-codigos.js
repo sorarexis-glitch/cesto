@@ -45,7 +45,13 @@ const vez = (p) => { const n = ORDEM.findIndex((r) => r.test(p.categoria)); retu
 const fila = lojas.continente.produtos.filter((p) => links.has(p.id) && !vistos.has(p.id)).sort((a, b) => vez(a) - vez(b));
 console.log(`${fila.length} produtos por ver`);
 
-let novos = 0, erros = 0;
+// Guarda a meio, para não se perder nada se for interrompido
+async function guardar() {
+  await writeFile(FICHEIRO, '{\n' + Object.entries(codigos).map(([c, id]) => `"${c}":"${id}"`).join(',\n') + '\n}\n');
+  await writeFile(VISTOS, JSON.stringify([...vistos]) + '\n');
+}
+
+let novos = 0, erros = 0, feitos = 0;
 for (const p of fila.slice(0, MAXIMO)) {
   try {
     const gtin = (await abrir(links.get(p.id))).match(/"gtin(?:13|8|12)?"\s*:\s*"(\d{8,13})"/)?.[1];
@@ -56,8 +62,8 @@ for (const p of fila.slice(0, MAXIMO)) {
     if (e.codigo === 404) vistos.add(p.id);
     else if (++erros >= 5) { console.error('Parei: o site não está a responder.', e.message); break; }
   }
+  if (++feitos % 200 === 0) { await guardar(); console.log(`${feitos} vistos`); }
   await esperar(1000);
 }
-await writeFile(FICHEIRO, '{\n' + Object.entries(codigos).map(([c, id]) => `"${c}":"${id}"`).join(',\n') + '\n}\n');
-await writeFile(VISTOS, JSON.stringify([...vistos]) + '\n');
+await guardar();
 console.log(`+${novos} códigos (total ${Object.keys(codigos).length})`);
