@@ -40,6 +40,8 @@ export async function iniciar(aoMudar, aoErro) {
     guardar();
     return;
   }
+  // Lista antiga, de quando a app ainda não era partilhada: pedir para entrar numa família
+  if (estado.familia?.id === 'local') { estado.familia = null; guardar(); }
   if (estado.familia) ligar();
   addEventListener('online', sincronizar);
   // Ao voltar à app, vai buscar o que mudou entretanto
@@ -59,7 +61,12 @@ async function pedirFamilia(funcao, argumentos, nome) {
   await garantirSessao();
   const { data, error } = await bd.rpc(funcao, argumentos);
   if (error) throw error;
-  Object.assign(estado, { familia: data, eu: nome, itens: [], fila: [] });
+  // O que já estava na lista deste telemóvel passa para a família
+  const antigos = estado.itens.filter((i) => i.familia_id === 'local').map((i) => ({ ...i, familia_id: data.id }));
+  Object.assign(estado, {
+    familia: data, eu: nome, itens: antigos,
+    fila: antigos.map((i) => ({ tipo: 'criar', id: i.id, dados: { ...i } })),
+  });
   guardar();
   ligar();
 }
