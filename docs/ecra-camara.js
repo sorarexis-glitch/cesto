@@ -6,7 +6,7 @@
 // ============================================================
 import * as dados from './dados-familia.js';
 import { $, el } from './ecra.js';
-import { produtosDoItem } from './precos.js';
+import { LOJAS, euros, procurar, produtosDoItem } from './precos.js';
 import { chave, codigoValido, mesmoNome, nomeDoProduto, parecidos } from './codigos.js';
 
 const { estado } = dados;
@@ -16,6 +16,8 @@ let lojas = {};
 let imagem = null;     // a ligação à câmara
 let detetor = null;    // o leitor de códigos que já vem no Android
 let aPerguntar = false; // há uma pergunta no ecrã: não ler mais nada
+// Códigos que o robô já tirou das páginas do Continente (número do produto)
+const codigosLoja = fetch('dados/codigos.json').then((r) => r.json()).catch(() => ({}));
 let ultimo = { codigo: '', quando: 0 };
 
 export async function abrirCamara(novasLojas) {
@@ -24,6 +26,7 @@ export async function abrirCamara(novasLojas) {
   ultimo = { codigo: '', quando: 0 };
   $('form-codigo').reset();
   janela.showModal();
+  document.activeElement?.blur(); // senão abre logo o teclado
   mostrar('Aponta para o código de barras.');
   if (!('BarcodeDetector' in window)) { semCamara('Este aparelho não lê códigos. Abre a app no Chrome do Android, ou escreve o número.'); return; }
   try {
@@ -102,6 +105,11 @@ async function lido(codigo) {
   }
   aPerguntar = true;
   mostrar('A procurar o produto…');
+  const daLoja = lojas.continente?.porId.get((await codigosLoja)[c]);
+  if (daLoja) {
+    if (janela.open) perguntar(c, daLoja.nome, [daLoja.marca, daLoja.embalagem].filter(Boolean).join(', '), daLoja);
+    return;
+  }
   // Códigos da própria loja (começados por 2) não existem em mais lado nenhum
   const p = c.length === 7 ? null : await nomeDoProduto(codigo);
   if (janela.open) perguntar(c, p?.nome ?? '', p?.marca ?? '');
@@ -116,7 +124,7 @@ function riscar(item) {
 }
 
 // Código novo: escolher o artigo. A app fica a saber para a próxima
-function perguntar(c, nome, marca) {
+function perguntar(c, nome, marca, produto) {
   aPerguntar = true;
   const porRiscar = estado.itens.filter((i) => !i.riscado);
   const nomes = new Map(porRiscar.map((i) => [i.id, Object.values(produtosDoItem(lojas, i)).map((p) => p.nome).join(' ')]));
@@ -124,19 +132,35 @@ function perguntar(c, nome, marca) {
   const resto = porRiscar.filter((i) => !provaveis.includes(i)).sort((a, b) => a.nome.localeCompare(b.nome, 'pt'));
   const escolha = (i, classe) => botao(i.nome, classe, () => { dados.aprenderCodigo(c, i.nome); riscar(i); });
   const novo = el('input', { value: nome, maxLength: 120, placeholder: 'Nome do artigo', ariaLabel: 'Nome do artigo novo' });
+  // Junta ao cesto, já riscado. Se for um produto de uma loja, leva logo o preço
+  const juntarNovo = (n, p) => {
+    dados.adicionar(n, p ? { escolhas: { [p.loja]: p.id } } : {});
+    const item = estado.itens.at(-1);
+    dados.aprenderCodigo(c, item.nome);
+    riscar(item);
+  };
   const juntar = el('form', { className: 'linha-codigo', onsubmit: (e) => {
     e.preventDefault();
     const n = novo.value.trim();
     if (!n) { novo.focus(); return; }
-    dados.adicionar(n);
-    const item = estado.itens.at(-1);
-    dados.aprenderCodigo(c, n);
-    riscar(item);
+    juntarNovo(n, produto && n === nome ? produto : null);
   } }, novo, el('button', { textContent: 'Juntar' }));
-  mostrar(nome ? `${nome}${marca ? ` (${marca})` : ''}` : 'Não conheço este código.',
+  // Enquanto se escreve, mostra os produtos das lojas com esse nome
+  const sugestoes = el('div', { className: 'opcoes' });
+  const sugerir = () => {
+    const texto = novo.value.trim();
+    const achados = texto.length < 3 ? [] : Object.values(lojas).flatMap((l) => procurar(l, texto, 6));
+    sugestoes.replaceChildren(...achados.map((p) => el('button', { type: 'button', className: 'opcao', onclick: () => juntarNovo(p.nome, p) },
+      el('span', {}, el('span', { className: 'nome', textContent: p.nome }),
+        el('span', { className: 'detalhe', textContent: `${LOJAS[p.loja]}, ${p.embalagem}` })),
+      el('span', { className: 'preco', textContent: euros(p.preco) }))));
+  };
+  novo.oninput = sugerir;
+  if (!produto) sugerir();
+  mostrar(nome ? `${nome}${marca ? ` (${marca})` : ''}` : 'Li o código, mas não sei o nome do produto.',
     porRiscar.length ? el('p', { textContent: 'Qual é, na tua lista?' }) : null,
     el('div', { className: 'escolhas' }, ...provaveis.map((i) => escolha(i, 'principal')), ...resto.map((i) => escolha(i, ''))),
-    el('p', { textContent: 'Não está na lista? Junta-o já ao carrinho:' }), juntar,
+    el('p', { textContent: nome ? 'Não está na lista? Junta-o já ao carrinho:' : 'Escreve o nome ou a marca e escolhe. Da próxima vez já sei:' }), juntar, sugestoes,
     botao('Ignorar', 'discreto', () => { aPerguntar = false; mostrar('Aponta para o próximo código.'); }));
 }
 
