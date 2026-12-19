@@ -27,7 +27,7 @@
     </form>
   </main>
 
-  <!-- ECRÃ 2: a lista -->
+  <!-- ECRÃ 2: dentro da família -->
   <div id="ecra-lista" hidden>
     <header>
       <h1 id="nome-familia">Cesto</h1>
@@ -35,6 +35,14 @@
       <button id="abrir-definicoes" class="discreto">Família</button>
     </header>
 
+    <nav aria-label="Ecrãs">
+      <button type="button" data-separador="cesto">Cesto</button>
+      <button type="button" data-separador="plano">Plano</button>
+      <button type="button" data-separador="receitas">Receitas</button>
+    </nav>
+
+    <!-- Separador Cesto -->
+    <div id="ecra-cesto">
     <form id="form-juntar" autocomplete="off">
       <input id="texto-juntar" aria-label="Juntar à lista" placeholder="Juntar: leite, arroz, maçãs…" maxlength="300" enterkeyhint="done">
       <button class="principal">Juntar</button>
@@ -55,7 +63,23 @@
       <div id="lojas" role="group" aria-label="Escolher supermercado"></div>
       <p id="resumo" aria-live="polite"></p>
     </footer>
+    </div>
+
+    <!-- Separador Plano (o ecra-plano.js é que o preenche) -->
+    <main id="ecra-plano" hidden></main>
+
+    <!-- Separador Receitas -->
+    <main id="ecra-receitas" hidden>
+      <input id="texto-receitas" type="search" aria-label="Procurar receitas" placeholder="Procurar: frango, bacalhau com natas…" maxlength="100">
+      <label class="compra"><input id="so-servem" type="checkbox" checked> <span>Só as que servem para nós (aparelhos e gostos do plano)</span></label>
+      <p id="conta-receitas" class="pequeno" role="status"></p>
+      <ul id="lista-receitas" class="lista"></ul>
+      <button id="mais-receitas" type="button" hidden>Mostrar mais</button>
+    </main>
   </div>
+
+  <!-- Janela do plano: perguntas, compras ou uma receita -->
+  <dialog id="janela-plano"></dialog>
 
   <!-- Janela de um artigo (o app.js é que a preenche) -->
   <dialog id="janela-item"></dialog>

@@ -47,6 +47,18 @@ await esperar(2);
 assert.deepEqual(recebidos, [['novo', 'leite'], ['riscado', 'Ana']]);
 passou('o Rui viu logo o leite novo e riscado pela Ana');
 
+// O plano semanal também é de toda a família
+const planos = [];
+await new Promise((sim, nao) => rui.channel('plano')
+  .on('postgres_changes', { schema: 'public', table: 'familias', event: 'UPDATE', filter: `id=eq.${familia.id}` }, (m) => planos.push(m.new.plano))
+  .subscribe((s, e) => { if (s === 'SUBSCRIBED') setTimeout(sim, 3000); else if (s !== 'CLOSED') nao(new Error(`${s} ${e?.message ?? ''}`)); }));
+certo(await ana.from('familias').update({ plano: { refeicoes: ['https://exemplo.pt/1'] } }).eq('id', familia.id));
+for (let i = 0; i < 100 && !planos.length; i++) await new Promise((r) => setTimeout(r, 100));
+assert.deepEqual(planos, [{ refeicoes: ['https://exemplo.pt/1'] }]);
+assert.equal(certo(await estranho.from('familias').update({ plano: {} }).eq('id', familia.id).select()).length, 0);
+certo(await ana.from('itens').update({ gramas: 600 }).eq('id', id));
+passou('o Rui viu logo o plano da Ana');
+
 // O estranho não vê nem mexe em nada
 for (const tabela of ['familias', 'membros', 'itens']) assert.equal(certo(await estranho.from(tabela).select('*')).length, 0);
 assert.ok((await estranho.from('itens').insert({ familia_id: familia.id, nome: 'intruso' })).error);

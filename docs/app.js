@@ -2,30 +2,19 @@
 // A APP: desenha o ecrã e reage aos toques.
 //  - dados-familia.js trata da lista partilhada
 //  - precos.js trata dos preços e das contas
+//  - ecra-plano.js desenha o plano semanal e as receitas
 // ============================================================
 import * as dados from './dados-familia.js';
 import { LOJAS, preparar, procurar, produtosDoItem, mesmoTamanho, custo, total, euros } from './precos.js';
+import { $, el, avisoNoEcra, peso } from './ecra.js';
+import { desenharPlano, desenharReceitas } from './ecra-plano.js';
 
-const $ = (id) => document.getElementById(id);
 const { estado } = dados;
 let lojas = {};        // preços de cada loja
 let modo = null;       // loja que estamos a ver: 'continente', 'pingodoce' ou 'misto'
 let itemAberto = null; // artigo aberto na janela
 
-// Cria um elemento. O texto entra sempre como texto simples (por segurança).
-function el(tipo, props = {}, ...filhos) {
-  const e = Object.assign(document.createElement(tipo), props);
-  e.append(...filhos.filter(Boolean));
-  return e;
-}
-
-let relogioAviso;
-function avisoNoEcra(texto) {
-  $('aviso').textContent = texto;
-  $('aviso').hidden = false;
-  clearTimeout(relogioAviso);
-  relogioAviso = setTimeout(() => { $('aviso').hidden = true; }, 5000);
-}
+let separador = 'cesto'; // ecrã aberto: 'cesto', 'plano' ou 'receitas'
 
 // ---------- Desenhar tudo ----------
 function desenhar() {
@@ -37,6 +26,17 @@ function desenhar() {
   $('nome-familia').textContent = estado.familia.nome;
   $('ligacao').textContent = !dados.temServidor ? 'Só neste telemóvel'
     : estado.fila.length ? 'Por enviar' : estado.ligado ? '' : 'Sem ligação';
+
+  // Separadores: Cesto, Plano, Receitas
+  document.querySelectorAll('[data-separador]').forEach((b) => {
+    if (b.dataset.separador === separador) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+  $('ecra-cesto').hidden = separador !== 'cesto';
+  $('ecra-plano').hidden = separador !== 'plano';
+  $('ecra-receitas').hidden = separador !== 'receitas';
+  if (separador === 'plano') desenharPlano(lojas);
+  if (separador === 'receitas') desenharReceitas(lojas);
+  if (separador !== 'cesto') return;
 
   // Produto de cada loja para cada artigo
   const produtos = new Map(estado.itens.map((i) => [i.id, produtosDoItem(lojas, i)]));
@@ -86,10 +86,10 @@ function linha(item, produtos, atual) {
 
   const qtd = Number(item.quantidade);
   const detalhe = c?.manual ? 'Preço escrito à mão'
-    : p ? [atual === 'misto' ? LOJAS[p.loja] : null, p.nome, p.embalagem].filter(Boolean).join(', ')
+    : p ? [atual === 'misto' ? LOJAS[p.loja] : null, (item.gramas && c.embalagens > 1 && !/a peso/.test(p.embalagem) ? `${c.embalagens} × ` : '') + p.nome, p.embalagem].filter(Boolean).join(', ')
       : 'Sem preço. Toca para escolher.';
   const abrir = el('button', { type: 'button', className: 'artigo' },
-    el('span', { className: 'nome', textContent: (qtd !== 1 ? `${qtd} × ` : '') + item.nome }),
+    el('span', { className: 'nome', textContent: item.gramas ? `${item.nome}, ${peso(item.gramas)}` : (qtd !== 1 ? `${qtd} × ` : '') + item.nome }),
     el('span', { className: 'detalhe', textContent: item.riscado && item.riscado_por ? `Riscado por ${item.riscado_por}` : detalhe }));
   abrir.onclick = () => abrirItem(item.id);
 
@@ -119,9 +119,13 @@ function desenharItem() {
   const escolhidos = produtosDoItem(lojas, item);
 
   const qtd = Number(item.quantidade);
-  const botao = (texto, rotulo, novo) => {
-    const b = el('button', { type: 'button', textContent: texto, ariaLabel: rotulo, disabled: novo < 1 || novo > 999 });
-    b.onclick = () => mudar({ quantidade: novo });
+  // Artigos que vieram do plano contam-se em gramas; os outros em embalagens
+  const gramas = Number(item.gramas) || 0;
+  const passo = gramas >= 1000 ? 250 : 50;
+  const botao = (texto, rotulo, sentido) => {
+    const novo = gramas ? gramas + sentido * passo : qtd + sentido;
+    const b = el('button', { type: 'button', textContent: texto, ariaLabel: rotulo, disabled: novo < 1 || novo > (gramas ? 50000 : 999) });
+    b.onclick = () => mudar(gramas ? { gramas: novo } : { quantidade: novo });
     return b;
   };
   const manual = el('input', { inputMode: 'decimal', placeholder: 'Ex.: 1,99', value: item.preco_manual != null ? String(item.preco_manual).replace('.', ',') : '' });
@@ -159,8 +163,8 @@ function desenharItem() {
   const antes = [...janela.querySelectorAll('.opcoes')].map((x) => x.scrollTop);
   janela.replaceChildren(...[
     el('h2', { textContent: item.nome }),
-    el('div', { className: 'quantidade' }, botao('−', 'Menos um', qtd - 1), el('strong', { textContent: qtd }), botao('+', 'Mais um', qtd + 1)),
-    a && b && !mesmoTamanho(a, b) ? el('p', { className: 'nota', textContent: 'As embalagens escolhidas têm tamanhos diferentes. Compara pelo preço por litro ou quilo.' }) : null,
+    el('div', { className: 'quantidade' }, botao('−', 'Menos', -1), el('strong', { textContent: gramas ? peso(gramas) : qtd }), botao('+', 'Mais', 1)),
+    !gramas && a && b && !mesmoTamanho(a, b) ? el('p', { className: 'nota', textContent: 'As embalagens escolhidas têm tamanhos diferentes. Compara pelo preço por litro ou quilo.' }) : null,
     ...zonas,
     el('label', { textContent: 'Preço à mão (vale para todas as lojas)' }, manual),
     el('div', { className: 'acoes' }, apagar, fechar),
@@ -227,6 +231,11 @@ $('partilhar').onclick = async () => {
 document.querySelectorAll('[data-fechar]').forEach((b) => { b.onclick = () => b.closest('dialog').close(); });
 // Tocar fora da janela também fecha
 document.querySelectorAll('dialog').forEach((d) => { d.onclick = (e) => { if (e.target === d) d.close(); }; });
+
+// ---------- Separadores ----------
+document.querySelectorAll('[data-separador]').forEach((b) => {
+  b.onclick = () => { separador = b.dataset.separador; scrollTo(0, 0); desenhar(); };
+});
 
 // ---------- Entrar ----------
 const form = $('form-entrar');

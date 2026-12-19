@@ -89,6 +89,12 @@ function ligar() {
       estado.itens = estado.itens.filter((i) => i.id !== m.old.id);
       guardar();
     })
+    // Plano semanal ou nome da família mudados por outra pessoa
+    .on('postgres_changes', { schema: 'public', table: 'familias', event: 'UPDATE', filter: `id=eq.${estado.familia.id}` }, (m) => {
+      if (estado.fila.some((f) => f.tipo === 'plano')) return; // a nossa mudança é mais recente
+      estado.familia = { ...estado.familia, ...m.new };
+      guardar();
+    })
     .subscribe((situacao) => {
       estado.ligado = situacao === 'SUBSCRIBED';
       avisar();
@@ -137,6 +143,13 @@ export async function definirFavorita(loja) {
   const { error } = await bd.from('familias').update({ loja_favorita: loja || null }).eq('id', estado.familia.id);
   if (error) avisarErro('Não consegui guardar o favorito. Tenta com rede.');
 }
+// O plano semanal e as respostas às perguntas são de toda a família
+export function definirPlano(plano) {
+  estado.familia.plano = plano;
+  // Só interessa enviar a última versão do plano
+  estado.fila = estado.fila.filter((f, i) => f.tipo !== 'plano' || (i === 0 && ocupado));
+  mudar({ tipo: 'plano', id: estado.familia.id, dados: { plano } });
+}
 
 // ---------- Enviar a fila e ir buscar novidades ----------
 let ocupado = false;
@@ -150,8 +163,9 @@ async function sincronizar() {
       const t = bd.from('itens');
       const { error, status } = await (
         op.tipo === 'criar' ? t.insert(op.dados)
-          : op.tipo === 'alterar' ? t.update(op.dados).eq('id', op.id)
-            : t.delete().eq('id', op.id));
+          : op.tipo === 'plano' ? bd.from('familias').update(op.dados).eq('id', op.id)
+            : op.tipo === 'alterar' ? t.update(op.dados).eq('id', op.id)
+              : t.delete().eq('id', op.id));
       // 23505 = já lá estava (o envio anterior chegou, a resposta é que se perdeu)
       if (error && error.code !== '23505') {
         if (!status || status >= 500 || status === 401 || status === 429) return; // sem rede: fica na fila
