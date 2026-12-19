@@ -1,7 +1,7 @@
 // Testes dos códigos de barras
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { codigoValido, chave, mesmoNome, parecidos } from '../docs/codigos.js';
+import { codigoValido, chave, mesmoNome, obvio, parecidos } from '../docs/codigos.js';
 import { custo, lojaDaFamilia, preparar, produtosDoItem } from '../docs/precos.js';
 
 test('confirma o algarismo de controlo', () => {
@@ -31,4 +31,11 @@ test('os preços escritos no Intermarché entram na comparação', () => {
   assert.equal(custo(leite, p, 'misto').valor, 1.6);
   assert.equal(inter.produtos.length, 1); // o arroz ainda não tem preço
   assert.equal(lojaDaFamilia('intermarche', {}, {}), null);
+});
+test('só risca sem perguntar quando é óbvio', () => {
+  const itens = ['leite', 'arroz', 'queijo'].map((nome, id) => ({ id, nome }));
+  assert.equal(obvio('Leite Meio-Gordo', itens)?.nome, 'leite');
+  assert.equal(obvio('Arroz Agulha', itens)?.nome, 'arroz');
+  for (const n of ['Leite de coco', 'Chocolate de leite', 'Bolacha Maria', '']) assert.equal(obvio(n, itens), null, n);
+  assert.equal(obvio('Leite Magro', [...itens, { id: 9, nome: 'leite magro' }]), null); // dois possíveis: pergunta
 });

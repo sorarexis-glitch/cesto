@@ -2,6 +2,7 @@
 // CÓDIGOS DE BARRAS: as contas (a câmara está no ecra-camara.js)
 // ============================================================
 import { palavras } from './precos.js';
+import { lerIngrediente } from './ingredientes.js';
 
 // O último algarismo de um código serve para confirmar os outros
 export function codigoValido(codigo) {
@@ -36,6 +37,20 @@ export function parecidos(nomeProduto, itens, nomesDosProdutos = new Map()) {
     if (iguais / lido.length >= 0.6) n += 5 * (iguais / lido.length);
     return { item, n };
   }).filter((x) => x.n).sort((a, b) => b.n - a.n).map((x) => x.item);
+}
+
+// Há um artigo da lista que é este produto, sem dúvida? Então nem se pergunta.
+// "Leite Meio-Gordo" é o "leite" da lista; "Leite de coco" ou "Chocolate de leite" não.
+export function obvio(nomeProduto, itens) {
+  const lido = palavras(nomeProduto);
+  const produto = lerIngrediente(nomeProduto)?.nome;
+  const certos = itens.filter((i) => {
+    const pedido = palavras(i.nome);
+    const ingrediente = lerIngrediente(i.nome)?.nome;
+    return pedido.length && pedido[0] === lido[0] && pedido.every((p) => lido.includes(p))
+      && (!produto || !ingrediente || produto === ingrediente);
+  });
+  return certos.length === 1 ? certos[0] : null;
 }
 
 // Pergunta o nome do produto à Open Food Facts (base de dados livre e grátis).

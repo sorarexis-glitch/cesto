@@ -10,6 +10,7 @@ Uso pessoal, sem ligação às lojas.
 | `docs/dados/precos.json` | Os preços, renovados todos os dias |
 | `docs/dados/receitas.json` | As receitas: título, ingredientes e link (nunca o modo de preparação) |
 | `docs/dados/codigos.json` | Códigos de barras do Continente (crescem todos os dias) |
+| `docs/dados/nomes.json` | Nomes de produtos vendidos em Portugal, da Open Food Facts (licença ODbL) |
 | `docs/ingredientes.js` | O dicionário que liga ingredientes a produtos |
 | `docs/plano.js` | Escolhe as refeições da semana e faz as contas |
 | `docs/ecra-camara.js` | A câmara que lê códigos de barras |

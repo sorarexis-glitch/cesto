@@ -7,7 +7,7 @@
 import * as dados from './dados-familia.js';
 import { $, el } from './ecra.js';
 import { NOMES as LOJAS, euros, procurar, produtosDoItem } from './precos.js';
-import { chave, codigoValido, mesmoNome, nomeDoProduto, parecidos } from './codigos.js';
+import { chave, codigoValido, mesmoNome, nomeDoProduto, obvio, parecidos } from './codigos.js';
 
 const { estado } = dados;
 const janela = $('janela-camara');
@@ -18,6 +18,8 @@ let detetor = null;    // o leitor de códigos que já vem no Android
 let aPerguntar = false; // há uma pergunta no ecrã: não ler mais nada
 // Códigos que o robô já tirou das páginas do Continente (número do produto)
 const codigosLoja = fetch('dados/codigos.json').then((r) => r.json()).catch(() => ({}));
+// Nomes dos produtos vendidos em Portugal (base livre Open Food Facts)
+const nomesAbertos = fetch('dados/nomes.json').then((r) => r.json()).catch(() => ({}));
 let ultimo = { codigo: '', quando: 0 };
 
 export async function abrirCamara(novasLojas) {
@@ -112,12 +114,19 @@ async function lido(codigo) {
   mostrar('A procurar o produto…');
   const daLoja = lojas.continente?.porId.get((await codigosLoja)[c]);
   if (daLoja) {
-    if (janela.open) perguntar(c, daLoja.nome, [daLoja.marca, daLoja.embalagem].filter(Boolean).join(', '), daLoja);
+    if (janela.open) decidir(c, daLoja.nome, [daLoja.marca, daLoja.embalagem].filter(Boolean).join(', '), daLoja);
     return;
   }
   // Códigos da própria loja (começados por 2) não existem em mais lado nenhum
-  const p = c.length === 7 ? null : await nomeDoProduto(codigo);
-  if (janela.open) perguntar(c, p?.nome ?? '', p?.marca ?? '');
+  const guardado = (await nomesAbertos)[c];
+  const p = guardado ? { nome: guardado[0], marca: guardado[1] } : c.length === 7 ? null : await nomeDoProduto(codigo);
+  if (janela.open) decidir(c, p?.nome ?? '', p?.marca ?? '');
+}
+
+// Se for óbvio que artigo é, risca logo (há sempre o "Anular"). Senão, pergunta
+function decidir(c, nome, marca, produto) {
+  const item = obvio(nome, estado.itens.filter((i) => !i.riscado));
+  if (item) riscar(item, c, nome); else perguntar(c, nome, marca, produto);
 }
 
 // No Intermarché não há preços automáticos: pede-se o da prateleira
@@ -133,6 +142,7 @@ function pedirPreco(item, c) {
     e.preventDefault();
     const preco = parseFloat(caixa.value.replace(',', '.'));
     if (!(preco > 0 && preco < 10000)) { caixa.focus(); return; }
+    if (!estado.codigos[c]) dados.aprenderCodigo(c, item.nome);
     dados.guardarPreco(c, Math.round(preco * 100) / 100);
     escolherAqui(item, c);
     aPerguntar = false;
@@ -145,12 +155,12 @@ function escolherAqui(item, c) {
   if (atual) dados.alterar(item.id, { escolhas: { ...atual.escolhas, intermarche: c } });
 }
 
-function riscar(item, c) {
+function riscar(item, c, nome) {
   dados.alterar(item.id, { riscado: true, riscado_por: estado.eu || null });
   if (onde() === 'intermarche' && estado.precosLidos[c]) escolherAqui(item, c);
   aPerguntar = false;
   const faltam = estado.itens.filter((i) => !i.riscado).length;
-  mostrar(`✔ ${item.nome}. ${faltam ? `Faltam ${faltam}.` : 'Já está tudo!'}`,
+  mostrar(`✔ ${item.nome}${nome ? ` (${nome})` : ''}. ${faltam ? `Faltam ${faltam}.` : 'Já está tudo!'}`,
     pedirPreco(item, c),
     botao('Anular', 'discreto', () => { dados.alterar(item.id, { riscado: false, riscado_por: null }); mostrar(`${item.nome} voltou à lista.`); }));
 }

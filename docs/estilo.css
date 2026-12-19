@@ -29,6 +29,8 @@ input, select { width: 100%; background: var(--cartao); border: 1px solid var(--
 .discreto { background: none; border-color: transparent; color: var(--verde); font-weight: 600; }
 .perigo, .erro { color: var(--perigo); }
 .pequeno, .detalhe { font-size: .875rem; color: var(--suave); }
+a { color: var(--verde); }
+a.principal { color: var(--sobre-verde); }
 label { display: grid; gap: 6px; }
 
 /* Entrar */

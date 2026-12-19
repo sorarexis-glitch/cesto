@@ -52,6 +52,11 @@ jobs:
         continue-on-error: true
         run: node recolha/recolher-codigos.js --maximo 900
 
+      - name: Renovar os nomes dos produtos (à segunda-feira)
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: if [ "$(date +%u)" = 1 ]; then node recolha/nomes-abertos.js; fi
+
       - name: Guardar os preços, receitas e códigos novos
         if: github.event_name != 'push'
         run: |
