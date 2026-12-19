@@ -99,6 +99,13 @@
       <video id="video" playsinline muted hidden></video>
       <button id="luz" type="button" aria-pressed="false" hidden>Luz</button>
     </div>
+    <label class="onde">Estou no
+      <select id="onde-estou">
+        <option value="">Continente ou Pingo Doce</option>
+        <option value="intermarche">Intermarché (escrevo os preços)</option>
+        <option value="outro">Outro sítio</option>
+      </select>
+    </label>
     <div id="resultado-codigo" role="status"></div>
     <form id="form-codigo" class="linha-codigo">
       <input id="numero-codigo" inputmode="numeric" maxlength="20" autocomplete="off" aria-label="Número do código de barras" placeholder="Ou escreve o número">

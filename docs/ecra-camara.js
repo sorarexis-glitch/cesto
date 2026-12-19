@@ -6,7 +6,7 @@
 // ============================================================
 import * as dados from './dados-familia.js';
 import { $, el } from './ecra.js';
-import { LOJAS, euros, procurar, produtosDoItem } from './precos.js';
+import { NOMES as LOJAS, euros, procurar, produtosDoItem } from './precos.js';
 import { chave, codigoValido, mesmoNome, nomeDoProduto, parecidos } from './codigos.js';
 
 const { estado } = dados;
@@ -25,6 +25,7 @@ export async function abrirCamara(novasLojas) {
   aPerguntar = false;
   ultimo = { codigo: '', quando: 0 };
   $('form-codigo').reset();
+  $('onde-estou').value = onde();
   janela.showModal();
   document.activeElement?.blur(); // senão abre logo o teclado
   mostrar('Aponta para o código de barras.');
@@ -55,6 +56,10 @@ export async function abrirCamara(novasLojas) {
       : 'Não consegui abrir a câmara. Podes escrever o número do código.');
   }
 }
+
+// Em que supermercado estou? Fica lembrado neste telemóvel
+const onde = () => localStorage.getItem('cesto.onde') ?? '';
+$('onde-estou').onchange = () => localStorage.setItem('cesto.onde', $('onde-estou').value);
 
 function semCamara(texto) { desligar(); mostrar(texto); }
 function desligar() {
@@ -98,8 +103,8 @@ async function lido(codigo) {
   if (conhecido) {
     const iguais = estado.itens.filter((i) => mesmoNome(i.nome, conhecido));
     const porRiscar = iguais.find((i) => !i.riscado);
-    if (porRiscar) { riscar(porRiscar); return; }
-    if (iguais.length) { mostrar(`${conhecido}: já estava no carrinho.`); return; }
+    if (porRiscar) { riscar(porRiscar, c); return; }
+    if (iguais.length) { mostrar(`${conhecido}: já estava no carrinho.`, pedirPreco(iguais[0], c)); return; }
     perguntar(c, conhecido, '');
     return;
   }
@@ -115,11 +120,38 @@ async function lido(codigo) {
   if (janela.open) perguntar(c, p?.nome ?? '', p?.marca ?? '');
 }
 
-function riscar(item) {
+// No Intermarché não há preços automáticos: pede-se o da prateleira
+function pedirPreco(item, c) {
+  if (onde() !== 'intermarche') return null;
+  const antes = estado.precosLidos[c];
+  const caixa = el('input', { inputMode: 'decimal', maxLength: 8, ariaLabel: 'Preço no Intermarché',
+    placeholder: antes ? `Antes: ${euros(antes.preco)}` : 'Preço, ex.: 1,99' });
+  // Enquanto se escreve o preço, a câmara espera
+  caixa.onfocus = () => { aPerguntar = true; };
+  caixa.onblur = () => { setTimeout(() => { if (caixa.isConnected) aPerguntar = false; }, 300); };
+  return el('form', { className: 'linha-codigo', onsubmit: (e) => {
+    e.preventDefault();
+    const preco = parseFloat(caixa.value.replace(',', '.'));
+    if (!(preco > 0 && preco < 10000)) { caixa.focus(); return; }
+    dados.guardarPreco(c, Math.round(preco * 100) / 100);
+    escolherAqui(item, c);
+    aPerguntar = false;
+    mostrar(`✔ ${item.nome}: ${euros(preco)} no Intermarché.`);
+  } }, caixa, el('button', { textContent: 'Guardar preço' }));
+}
+// Este é o produto que se comprou no Intermarché
+function escolherAqui(item, c) {
+  const atual = estado.itens.find((i) => i.id === item.id);
+  if (atual) dados.alterar(item.id, { escolhas: { ...atual.escolhas, intermarche: c } });
+}
+
+function riscar(item, c) {
   dados.alterar(item.id, { riscado: true, riscado_por: estado.eu || null });
+  if (onde() === 'intermarche' && estado.precosLidos[c]) escolherAqui(item, c);
   aPerguntar = false;
   const faltam = estado.itens.filter((i) => !i.riscado).length;
   mostrar(`✔ ${item.nome}. ${faltam ? `Faltam ${faltam}.` : 'Já está tudo!'}`,
+    pedirPreco(item, c),
     botao('Anular', 'discreto', () => { dados.alterar(item.id, { riscado: false, riscado_por: null }); mostrar(`${item.nome} voltou à lista.`); }));
 }
 
@@ -130,14 +162,14 @@ function perguntar(c, nome, marca, produto) {
   const nomes = new Map(porRiscar.map((i) => [i.id, Object.values(produtosDoItem(lojas, i)).map((p) => p.nome).join(' ')]));
   const provaveis = parecidos(nome, porRiscar, nomes).slice(0, 3);
   const resto = porRiscar.filter((i) => !provaveis.includes(i)).sort((a, b) => a.nome.localeCompare(b.nome, 'pt'));
-  const escolha = (i, classe) => botao(i.nome, classe, () => { dados.aprenderCodigo(c, i.nome); riscar(i); });
+  const escolha = (i, classe) => botao(i.nome, classe, () => { dados.aprenderCodigo(c, i.nome); riscar(i, c); });
   const novo = el('input', { value: nome, maxLength: 120, placeholder: 'Nome do artigo', ariaLabel: 'Nome do artigo novo' });
   // Junta ao cesto, já riscado. Se for um produto de uma loja, leva logo o preço
   const juntarNovo = (n, p) => {
     dados.adicionar(n, p ? { escolhas: { [p.loja]: p.id } } : {});
     const item = estado.itens.at(-1);
     dados.aprenderCodigo(c, item.nome);
-    riscar(item);
+    riscar(item, c);
   };
   const juntar = el('form', { className: 'linha-codigo', onsubmit: (e) => {
     e.preventDefault();

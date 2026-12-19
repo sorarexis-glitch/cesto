@@ -6,7 +6,10 @@
 
 import { INGREDIENTES } from './ingredientes.js';
 
+// Lojas com preços automáticos
 export const LOJAS = { continente: 'Continente', pingodoce: 'Pingo Doce' };
+// Todas, incluindo a que só tem os preços que a família escreve
+export const NOMES = { ...LOJAS, intermarche: 'Intermarché' };
 
 // "Maçãs" -> "maca": sem acentos, sem maiúsculas, sem plural
 export function palavras(texto) {
@@ -31,6 +34,19 @@ export function preparar(dados) {
     lojas[nome] = { atualizado: loja.atualizado, produtos, porId: new Map(produtos.map((p) => [p.id, p])) };
   }
   return lojas;
+}
+
+// Uma loja feita com os preços que a família escreveu ao ler os códigos
+// codigos: { "560…": "leite" }   precos: { "560…": { preco, quando } }
+export function lojaDaFamilia(nomeLoja, codigos, precos) {
+  const produtos = Object.entries(precos).filter(([c]) => codigos[c]).map(([c, p]) => ({
+    id: c, loja: nomeLoja, nome: codigos[c], marca: '', embalagem: `visto a ${p.quando.split('-').reverse().slice(0, 2).join('/')}`,
+    preco: p.preco, precoUnidade: null, unidade: '', categoria: '',
+    _nome: palavras(codigos[c]), _tudo: new Set(palavras(codigos[c])), _cat: [],
+  }));
+  if (!produtos.length) return null;
+  const atualizado = Object.values(precos).map((p) => p.quando).sort().at(-1);
+  return { atualizado, produtos, porId: new Map(produtos.map((p) => [p.id, p])), daFamilia: true };
 }
 
 // O que as pessoas querem dizer quando escrevem só uma palavra ("ovos" = ovos de galinha).
@@ -155,7 +171,7 @@ export function produtosDoItem(lojas, item) {
   const listas = Object.values(automaticos);
   const candidatos = listas.flat().sort(maisBarato);
   const referencia = Object.values(resultado)[0]
-    ?? candidatos.find((c) => listas.every((l) => l.some((p) => mesmoTamanho(p, c)))) ?? candidatos[0];
+    ?? candidatos.find((c) => tamanho(c) && listas.every((l) => l.some((p) => !tamanho(p) || mesmoTamanho(p, c)))) ?? candidatos[0];
   for (const [nome, lista] of Object.entries(automaticos)) {
     resultado[nome] = lista.find((p) => mesmoTamanho(p, referencia)) ?? lista[0];
   }

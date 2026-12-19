@@ -91,9 +91,11 @@ legend { padding: 0 0 6px; }
 #luz { position: absolute; right: 8px; bottom: 8px; }
 #luz[aria-pressed=true] { background: var(--etiqueta); color: var(--sobre-etiqueta); }
 #resultado-codigo { display: grid; gap: 10px; }
+.onde { grid-template-columns: auto 1fr; align-items: center; gap: 10px; }
 .lido { font-size: 1.15rem; font-weight: 600; overflow-wrap: anywhere; }
 .escolhas { display: flex; flex-wrap: wrap; gap: 8px; max-height: 30vh; overflow: auto; }
 .linha-codigo { display: flex; gap: 8px; }
+.linha-codigo button { flex: none; }
 
 /* Totais em baixo */
 footer { position: fixed; inset: auto 0 0; background: var(--cartao); border-top: 1px solid var(--linha); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); }

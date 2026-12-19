@@ -62,7 +62,8 @@ passou('o Rui viu logo o plano da Ana');
 // O código de barras que a Ana ensinou também serve ao Rui
 certo(await ana.from('codigos').upsert({ familia_id: familia.id, codigo: '5601312508007', nome: 'leite' }));
 certo(await ana.from('codigos').upsert({ familia_id: familia.id, codigo: '5601312508007', nome: 'leite meio gordo' }));
-assert.equal(certo(await rui.from('codigos').select('nome'))[0].nome, 'leite meio gordo');
+certo(await ana.from('codigos').upsert({ familia_id: familia.id, codigo: '5601312508007', nome: 'leite meio gordo', preco_intermarche: 0.89, preco_em: '2026-12-19' }));
+assert.deepEqual(certo(await rui.from('codigos').select('nome, preco_intermarche')), [{ nome: 'leite meio gordo', preco_intermarche: 0.89 }]);
 assert.ok((await estranho.from('codigos').upsert({ familia_id: familia.id, codigo: '5601312508007', nome: 'x' })).error);
 passou('códigos de barras partilhados');
 

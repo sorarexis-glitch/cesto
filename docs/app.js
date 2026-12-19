@@ -6,13 +6,14 @@
 //  - ecra-camara.js lê os códigos de barras
 // ============================================================
 import * as dados from './dados-familia.js';
-import { LOJAS, preparar, procurar, produtosDoItem, mesmoTamanho, custo, total, euros } from './precos.js';
+import { NOMES as LOJAS, lojaDaFamilia, preparar, procurar, produtosDoItem, mesmoTamanho, custo, total, euros } from './precos.js';
 import { $, el, avisoNoEcra, peso } from './ecra.js';
 import { desenharPlano, desenharReceitas } from './ecra-plano.js';
 import { abrirCamara } from './ecra-camara.js';
 
 const { estado } = dados;
-let lojas = {};        // preços de cada loja
+let lojasAutomaticas = {}; // preços que o robô recolhe
+let lojas = {};        // essas mais o Intermarché, com os preços escritos pela família
 let modo = null;       // loja que estamos a ver: 'continente', 'pingodoce' ou 'misto'
 let itemAberto = null; // artigo aberto na janela
 
@@ -29,6 +30,9 @@ function desenhar() {
   $('ligacao').textContent = !dados.temServidor ? 'Só neste telemóvel'
     : estado.fila.length ? 'Por enviar' : estado.ligado ? '' : 'Sem ligação';
 
+  const daFamilia = lojaDaFamilia('intermarche', estado.codigos, estado.precosLidos);
+  lojas = daFamilia ? { ...lojasAutomaticas, intermarche: daFamilia } : lojasAutomaticas;
+
   // Separadores: Cesto, Plano, Receitas
   document.querySelectorAll('[data-separador]').forEach((b) => {
     if (b.dataset.separador === separador) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
@@ -36,8 +40,8 @@ function desenhar() {
   $('ecra-cesto').hidden = separador !== 'cesto';
   $('ecra-plano').hidden = separador !== 'plano';
   $('ecra-receitas').hidden = separador !== 'receitas';
-  if (separador === 'plano') desenharPlano(lojas);
-  if (separador === 'receitas') desenharReceitas(lojas);
+  if (separador === 'plano') desenharPlano(lojasAutomaticas);
+  if (separador === 'receitas') desenharReceitas(lojasAutomaticas);
   if (separador !== 'cesto') return;
 
   // Produto de cada loja para cada artigo
@@ -55,7 +59,7 @@ function desenhar() {
 
   // Botões das lojas
   $('lojas').replaceChildren(...modos.map((m) => {
-    const nota = totais[m].semPreco ? `${totais[m].semPreco} sem preço`
+    const nota = totais[m].semPreco ? modos.length > 3 ? `faltam ${totais[m].semPreco}` : `${totais[m].semPreco} sem preço`
       : m === 'misto' ? 'Cada um no melhor'
         : m === barata && haDiferenca ? 'Mais barato' : '\u00a0';
     const b = el('button', { type: 'button', className: 'loja' },
@@ -221,7 +225,8 @@ $('abrir-definicoes').onclick = () => {
     ...Object.entries(LOJAS).map(([v, n]) => el('option', { value: v, textContent: n })));
   $('favorita').value = estado.familia.loja_favorita ?? '';
   $('data-precos').textContent = Object.entries(lojas).map(([n, l]) =>
-    `${LOJAS[n]}: ${l.produtos.length} produtos, preços de ${new Date(l.atualizado).toLocaleDateString('pt-PT')}.`).join(' ');
+    l.daFamilia ? `${LOJAS[n]}: ${l.produtos.length} preços escritos por vocês.`
+      : `${LOJAS[n]}: ${l.produtos.length} produtos, preços de ${new Date(l.atualizado).toLocaleDateString('pt-PT')}.`).join(' ');
   // O número da versão é o nome da cópia guardada no telemóvel ("cesto-6")
   window.caches?.keys().then((nomes) => {
     const n = Math.max(0, ...nomes.map((x) => Number(x.match(/^cesto-(\d+)$/)?.[1] ?? 0)));
@@ -275,7 +280,7 @@ form.onsubmit = async (e) => {
 dados.iniciar(desenhar, avisoNoEcra);
 desenhar();
 fetch('dados/precos.json').then((r) => r.json())
-  .then((d) => { lojas = preparar(d); desenhar(); })
+  .then((d) => { lojasAutomaticas = preparar(d); desenhar(); })
   .catch(() => avisoNoEcra('Não consegui abrir os preços. A lista funciona na mesma.'));
 
 // ---------- Instalar ----------

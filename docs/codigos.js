@@ -42,10 +42,10 @@ export function parecidos(nomeProduto, itens, nomesDosProdutos = new Map()) {
 // Só se envia o número do código. Devolve null se não souber ou se não houver rede.
 export async function nomeDoProduto(codigo) {
   try {
-    const r = await fetch(`https://world.openfoodfacts.org/api/v2/product/${codigo}?fields=product_name,product_name_pt,brands,quantity`,
+    const r = await fetch(`https://world.openfoodfacts.org/api/v2/product/${codigo}?product_type=all&fields=product_name,product_name_pt,generic_name,brands,quantity`,
       { signal: AbortSignal.timeout(5000) });
     const { product: p } = await r.json();
-    const nome = (p?.product_name_pt || p?.product_name || '').trim();
+    const nome = (p?.product_name_pt || p?.product_name || p?.generic_name || p?.brands || '').trim();
     return nome ? { nome: nome.slice(0, 80), marca: [p.brands?.split(',')[0], p.quantity].filter(Boolean).join(', ').slice(0, 60) } : null;
   } catch { return null; }
 }

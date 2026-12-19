@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { codigoValido, chave, mesmoNome, parecidos } from '../docs/codigos.js';
+import { custo, lojaDaFamilia, preparar, produtosDoItem } from '../docs/precos.js';
 
 test('confirma o algarismo de controlo', () => {
   for (const c of ['5601312508007', '5449000000996', '96385074', '036000291452']) assert.ok(codigoValido(c), c);
@@ -18,4 +19,16 @@ test('encontra o artigo da lista', () => {
   assert.deepEqual(parecidos('Atum em óleo', itens), []);
   assert.equal(parecidos('Skip Líquido Active', itens, new Map([[3, 'Skip Detergente Líquido Active']]))[0].nome, 'detergente');
   assert.ok(mesmoNome('Ovos', 'ovo') || mesmoNome('Maçãs', 'maçã'));
+});
+test('os preços escritos no Intermarché entram na comparação', () => {
+  const inter = lojaDaFamilia('intermarche', { 5601: 'leite', 5602: 'arroz' }, { 5601: { preco: 0.8, quando: '2026-12-19' } });
+  const lojas = { ...preparar({ lojas: { continente: { atualizado: '2026-12-19', produtos: [
+    { id: '1', nome: 'Leite UHT Meio Gordo', marca: '', embalagem: '1 lt', preco: 1, precoUnidade: 1, unidade: 'l', categoria: 'Leite' }] } } }), intermarche: inter };
+  const leite = { nome: 'leite', quantidade: 2, escolhas: { intermarche: '5601' } };
+  const p = produtosDoItem(lojas, leite);
+  assert.equal(custo(leite, p, 'intermarche').valor, 1.6);
+  assert.equal(custo(leite, p, 'continente').valor, 2);
+  assert.equal(custo(leite, p, 'misto').valor, 1.6);
+  assert.equal(inter.produtos.length, 1); // o arroz ainda não tem preço
+  assert.equal(lojaDaFamilia('intermarche', {}, {}), null);
 });

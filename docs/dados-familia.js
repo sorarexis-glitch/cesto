@@ -20,6 +20,7 @@ export const estado = {
   eu: ler('eu', ''),
   itens: ler('itens', []),
   codigos: ler('codigos', {}), // códigos de barras que a família já ensinou
+  precosLidos: ler('precosLidos', {}), // preços do Intermarché escritos pela família
   fila: ler('fila', []),   // mudanças ainda por enviar
   ligado: false,
 };
@@ -28,7 +29,7 @@ let avisarErro = () => {};
 let canal = null;
 
 function guardar() {
-  for (const c of ['familia', 'eu', 'itens', 'codigos', 'fila']) gravar(c, estado[c]);
+  for (const c of ['familia', 'eu', 'itens', 'codigos', 'precosLidos', 'fila']) gravar(c, estado[c]);
   avisar();
 }
 
@@ -65,7 +66,7 @@ async function pedirFamilia(funcao, argumentos, nome) {
   // O que já estava na lista deste telemóvel passa para a família
   const antigos = estado.itens.filter((i) => i.familia_id === 'local').map((i) => ({ ...i, familia_id: data.id }));
   Object.assign(estado, {
-    familia: data, eu: nome, itens: antigos, codigos: {},
+    familia: data, eu: nome, itens: antigos, codigos: {}, precosLidos: {},
     fila: antigos.map((i) => ({ tipo: 'criar', id: i.id, dados: { ...i } })),
   });
   guardar();
@@ -158,6 +159,13 @@ export function aprenderCodigo(codigo, nome) {
   mudar({ tipo: 'codigo', id: codigo, dados: { familia_id: estado.familia.id, codigo, nome } });
 }
 
+// Preço visto na prateleira do Intermarché
+export function guardarPreco(codigo, preco) {
+  const quando = new Date().toLocaleDateString('sv-SE'); // "2026-12-19"
+  estado.precosLidos[codigo] = { preco, quando };
+  mudar({ tipo: 'codigo', id: codigo, dados: { familia_id: estado.familia.id, codigo, nome: estado.codigos[codigo], preco_intermarche: preco, preco_em: quando } });
+}
+
 // ---------- Enviar a fila e ir buscar novidades ----------
 let ocupado = false;
 async function sincronizar() {
@@ -184,12 +192,16 @@ async function sincronizar() {
     }
     const familia = await bd.from('familias').select('*').eq('id', estado.familia.id).maybeSingle();
     const { data, error } = await bd.from('itens').select('*').eq('familia_id', estado.familia.id).order('criado_em');
-    const codigos = await bd.from('codigos').select('codigo, nome').eq('familia_id', estado.familia.id);
+    const codigos = await bd.from('codigos').select('codigo, nome, preco_intermarche, preco_em').eq('familia_id', estado.familia.id);
     // Só aceitamos a versão do servidor se entretanto não mexemos em nada
     if (!error && !estado.fila.length) {
       estado.itens = data;
       if (familia.data) estado.familia = familia.data;
-      if (codigos.data) estado.codigos = Object.fromEntries(codigos.data.map((c) => [c.codigo, c.nome]));
+      if (codigos.data) {
+        estado.codigos = Object.fromEntries(codigos.data.map((c) => [c.codigo, c.nome]));
+        estado.precosLidos = Object.fromEntries(codigos.data.filter((c) => c.preco_intermarche)
+          .map((c) => [c.codigo, { preco: Number(c.preco_intermarche), quando: c.preco_em }]));
+      }
       guardar();
     }
   } catch (e) {
