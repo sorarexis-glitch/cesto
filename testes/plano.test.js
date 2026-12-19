@@ -3,7 +3,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { escalar, lerIngrediente } from '../docs/ingredientes.js';
 import { preparar as prepararPrecos, quantas, custo, produtosDoItem } from '../docs/precos.js';
-import { PREFERENCIAS, filtrar, cabaz, gerar, trocar } from '../docs/plano.js';
+import { PREFERENCIAS, filtrar, cabaz, gerar, lugares, colocar, sugerir, tirar } from '../docs/plano.js';
+import { nutricao } from '../docs/nutricao.js';
 import { preparar, lerGuardadas } from '../recolha/preparar-receitas.js';
 import { lerReceita, lerTempo } from '../recolha/ler-receitas.js';
 
@@ -68,18 +69,76 @@ test('respeita o que a família não come e os aparelhos que tem', () => {
   assert.deepEqual(com({ aparelhos: [] }), ['Prato 1', 'Prato 2']);
 });
 
-test('gera um plano sem repetir e troca uma refeição', () => {
-  const todas = [
-    ...[1, 2, 3].map((n) => receita(n, '300 g de arroz', `${n} cebolas`, '500 g de peito de frango')),
-    ...[4, 5, 6].map((n) => receita(n, '300 g de arroz', '2 cebolas', `${n} ovos`)),
-    ...[7, 8, 9].map((n) => receita(n, '300 g de arroz', '2 cebolas', '800 g de feijão'))];
-  const prefs = { ...PREFERENCIAS, refeicoes: 5, orcamento: 30 };
-  const plano = gerar(todas, prefs, lojas);
-  assert.equal(new Set(plano.refeicoes.map((r) => r.link)).size, 5);
-  assert.ok(plano.total <= 30);
-  const nova = trocar(todas, plano.refeicoes, 0, prefs, lojas, plano.loja);
-  assert.ok(nova && !plano.refeicoes.some((r) => r.link === nova.link));
-  assert.equal(gerar(todas, { ...prefs, naoGosto: 'cebola' }, lojas), null);
+// Receitas a fingir para os testes do plano
+const comTipo = (n, tipo, ...ing) => ({ ...receita(n, ...ing), tipo, foto: 'x.jpg' });
+const variadas = [
+  ...[1, 2, 3].map((n) => comTipo(n, 'prato', '300 g de arroz', `${n} cebolas`, '500 g de peito de frango')),
+  ...[4, 5, 6].map((n) => comTipo(n, 'prato', '300 g de arroz', '2 cebolas', `${n} ovos`)),
+  ...[7, 8].map((n) => comTipo(n, 'principal', '2 cebolas', '800 g de peito de frango', '1 tomate')),
+  ...[10, 11].map((n) => comTipo(n, 'acompanhamento', '400 g de arroz', '2 cebolas', 'sal')),
+  ...[20, 21, 22, 23].map((n) => comTipo(n, 'sopa', '2 cebolas', '400 g de feijão', '2 cenouras')),
+  ...[30, 31, 32].map((n) => comTipo(n, 'sobremesa', '4 ovos', '1 dl de leite', '3 bananas')),
+];
+
+test('gera um plano por dias, sem repetir e dentro do orçamento', () => {
+  const prefs = { ...PREFERENCIAS, refeicoes: 5, orcamento: 60, partes: ['sopa', 'prato', 'sobremesa'] };
+  for (let vez = 0; vez < 20; vez++) {
+    const { itens, total, faltam } = gerar(variadas, prefs, lojas);
+    assert.equal(faltam, 0);
+    assert.equal(new Set(itens.map((x) => x.r.link)).size, itens.length);
+    assert.ok(total <= 60);
+    assert.deepEqual(itens.filter((x) => x.parte === 'sopa').map((x) => x.dia), [0, 2, 4]); // dia sim, dia não
+    assert.deepEqual(itens.filter((x) => x.parte === 'sobremesa').map((x) => x.dia), [1, 3]);
+    // só carne leva acompanhamento; prato completo não
+    for (const x of itens.filter((y) => y.parte === 'prato')) {
+      assert.equal(itens.some((a) => a.parte === 'acompanhamento' && a.dia === x.dia), x.r.tipo === 'principal');
+    }
+  }
+  assert.equal(gerar(variadas, { ...prefs, naoGosto: 'cebola, banana' }, lojas), null);
+});
+
+test('só preenche as partes pedidas', () => {
+  assert.deepEqual([...new Set(lugares({ ...PREFERENCIAS, refeicoes: 14, partes: ['prato'] }).map((l) => l.parte))], ['prato']);
+  const l = lugares({ ...PREFERENCIAS, refeicoes: 14, partes: ['sopa', 'entrada', 'prato', 'sobremesa'] });
+  assert.equal(Math.max(...l.map((x) => x.dia)), 6);
+  assert.equal(l.filter((x) => x.parte === 'prato').length, 14);
+  assert.ok(!l.some((x) => x.parte === 'entrada' && l.some((y) => y.parte === 'sopa' && y.dia === x.dia)));
+});
+
+test('trocar um prato acerta o acompanhamento', () => {
+  const prefs = { ...PREFERENCIAS, refeicoes: 2, partes: ['prato'] };
+  const lugar = { parte: 'prato', dia: 0, hora: 0 };
+  let itens = colocar(variadas, [], lugar, variadas.find((r) => r.tipo === 'principal'), prefs, lojas, 'continente');
+  assert.deepEqual(itens.map((x) => x.parte), ['prato', 'acompanhamento']);
+  itens = colocar(variadas, itens, lugar, variadas[0], prefs, lojas, 'continente');
+  assert.deepEqual(itens.map((x) => x.parte), ['prato']);
+  assert.notEqual(sugerir(variadas, itens, lugar, prefs, lojas, 'continente').link, variadas[0].link);
+  assert.deepEqual(tirar(itens, lugar), []);
+});
+
+test('reconhece comida vegan e na dúvida diz que não', () => {
+  const veg = (...i) => Boolean(receita('v', ...i).vegan);
+  const base = ['300 g de arroz', '2 cenouras', '400 g de feijão manteiga'];
+  assert.equal(veg(...base, '200 ml de leite de coco'), true);
+  assert.equal(veg(...base, '1 colher de mel'), false);
+  assert.equal(veg(...base, '1 cubo de caldo de galinha'), false);
+  assert.equal(veg(...base, '1 xpto desconhecido'), false);
+  assert.equal(veg(...base, '2 ovos'), false);
+  assert.equal(filtrar([receita('a', ...base), receita('b', ...base, '2 ovos')], { ...PREFERENCIAS, vegan: true }).length, 1);
+});
+
+test('reconhece peixes que antes passavam por carne', () => {
+  for (const l of ['4 dogfish steaks', '4 bifes de atum', '1 kg de pargo', '2 salmon steaks']) {
+    assert.ok(receita('p', l, '300 g de arroz', '1 cebola').marcas.includes('peixe'), l);
+    assert.ok(!receita('p', l, '300 g de arroz', '1 cebola').marcas.includes('carne'), l);
+  }
+});
+
+test('calcula a tabela nutricional por pessoa', () => {
+  const [kcal, prot, hid] = nutricao(receita('n', '400 g de arroz', '400 g de peito de frango', '1 dl de azeite', 'sal q.b.'));
+  assert.equal(Math.round(kcal), 350 + 110 + 135); // 100 g de arroz, 100 g de frango e 15 g de azeite (o máximo)
+  assert.equal(Math.round(prot), 30); assert.equal(Math.round(hid), 78);
+  assert.equal(nutricao({ soVideo: true, ingredientes: [], pessoas: 4 }), null);
 });
 
 test('aumenta as quantidades da receita', () => {
@@ -94,9 +153,9 @@ test('aumenta as quantidades da receita', () => {
 
 test('lê as receitas guardadas no TikTok e no Instagram', () => {
   const [a, b, c] = lerGuardadas('# comentário\nAAA | Arroz de frango | 4 | forno | 300 g de arroz; 500 g de frango; 1 cebola\nBBB | Bolo rápido | 8 | | 200 g de farinha; 3 ovos; 100 g de açúcar\nCCC | Só no vídeo', 'Instagram', 'https://www.instagram.com/p/').map(([l, r]) => preparar(l, r));
-  assert.equal(a.link, 'https://www.instagram.com/p/AAA/'); assert.equal(a.refeicao, true); assert.deepEqual(a.aparelhos, ['forno']);
-  assert.equal(b.refeicao, false); // os doces aparecem nas receitas, mas não entram no plano
-  assert.equal(c.soVideo, true); assert.equal(c.refeicao, false);
+  assert.equal(a.link, 'https://www.instagram.com/p/AAA/'); assert.equal(a.tipo, 'prato'); assert.deepEqual(a.aparelhos, ['forno']);
+  assert.equal(b.tipo, 'outro'); // os doces aparecem nas receitas, mas não entram no plano
+  assert.equal(c.soVideo, true); assert.equal(c.vegan, undefined);
   // quem evita alguma coisa não vê receitas em que não se sabe o que levam
   assert.equal(filtrar([c], { ...PREFERENCIAS, evitar: ['marisco'] }).length, 0);
   assert.equal(filtrar([c], PREFERENCIAS).length, 1);

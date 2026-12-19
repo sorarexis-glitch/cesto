@@ -34,7 +34,8 @@ const SITES = {
 };
 
 // Interessam sobretudo pratos e sopas, que é o que entra no plano semanal
-const PRATO = /frango|peru|pato|vaca|novilh|vitela|porco|lombo|costel|bife|carne|almondeg|bacalhau|salmao|atum|pescada|peixe|dourada|robalo|sardinha|polvo|lulas|choco-|camarao|marisco|arroz|massa|esparguete|macarr|lasanha|risoto|risotto|feij|grao|lentilh|sopa|caldo|creme-de|empad|omelet|ovos|legumes|quiche|caril|estufad|assad|guisad|grelhad|jardineira|strogonoff|hamburg|salada|chicken|turkey|beef|pork|lamb|cod|salmon|tuna|shrimp|prawn|fish|rice|pasta|noodle|lasagne|soup|stew|curry|bean|lentil|chickpea|egg|roast|burger|pie-|chilli|traybake|sausage/;
+const PRATO = /vegan|vegetarian|tofu|seitan|tempeh|legume|frango|peru|pato|vaca|novilh|vitela|porco|lombo|costel|bife|carne|almondeg|bacalhau|salmao|atum|pescada|peixe|dourada|robalo|sardinha|polvo|lulas|choco-|camarao|marisco|arroz|massa|esparguete|macarr|lasanha|risoto|risotto|feij|grao|lentilh|sopa|caldo|creme-de|empad|omelet|ovos|legumes|quiche|caril|estufad|assad|guisad|grelhad|jardineira|strogonoff|hamburg|salada|chicken|turkey|beef|pork|lamb|cod|salmon|tuna|shrimp|prawn|fish|rice|pasta|noodle|lasagne|soup|stew|curry|bean|lentil|chickpea|egg|roast|burger|pie-|chilli|traybake|sausage/;
+const VEGAN = /vegan|tofu|seitan|tempeh/;
 const DOCE = /dicas|bolo|torta|doce|gelado|chocolat|mousse|pudim|biscoit|bolach|cocktail|licor|sumo|batido|compota|geleia|sobremesa|natal|pascoa|menu|eu-fiz|cake|cookie|brownie|pudding|tart|ice-cream|smoothie|muffin|dessert|mince-pie|christmas|caramel|iogurte|panqueca|crepe|pao-/;
 
 // Só o fim do link: "pingodoce.pt" também tem "doce" lá dentro!
@@ -72,7 +73,8 @@ await Promise.all(Object.entries(SITES).filter(([n]) => !SO || n === SO).map(asy
     }
     const fila = [...links].filter((u) => site.filtro.test(u) && !base.receitas[u] && !recusadas.has(u))
       .filter((u) => site.semNome || (PRATO.test(slug(u)) && !DOCE.test(slug(u))))
-      .sort((a, b) => baralho(a) - baralho(b));
+      // Há poucas receitas vegan: quando aparece uma, passa à frente
+      .sort((a, b) => VEGAN.test(slug(b)) - VEGAN.test(slug(a)) || baralho(a) - baralho(b));
     if (faltam > 0) console.log(`${fonte}: ${fila.length} por ver`);
     for (const url of fila) {
       if (faltam <= 0 || Date.now() + site.pausa * 1000 > FIM || erros > 5) break;

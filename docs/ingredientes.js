@@ -14,57 +14,74 @@ peito de frango|peito frango|peitos? de frango/bifes? de frango/bifinhos de fran
 pernas de frango|coxas frango;pernas frango|(pernas?|coxas?|perninhas?) de (frango|galinha)/chicken (thighs?|legs?|drumsticks?)|150|carne
 asas de frango|asas frango|asas? de frango/asinhas de frango/chicken wings?|80|carne
 frango|frango inteiro|frangos?/galinha/frango do campo/chicken|1300|carne
-peru|bifes peru|(bifes?|bifinhos|peito) de peru/peru/turkey( breast| mince)?|150|carne
+peru|bifes peru|(bifes?|bifinhos|peito)( de)? peru/peru/turkey( breast| mince)?|150|carne
 pato|pato|pato/(peito|pernas?) de pato/duck|1800|carne
-coelho|coelho|coelho/rabbit|1200|carne
-carne picada|carne picada novilho;carne picada|carne picada/carne de vaca picada/novilho picado/(beef|lamb|pork|steak)? ?mince( beef)?/minced? (beef|meat|lamb|pork)/ground beef|400|carne
+coelho|coelho|coelho/lebre/rabbit|1200|carne
+carne picada|carne picada novilho;carne picada|carne picada/carne moida/carne de vaca picada/novilho picado/(beef|lamb|pork|steak)? ?mince( beef)?/minced? (beef|meat|lamb|pork)/ground beef|400|carne
 hambúrguer|hambúrguer bovino;hambúrguer|hamburgue?r(es)?/burgers?|120|carne
-bife de vaca|bifes novilho;bife novilho|bifes?( de vaca| de novilho| da vazia)?/bifinhos( de vaca)?/(sirloin|rump|fillet)? ?steaks?/lombo de (vaca|novilho)|150|carne
-carne para estufar|novilho estufar;vitela estufar;jardineira novilho|fraldinha/alcatra/costela de vaca/short ribs?/carne em tiras/bochechas de vaca/beef cheeks?/carne (de vaca|de novilho|para estufar|para guisar)/novilho/vaca/vitela/acem/chambao/(stewing|braising)? ?(beef|veal)( shin| brisket)?|500|carne
+bife de vaca|bifes novilho;bife novilho|bifes?( de vaca| de novilho| da vazia)?/bifinhos( de vaca)?/(sirloin|rump|fillet)? ?steaks?/lombo de (vaca|novilho|angus)( nacional)?/picanha/filet mignons?|150|carne
+carne para estufar|novilho estufar;vitela estufar;jardineira novilho|javali/ossobucos?/carne mendinha/brisket/ganso redondo/carne de cozer/fraldinha/alcatra/costela de vaca/short ribs?/carne em tiras/bochechas de vaca/beef cheeks?/carne (de vaca|de novilho|para estufar|para guisar)/novilho/vaca/vitela/acem/chambao/(stewing|braising)? ?(beef|veal)( shin| brisket)?|500|carne
 borrego|borrego|borrego/cabrito/costeletas de borrego/lamb( shoulder| leg| chops?)?|500|carne
+codorniz|codornizes frescas;codornizes congeladas|codorniz(es)?( recheadas?)?/quails?|200|carne
+perdiz|perdiz congelada|perdiz(es)?/partridge|300|carne
+rabo de boi|rabo novilho;rabo bovino|rabo de boi/oxtail|400|carne
+moelas|moelas frango;moela frango|moelas?/gizzards?|30|carne
 lombo de porco|lombo porco|file mignon suino/pork fillet/lombos? de porco/lombinhos? de porco/pork (loin|tenderloin|fillet)|600|carne porco
 costeletas de porco|costeletas porco|costeletas?( de porco)?/pork chops?|150|carne porco
 entrecosto|entrecosto porco|entrecosto/piano de porco/pork ribs?/(spare)?ribs|800|carne porco
-carne de porco|bifanas porco|carne de porco/febras/bifanas/entremeadas?/cachaco/rojoes/toucinho/barriga de porco/porco/pork( shoulder| belly)?|500|carne porco
+carne de porco|bifanas porco|carne de porco/chispe/orelha( de porco| fumada)?/pig.?s ear/febras/bifanas/entremeadas?/cachaco/rojoes/toucinho/barriga de porco/porco/pork( shoulder| belly)?|500|carne porco
 bacon|bacon fatiado|bacon/toucinho fumado/pancetta/lardons|20|carne porco
-presunto|presunto fatiado|presunto/prosciutto/parma ham/serrano ham|15|carne porco
-fiambre|fiambre fatiado|fiambre/ham|20|carne porco
-chouriço|chouriço carne|linguicas?/chouricao/chourica( fumada)?/salpicao/chourico( de carne)?/chouricos?/chorizo/linguica|150|carne porco
+presunto|presunto fatiado|presunto/persunto/prosciutto/parma ham/serrano ham|15|carne porco
+fiambre|fiambre fatiado|fiambre/ham/spam|20|carne porco
+mortadela|mortadela|mortadela|20|carne porco
+chouriço|chouriço carne|linguicas?/paio/misto de enchidos/chouricao/chourica( fumada)?/salpicao/chourico( de carne)?/chouricos?/chorizo/linguica|150|carne porco
 morcela|morcela|morcela|150|carne porco
 farinheira|farinheira|farinheira|180|carne porco
 alheira|alheira|alheiras?|180|carne
 salsichas|salsichas lata|salsichas?( frescas)?/sausages?|50|carne porco
 bacalhau|bacalhau desfiado|bacalhau( demolhado| desfiado)?/(postas?|lombos?) de bacalhau/salt(ed)? cod/(desalted )?cod( fillets?| loins?)?|200|peixe
-salmão|lombos salmão|salmao( fumado)?/(lombos?|postas?|filetes?) de salmao/(smoked )?salmon( fillets?)?|150|peixe
+salmão|lombos salmão|salmao( fumado)?/(lombos?|postas?|filetes?) de salmao/(smoked )?salmon( fillets?| steaks?)?|150|peixe
 atum em lata|atum óleo|(latas? de )?atum( em lata| em oleo| em azeite| ao natural)?/(tinned |canned )?tuna|85|peixe
+atum fresco|bifes atum;atum fresco|(bom )?(bifes?|lombos?|postas?)( de)? atum( fresco)?/atum (fresco|em bife)/tuna steaks?|150|peixe
+peixe-espada|peixe espada|(filetes? de )?peixe[- ]espada( preto)?/swordfish( steaks?)?|200|peixe
+cação|cação;tintureira|(postas? de )cacao/pata roxa/dogfish( steaks?)?|200|peixe
+peixe branco|corvina;pescada|corvinas?/pargos?/(posta de )?perca/garoupas?/chernes?/(filetes de )?badejo/pregado/raia/safio/linguados?/(grouper|croaker|ling fish|snapper|wreckfish)( steaks?)?|250|peixe
+enguias|enguia|enguias?/eels?|200|peixe
+truta|truta fresca;truta salmonada|trutas?/trout|200|peixe
+faneca|faneca|fanecas?|100|peixe
 tamboril|tamboril|tamboril/monkfish|300|peixe
-pescada|medalhões pescada;pescada|(postas?|filetes?|medalhoes|lombos?) de (pescada|peixe)/pescada/maruca/haddock/hake/white fish( fillets?)?/fish( fillets?)?/peixe|150|peixe
+pescada|medalhões pescada;pescada|(postas?|filetes?|medalhoes|lombos?) de (pescada|peixe)/pescada/maruca/haddock( fillets?)?/hake( steaks?| fillets?)?/white fish( fillets?)?/fish( fillets?| steaks?)?/peixes?|150|peixe
 dourada|dourada|douradas?/sea bream|400|peixe
 robalo|robalo|robalos?/(sea ?)bass|400|peixe
 sardinhas|sardinha|sardinhas?/sardines?|80|peixe
-carapau|carapau|carapaus?/mackerel/cavala|100|peixe
+carapau|carapau|carapaus?/jaquinzinhos?/mackerel/cavala|100|peixe
 anchovas|anchovas|anchovas?/anchov(y|ies)( fillets?)?|5|peixe
 polvo|polvo fresco;polvo congelado;polvo|polvo/octopus|1500|marisco
-lulas|lulas;pota|lulas?/potas?/chocos?/squid|150|marisco
+lulas|lulas;pota|lulas?/potas?/chocos?/squid/cuttlefish|150|marisco
 camarão|camarão vannamei congelado;miolo camarão|camaro?(es|ao)/camaroes/gambas?/miolo de camarao/(king |tiger )?prawns?/shrimps?|15|marisco
+lavagante|lavagante;lagosta|lavagante/lagosta/lobster/carabineiros?|100|marisco
+vieiras|miolo vieira|(miolo de )?vieiras?/scallops?|25|marisco
+mistura de marisco|mistura marisco;preparado marisco|(mistura|misto|mix) de mariscos?/mariscada/seafood( mix)?|400|marisco
+berbigão|berbigão;amêijoa|(miolo de )?berbigao/conquilhas?/cockles?|100|marisco
 amêijoas|amêijoa|ameijoas?/clams?|15|marisco
 mexilhão|mexilhão|mexilho?(es|ao)/mexilhoes/mussels?|15|marisco
-delícias do mar|delícias do mar|delicias do mar/crab( sticks| meat)?/sapateira|16|marisco
-ovos|ovos classe|ovos?( inteiros?)?/gemas?( de ovo)?/claras?( de ovo)?/eggs?/egg (yolks?|whites?)|60|ovo
+delícias do mar|delícias do mar|delicias d[eo] (mar|lagosta)/princesas do mar/caranguejo/(white )?crabmeat/crab( sticks| meat)?/sapateira|16|marisco
+ovos|ovos classe|ovos?( inteiros?)?/ovos? de codorniz/quail eggs?/gemas?( de ovo)?/claras?( de ovo)?/eggs?/egg (yolks?|whites?)|60|ovo
 leite|leite uht meio gordo|leite( meio-gordo| gordo| magro)?/(whole |semi-skimmed )?milk/buttermilk|200|leite
 leite de coco|leite coco|leite de coco/coconut (milk|cream)|400|
 bebida vegetal|bebida aveia|bebida (vegetal|de aveia|de amendoa|de soja)/(almond|oat|soya?) milk|200|
 natas|natas culinária|natas?( frescas| de bater| para bater| para culinaria| light)?/(single |double |heavy |whipping |soured |sour )?cream/creme fraiche|200|leite
+natas vegetais|natas soja;creme vegetal culinário|(natas|creme) (vegeta(l|is)|de soja|de aveia)/vegan cream|200|
 manteiga|manteiga com sal|manteiga( sem sal| com sal)?/margarin[ae]/banha/(unsalted |salted )?butter|10|leite
 molho bechamel|molho bechamel|(molho )?bechamel( sauce)?|200|leite gluten
 queijo ralado|queijo ralado|queijo cheddar( ralado)?/gouda/queijo( ralado| flamengo| para gratinar)?/queijo mozz?arela ralado/(grated )?(cheddar|gruyere|cheese)|30|leite
-queijo mozzarella|queijo mozzarella|mozz?arell?a/queijo mozz?arell?a/bolas? de mozz?arella|125|leite
+queijo mozzarella|queijo mozzarella|mozz?arell?a/queijo mozz?arell?a/bolas? de mozz?arella/mini-mozzarellas/burratas?|125|leite
 queijo parmesão|queijo parmigiano ralado;queijo parmesão|(queijo )?pecorino( romano)?/parmigiano( reggiano| regiano)?/parmesao( ralado)?/queijo parmesao/parmesan|30|leite
 queijo feta|queijo feta|feta/queijo feta|200|leite
 queijo creme|queijo creme|queijo[- ]creme/cream cheese/mascarpone/philadelphia/queijo para barrar|150|leite
 requeijão|requeijão|requeijao/ricotta|200|leite
 queijo de cabra|queijo cabra|queijo de cabra/queijo chevre/goats?'?s? cheese/halloumi|150|leite
-queijo fresco|queijo fresco|queijos? frescos?|80|leite
+queijo fresco|queijo fresco|quei(jos?|jinhos?) frescos?|80|leite
 iogurte natural|iogurte natural|iogurtes?( naturais| natural| grego)?/(greek |natural )?yogh?urt|125|leite
 arroz|arroz agulha|arroz( agulha| cozido| integral| selvagem| vaporizado)?/(long[- ]grain |white |brown |jasmine )?rice|75|
 arroz carolino|arroz carolino|arroz carolino/arroz arborio/arroz para risoto/(risotto|arborio|paella) rice|75|
@@ -74,10 +91,11 @@ massa|massa espirais;massa penne|gnocchi/risoni/massas?( penne| fusilli| espirai
 massa para lasanha|massa lasanha|(folhas|placas|massa) (de|para) lasanha/lasagne sheets?/canelones|20|gluten
 noodles|noodles|noodles?/massa chinesa/(egg |rice )?noodles/massa de arroz|60|gluten
 cuscuz|couscous|cuscuz/cuscus/couscous|60|gluten
+bulgur|bulgur|bulgur/trigo sarraceno( cozido)?/cevada perlada|60|gluten
 quinoa|quinoa|quinoa|60|
 massa folhada|massa folhada|massa folhada/(puff |filo |shortcrust )pastry/massa (quebrada|filo|areada)|230|gluten leite
 massa de pizza|massa pizza|(massa|base) (de|para) pizza/pizza (dough|base)|300|gluten
-pão|pão forma|pao( de forma| alentejano| rustico| integral| duro| caseiro| do dia anterior)?/(fatias?|carcacas?) de pao/(crusty |white |sourdough )?bread/pa(o|es) de hamburguer/(burger )?buns?/ciabatta/baguetes?/rolls?/pittas?|50|gluten
+pão|pão forma|pao( de forma| alentejano| rustico| integral| duro| caseiro| do dia anterior)?/(fatias?|carcacas?) de pao/(crusty |white |sourdough )?bread/pa(o|es) de hamburguer/(burger )?buns?/ciabatta/baguetes?/rolls?/pittas?/tostas?/flatbreads?/naans?/papo secos?/paes|50|gluten
 pão ralado|pão ralado|pao ralado/(panko )?breadcrumbs/panko|30|gluten
 tortilhas|tortilhas trigo|tortil?l?has?/wraps?/(flour |corn )?tortillas?|40|gluten
 broa|broa milho|broa( de milho)?|300|gluten
@@ -109,11 +127,14 @@ espinafres|espinafres|espinafres?( frescos| congelados)?/(baby )?spinach|200|
 brócolos|brócolos|bro[ck][ou]los?/(tenderstem )?broccoli|350|
 couve-flor|couve flor|couve[- ]flor/cauliflower( rice)?|700|
 couve|couve lombarda|(1 )?bok choy/couves?( lombarda| coracao| portuguesa| galega| branca| roxa| chinesa| de bruxelas)?/repolho/caldo verde/grelos/nabicas/(savoy |red |white |chinese )?cabbage/(curly )?kale/pak choi/brussels sprouts|400|
-alface|alface|alfaces?( iceberg| romana)?/(little gem |iceberg )?lettuce/salada mista/mistura de alfaces/mixed leaves|300|
+alface|alface|alfaces?( iceberg| romana)?/(little gem |iceberg )?lettuce/salada mista/mistura de alfaces/mixed leaves/salad leaves/salada verde/baby leaf/salada (gourmet|iberi[ac]a?)|300|
 rúcula|rúcula|rucula/rocket|80|
 agrião|agrião|agrio?(es|ao)/agrioes/watercress|100|
 pepino|pepino|pepinos?/cucumbers?|250|
 nabo|nabo|nabos?/turnips?/parsnips?/swede|150|
+rabanetes|rabanetes|rabanetes?/radish(es)?|15|
+chuchu|chuchu|chuchus?|250|
+mandioca|mandioca|mandioca|200|
 beterraba|beterraba cozida|beterrabas?/beetroots?|120|
 aipo|aipo|aipo/(talos?|hastes?) de aipo/celery( sticks?| stalks?)?/celeriac|40|
 funcho|bolbo funcho|funcho/fennel( bulbs?)?|250|
@@ -126,7 +147,8 @@ cogumelos|cogumelos|champignons?/cogumelos?( frescos| laminados| paris| marron| 
 feijão|feijão cozido|feijo?(es|ao)( branco| vermelho| encarnado| preto| manteiga| frade| catarino| cozido)*/feijoes/(kidney |black |white |cannellini |butter |haricot |pinto |mixed |borlotti )beans/beans|200|
 grão-de-bico|grão bico cozido|grao([- ]de[- ]bico)?( cozido)?/chick-?peas?|200|
 lentilhas|lentilhas|lentilhas?( vermelhas| verdes| cozidas)?/(red |green |puy )?lentils|70|
-tofu|tofu biológico|tofu/tempeh/seitan/soja texturizada|200|
+tremoços|tremoços|tremocos?|150|
+tofu|tofu biológico|tofu/tempeh/seitan/soja (texturizada|granulada)( fina| demolhada)?|200|
 azeitonas|azeitonas|azeitonas?( pretas| verdes)?/(black |green |kalamata )?olives|4|
 alcaparras|alcaparras|alcaparras/capers|5|
 abacate|abacate|abacates?/avocados?|180|
@@ -141,7 +163,16 @@ ananás|ananás calda|ananas/abacaxi/pineapple|1000|
 romã|romã|roma|300|
 kiwi|kiwi|kiwis?|80|
 pêssego|pêssego|pessegos?/peach(es)?|150|
-uvas|uva|uvas/grapes/passas( de uva)?/uvas passas/sultanas/raisins|100|
+uvas|uva|uvas/grapes/passas( de uva)?/uvas passas/sultanas?/raisins|100|
+morangos|morango|morangos?/strawberr(y|ies)|15|
+melancia|melancia|melancia/watermelon|500|
+meloa|meloa;melão|meloa( galia)?/mela?o( verde)?/melon|500|
+maracujá|maracujá|maracujas?( frescos)?/passion ?fruit|40|
+figos|figos|figos?( secos| frescos)?/figs?|30|
+tâmaras|tâmaras|tamaras?( medjool)?/dates|10|
+ameixas secas|ameixa seca|ameixas?( secas| em fatias)?/prunes|10|
+alperces secos|alperce seco|alperces?( secos?| desidratados?)?/apricots?|10|
+coco ralado|coco ralado|coco ralado/desiccated coconut|30|
 coentros|coentros|cilantro/coentros?( frescos| picados)?/(fresh )?coriander|25|
 salsa|salsa|salsa( fresca| picada)?/(flat-leaf )?parsley|25|
 hortelã|hortelã|hortela/(fresh )?mint|25|
@@ -168,6 +199,8 @@ pesto|pesto|pesto|20|leite frutos
 húmus|húmus;hummus|hummus/humus|100|
 molho inglês|molho inglês|molho ingles/worcestershire sauce|5|despensa
 tahini|tahini|tahini/pasta de sesamo|15|
+molho picante|molho picante;sriracha|molho picante( buffalo)?/(molho )?sriracha/(molho )?tabasco/(rose )?harissa( paste)?/hot sauce/gochujang|5|despensa
+avelãs|miolo avelã|(miolo de )?avelas?/hazelnuts?|30|frutos
 nozes|miolo noz|nozes/miolo de noz/walnuts/pecans?|30|frutos
 amêndoas|amêndoa|amendoas?( laminadas?| raladas?)?/miolo de amendoa/(flaked |ground )?almonds/farinha de amendoa|30|frutos
 cajus|caju|cajus?/cashews?( nuts)?|30|frutos
@@ -185,7 +218,7 @@ louro|louro|(folhas? de )?louro/bay lea(f|ves)|1|despensa
 orégãos|orégãos|oregaos?/oregano/mangericao seco|2|despensa
 tomilho|tomilho|tomilho/thyme( sprigs| leaves)?|2|despensa
 alecrim|alecrim|alecrim/rosemary( sprigs)?|2|despensa
-especiarias|caril|cominhos?/cumin( seeds?)?/caril/curry( powder| paste| leaves)?/acafrao( das indias)?/curcuma/turmeric/saffron/noz[- ]moscada/nutmeg/canela/cinnamon/cravinhos?/mistura de pimentas/marjoram/manjerona/segurelha/sumac/nigella seeds/five-spice( powder)?/fajita seasoning/cajun/cardamom/(star )?anise/(garam masala)/ervas( aromaticas| de provence| finas)?/(mixed |dried )herbs/especiarias/allspice/coriander seeds?/ground coriander/coentros em po/(chill?i|garlic|onion) (powder|flakes|granules)/(alho|cebola) em po/endro/dill/tarragon/sage/salva/sesame seeds/(sementes de )?sesamo/fennel seeds|2|despensa
+especiarias|caril|cominhos?/cumin( seeds?)?/caril/curry( powder| paste| leaves)?/acafrao( das indias)?/curcuma/turmeric/saffron/noz[- ]moscada/nutmeg/canela/cinnamon/cravinhos?/mistura de pimentas/marjoram/manjerona/segurelha/sumac/nigella seeds/five-spice( powder)?/fajita seasoning/cajun/cardamom/(star )?anise/(garam masala)/ervas( aromaticas| de provence| finas)?/(aroma de )?baunilha/(pure )?vanilla( extract| paste)?/zimbro/aneto/estragao/cardamomos?/salvia/rosmaninho/za.?atar/italian seasoning/chaat masala/anis( estrelado)?/(mistura de )?sementes( de (chia|girassol|papoila|sesamo))?/(mixed |dried )herbs/especiarias/allspice/coriander seeds?/ground coriander/coentros em po/(chill?i|garlic|onion) (powder|flakes|granules)/(alho|cebola) em po/endro/dill/tarragon/sage/salva/sesame seeds/(sementes de )?sesamo/fennel seeds|2|despensa
 fermento|fermento pó|fermento( em po| de padeiro)?/bicarbonato( de sodio)?/baking powder/(bicarbonate of|baking) soda/(dried )?yeast|5|despensa
 água|água|agua( a ferver| quente| fria| morna| da cozedura)?/(cold |boiling |warm )?water|0|despensa
 `;

@@ -15,9 +15,16 @@ export const EVITAR = {
   carne: 'Carne', porco: 'Porco', peixe: 'Peixe', marisco: 'Marisco', ovo: 'Ovos',
   leite: 'Leite e queijo', gluten: 'Glúten', frutos: 'Frutos secos',
 };
+// O que pode ter cada dia, escolhido nas perguntas
+export const PARTES = { sopa: 'Sopas', entrada: 'Entradas', prato: 'Prato principal', sobremesa: 'Sobremesas' };
+// Todos os tipos de receita (o tipo de cada uma está em recolha/tipos.txt)
+export const TIPOS = {
+  sopa: 'Sopa', entrada: 'Entrada ou petisco', prato: 'Prato completo', principal: 'Carne ou peixe, sem acompanhamento',
+  acompanhamento: 'Acompanhamento', sobremesa: 'Sobremesa', outro: 'Pão, molhos, bebidas e outros',
+};
 export const PREFERENCIAS = {
   pessoas: 4, refeicoes: 7, orcamento: 50, loja: 'barato', minutos: 0,
-  aparelhos: ['forno', 'microondas'], evitar: [], naoGosto: '',
+  aparelhos: ['forno', 'microondas'], evitar: [], naoGosto: '', vegan: false, partes: ['sopa', 'prato'],
 };
 
 const eDespensa = (nome) => porNome.get(nome)?.marcas.includes('despensa');
@@ -31,6 +38,7 @@ export function filtrar(receitas, prefs) {
   return receitas.filter((r) => {
     // Só em vídeo: não se sabe o que leva, por isso não se mostra a quem evita alguma coisa
     if (r.soVideo && (prefs.evitar.length || recusados.length)) return false;
+    if (prefs.vegan && !r.vegan) return false;
     if (r.aparelhos.some((a) => !prefs.aparelhos.includes(a))) return false;
     if (prefs.minutos && (!r.minutos || r.minutos > prefs.minutos)) return false;
     if (prefs.evitar.some((m) => r.marcas.includes(m))) return false;
@@ -75,66 +83,182 @@ export function cabaz(lojas, loja, receitas, pessoas) {
 }
 
 // ---------- Escolher as refeições ----------
-const aoAcaso = (lista) => lista[Math.floor(Math.random() * lista.length)];
+// Um plano é uma lista de lugares preenchidos: { r: receita, parte, dia, hora }
+//   parte = sopa, entrada, prato, acompanhamento ou sobremesa;  hora = 0 almoço, 1 jantar
+const ORDEM = ['sopa', 'entrada', 'prato', 'acompanhamento', 'sobremesa'];
+// Que fatia do orçamento leva cada parte, comparada com um prato
+const PESO = { prato: 1, acompanhamento: 0.35, sopa: 0.6, entrada: 0.7, sobremesa: 0.5 };
 
-// Uma semana variada: no máximo 1/3 das refeições com a mesma base (frango, peixe…)
-function cabe(receita, outras, quantasRefeicoes) {
-  if (outras.some((o) => o.link === receita.link || o.titulo === receita.titulo)) return false;
-  const iguais = outras.filter((o) => o.base === receita.base).length;
-  if (receita.base === 'sopa') return iguais < Math.ceil(quantasRefeicoes / 7); // uma sopa por semana chega
-  return iguais < Math.max(2, Math.ceil(quantasRefeicoes / 3));
-}
+// Serve para este lugar? Um "principal" é só carne ou peixe: também é prato, mas leva acompanhamento
+export const serve = (r, parte) => r.tipo === parte || (parte === 'prato' && r.tipo === 'principal');
 
-// Completa um plano: as refeições fixas ficam, as que faltam são escolhidas
-function completar(candidatas, fixas, prefs, lojas, loja) {
-  const plano = [...fixas];
-  let gasto = cabaz(lojas, loja, plano, prefs.pessoas).total;
-  while (plano.length < prefs.refeicoes) {
-    const alvo = Math.max(0, (prefs.orcamento - gasto) / (prefs.refeicoes - plano.length));
-    // Olha para algumas receitas ao acaso (para haver surpresa) e vê quanto cada uma soma à conta
-    const opcoes = [];
-    for (let i = 0; i < 80 && opcoes.length < 14; i++) {
-      const r = aoAcaso(candidatas);
-      if (!cabe(r, plano, prefs.refeicoes) || opcoes.some((o) => o.r === r)) continue;
-      const c = cabaz(lojas, loja, [...plano, r], prefs.pessoas);
-      opcoes.push({ r, mais: c.total - gasto + c.semPreco.length * 0.5, total: c.total });
-    }
-    if (!opcoes.length) break; // não há receitas diferentes que cheguem
-    const dentro = opcoes.filter((o) => o.mais <= alvo);
-    const escolhida = dentro.length ? aoAcaso(dentro) : opcoes.reduce((a, b) => (a.mais < b.mais ? a : b));
-    plano.push(escolhida.r);
-    gasto = escolhida.total;
+// Quantos dias tem o plano e se há almoço e jantar (mais de 7 refeições)
+export const formato = (refeicoes) => (refeicoes > 7 ? { dias: Math.ceil(refeicoes / 2), horas: 2 } : { dias: refeicoes, horas: 1 });
+
+// Os lugares a preencher. Sopa, entrada e sobremesa são dia sim, dia não:
+// se há sopa na terça, na quarta não há (e calha a entrada ou a sobremesa)
+export function lugares(prefs) {
+  const { dias, horas } = formato(prefs.refeicoes);
+  const tem = (p) => prefs.partes.includes(p);
+  const lista = [];
+  if (tem('prato')) for (let i = 0; i < prefs.refeicoes; i++) lista.push({ parte: 'prato', dia: Math.floor(i / horas), hora: i % horas });
+  const vezes = { sopa: 0, entrada: tem('sopa') ? 1 : 0, sobremesa: tem('sopa') || tem('entrada') ? 1 : 0 }; // 0 = dias pares, 1 = ímpares
+  for (const [parte, resto] of Object.entries(vezes)) {
+    if (tem(parte)) for (let dia = 0; dia < dias; dia++) if (dia % 2 === resto || dias === 1) lista.push({ parte, dia, hora: 0 });
   }
-  return { plano, total: gasto };
+  return lista;
 }
 
-// Devolve { refeicoes, loja, total } ou null se não houver receitas que sirvam
+// Põe tudo pela ordem em que se come
+export const ordenar = (itens) => [...itens].sort((a, b) => a.dia - b.dia
+  || (a.parte === 'sobremesa') - (b.parte === 'sobremesa') || (['sopa', 'entrada'].includes(b.parte)) - (['sopa', 'entrada'].includes(a.parte))
+  || a.hora - b.hora || ORDEM.indexOf(a.parte) - ORDEM.indexOf(b.parte));
+
+// O ingrediente que mais se nota, para não haver duas sopas de abóbora na mesma semana
+const DISCRETOS = new Set(['cebola', 'alho', 'cenoura', 'leite', 'ovos', 'manteiga', 'natas', 'limão']);
+function chave(r) {
+  const soma = {};
+  for (const [, nome, g] of r.ingredientes) {
+    if (nome && !eDespensa(nome) && !DISCRETOS.has(nome) && !(nome === 'batatas' && r.tipo === 'sopa')) soma[nome] = (soma[nome] ?? 0) + g;
+  }
+  return Object.keys(soma).sort((a, b) => soma[b] - soma[a])[0];
+}
+// Um acompanhamento que enche: arroz, massa, batatas, feijão…
+const ENCHE = /^(arroz|batata|massa|esparguete|feijão$|grão|cuscuz|quinoa|bulgur|lentilhas|puré|farinha de milho|mandioca)/;
+const enche = (r) => r.ingredientes.some(([, nome, g]) => nome && ENCHE.test(nome) && g / r.pessoas >= 35);
+
+// Conta que vai crescendo: diz quanto custa juntar mais uma receita, sem refazer tudo
+function novaConta(lojas, loja, pessoas, memoria) {
+  const gramas = new Map();
+  const preco = (nome, g) => {
+    const codigo = `${loja}|${nome}|${g}`;
+    if (!memoria.has(codigo)) memoria.set(codigo, g ? precoDe(lojas, loja, nome, g) : 0);
+    return memoria.get(codigo);
+  };
+  const conta = {
+    total: 0,
+    // quanto sobe a conta; o que não tem preço conta como se custasse 6 €/kg, para não parecer grátis
+    mais(r) {
+      let sobe = 0, sem = 0;
+      for (const [nome, g] of somar([r], pessoas)) {
+        if (eDespensa(nome)) continue;
+        const antes = gramas.get(nome) ?? 0;
+        const depois = preco(nome, Math.ceil(antes + g));
+        if (depois === null) sem += Math.max(antes ? 0 : 0.5, g * 0.006); else sobe += depois - preco(nome, Math.ceil(antes));
+      }
+      return { sobe, conta: sobe + sem };
+    },
+    juntar(r) {
+      conta.total += conta.mais(r).sobe;
+      for (const [nome, g] of somar([r], pessoas)) gramas.set(nome, (gramas.get(nome) ?? 0) + g);
+    },
+  };
+  return conta;
+}
+
+const baralhar = (lista) => {
+  const l = [...lista];
+  for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; }
+  return l;
+};
+
+// Escolhe uma receita para um lugar. alvo = quanto se pode gastar com ela
+function escolher(bolsa, lugar, itens, prefs, conta, alvo) {
+  const livres = baralhar(bolsa).filter((r) => !itens.some((x) => x.r.link === r.link || x.r.titulo === r.titulo));
+  const mesmos = itens.filter((x) => x.parte === lugar.parte);
+  const vizinho = (x) => Math.abs((x.dia - lugar.dia) * 2 + x.hora - lugar.hora) <= (formato(prefs.refeicoes).horas === 2 ? 1 : 2);
+  // Variedade: nos pratos, nada de frango a seguir a frango, nem mais de 1/3 da semana com a mesma base
+  const variado = (r) => {
+    if (lugar.parte === 'prato') {
+      return !mesmos.some((x) => x.r.base === r.base && vizinho(x))
+        && mesmos.filter((x) => x.r.base === r.base).length < Math.max(2, Math.ceil(prefs.refeicoes / 3));
+    }
+    const k = chave(r);
+    if (lugar.parte === 'acompanhamento') return enche(r) && !mesmos.some((x) => vizinho(x) && chave(x.r) === k);
+    return !mesmos.some((x) => chave(x.r) === k);
+  };
+  // Se não houver receitas variadas que cheguem, vale qualquer uma que ainda não esteja no plano
+  const variados = livres.filter(variado);
+  const opcoes = (variados.length ? variados : livres).slice(0, 14).map((r) => ({ r, custo: conta.mais(r).conta }));
+  if (!opcoes.length) return null;
+  const dentro = opcoes.filter((o) => o.custo <= alvo);
+  return (dentro.length ? dentro[0] : opcoes.reduce((a, b) => (a.custo < b.custo ? a : b))).r;
+}
+
+// Nas escolhas automáticas só entram receitas com fotografia e com ingredientes
+const automaticas = (receitas, prefs) => {
+  const servem = filtrar(receitas, prefs).filter((r) => r.foto && !r.soVideo);
+  return Object.fromEntries(ORDEM.map((p) => [p, servem.filter((r) => serve(r, p))]));
+};
+
+function completar(bolsas, prefs, lojas, loja, memoria) {
+  const conta = novaConta(lojas, loja, prefs.pessoas, memoria);
+  const itens = [];
+  const faltam = lugares(prefs);
+  // Cada prato pode vir a precisar de acompanhamento: guarda-se um bocadinho para isso
+  let peso = faltam.reduce((s, l) => s + PESO[l.parte] + (l.parte === 'prato' ? PESO.acompanhamento / 2 : 0), 0);
+  const por = (lugar) => {
+    const alvo = Math.max(0, (prefs.orcamento - conta.total) * (PESO[lugar.parte] / Math.max(peso, PESO[lugar.parte])));
+    const r = escolher(bolsas[lugar.parte], lugar, itens, prefs, conta, alvo);
+    if (r) { conta.juntar(r); itens.push({ ...lugar, r }); }
+    return r;
+  };
+  for (const lugar of faltam) {
+    const r = por(lugar);
+    if (r?.tipo === 'principal') por({ ...lugar, parte: 'acompanhamento' });
+    peso -= PESO[lugar.parte] + (lugar.parte === 'prato' ? PESO.acompanhamento / 2 : 0);
+  }
+  return { itens, total: conta.total, faltam: faltam.length - itens.filter((x) => x.parte !== 'acompanhamento').length };
+}
+
+// Devolve { itens, loja, total, faltam } ou null se não houver receitas que sirvam
 export function gerar(receitas, prefs, lojas) {
-  const candidatas = filtrar(receitas, prefs);
-  if (!candidatas.length) return null;
+  const bolsas = automaticas(receitas, prefs);
+  const memoria = new Map();
   const ondeIr = prefs.loja === 'barato' ? Object.keys(lojas) : [prefs.loja];
   let melhor = null;
   // Faz várias tentativas e fica com a primeira que cabe no orçamento, ou com a mais barata
   for (let i = 0; i < 12; i++) {
     for (const loja of ondeIr) {
-      const { plano, total } = completar(candidatas, [], prefs, lojas, loja);
-      const r = { refeicoes: plano, loja, total };
-      if (!melhor || plano.length > melhor.refeicoes.length
-        || (plano.length === melhor.refeicoes.length && total < melhor.total)) melhor = r;
+      const r = { loja, ...completar(bolsas, prefs, lojas, loja, memoria) };
+      if (!melhor || r.faltam < melhor.faltam || (r.faltam === melhor.faltam && r.total < melhor.total)) melhor = r;
     }
-    if (melhor.total <= prefs.orcamento && melhor.refeicoes.length >= prefs.refeicoes) break;
+    if (melhor.total <= prefs.orcamento && !melhor.faltam) break;
   }
+  if (!melhor?.itens.length) return null;
   // O plano pode ter sido feito a pensar numa loja e ficar mais barato na outra
-  return { ...melhor, ...lojaMaisBarata(lojas, melhor.refeicoes, prefs) };
+  return { ...melhor, itens: ordenar(melhor.itens), ...lojaMaisBarata(lojas, melhor.itens.map((x) => x.r), prefs) };
 }
 
-// Troca uma refeição por outra, sem mexer no resto
-export function trocar(receitas, refeicoes, i, prefs, lojas, loja) {
-  const outras = refeicoes.filter((_, n) => n !== i);
-  const candidatas = filtrar(receitas, prefs).filter((r) => r.link !== refeicoes[i].link);
-  if (!candidatas.length) return null;
-  const { plano } = completar(candidatas, outras, { ...prefs, refeicoes: refeicoes.length }, lojas, loja);
-  return plano.length === refeicoes.length ? plano.at(-1) : null;
+const mesmoLugar = (a, b) => a.parte === b.parte && a.dia === b.dia && a.hora === b.hora;
+
+// Escolhe ao acaso uma receita para um lugar (novo ou já ocupado). Devolve a receita ou null
+export function sugerir(receitas, itens, lugar, prefs, lojas, loja) {
+  const atual = itens.find((x) => mesmoLugar(x, lugar))?.r;
+  const outros = itens.filter((x) => !mesmoLugar(x, lugar));
+  const conta = novaConta(lojas, loja, prefs.pessoas, new Map());
+  outros.forEach((x) => conta.juntar(x.r));
+  const bolsa = automaticas(receitas, prefs)[lugar.parte].filter((r) => r.link !== atual?.link);
+  // Pode gastar o que sobra do orçamento, mas pelo menos uma fatia normal
+  const alvo = Math.max(prefs.orcamento - conta.total, (prefs.orcamento / prefs.refeicoes) * PESO[lugar.parte]);
+  return escolher(bolsa, lugar, outros, prefs, conta, alvo);
+}
+
+// Tira o que está num lugar. Sem o prato, o acompanhamento dele também sai
+export const tirar = (itens, lugar) => itens.filter((x) => !mesmoLugar(x, lugar)
+  && !(lugar.parte === 'prato' && x.parte === 'acompanhamento' && x.dia === lugar.dia && x.hora === lugar.hora));
+
+// Põe uma receita num lugar e acerta o acompanhamento: junta-o à carne sozinha, tira-o do prato completo
+export function colocar(receitas, itens, lugar, r, prefs, lojas, loja) {
+  const { parte, dia, hora } = lugar;
+  const acompanhamento = { parte: 'acompanhamento', dia, hora };
+  const antigo = itens.find((x) => mesmoLugar(x, acompanhamento));
+  let novos = [...tirar(itens, lugar), { parte, dia, hora, r }];
+  if (parte === 'prato' && r.tipo === 'principal') {
+    const a = antigo?.r ?? sugerir(receitas, novos, acompanhamento, prefs, lojas, loja);
+    if (a) novos = [...novos, { ...acompanhamento, r: a }];
+  }
+  return ordenar(novos);
 }
 
 // Em que loja fica melhor? Ganha a que tem mais artigos com preço; empate: a mais barata

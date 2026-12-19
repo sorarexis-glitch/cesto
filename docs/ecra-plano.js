@@ -5,7 +5,8 @@
 import * as dados from './dados-familia.js';
 import { $, el, avisoNoEcra, peso } from './ecra.js';
 import { LOJAS, euros } from './precos.js';
-import { APARELHOS, EVITAR, PREFERENCIAS, cabaz, filtrar, gerar, trocar, lojaMaisBarata, precoDe } from './plano.js';
+import { APARELHOS, EVITAR, PARTES, TIPOS, PREFERENCIAS, cabaz, colocar, filtrar, formato, gerar, lojaMaisBarata, ordenar, precoDe, serve, sugerir, tirar } from './plano.js';
+import { NOMES, nutricao } from './nutricao.js';
 import { escalar, semAcentos } from './ingredientes.js';
 
 const INGLESES = ['BBC Good Food', 'Food From Portugal'];
@@ -20,24 +21,43 @@ const carregar = () => pedido ??= fetch('dados/receitas.json').then((r) => r.jso
   porLink = new Map(lista.map((r) => [r.link, r]));
 }).catch(() => { pedido = null; avisoNoEcra('Não consegui abrir as receitas. Tenta com rede.'); });
 
-// ---------- O que está guardado na família: { prefs, refeicoes: [link], inicio } ----------
+// ---------- O que está guardado na família ----------
+// { prefs, inicio, dias, horas, refeicoes: [{ l: link, p: parte, d: dia, h: 0 almoço ou 1 jantar }] }
 const guardado = () => dados.estado.familia?.plano ?? {};
 const prefs = () => ({ ...PREFERENCIAS, ...guardado().prefs });
-const refeicoesDoPlano = () => (guardado().refeicoes ?? []).map((l) => porLink.get(l)).filter(Boolean);
 const guardar = (mudanca) => dados.definirPlano({ ...guardado(), ...mudanca });
 const nomeLoja = (l) => LOJAS[l] ?? 'Dividir pelos dois';
 
-// "segunda-feira" a partir do dia em que o plano começou. Mais de 7 refeições: almoço e jantar
-function dia(i, quantas) {
-  const d = new Date(`${guardado().inicio}T12:00`);
-  d.setDate(d.getDate() + (quantas > 7 ? Math.floor(i / 2) : i));
+// Os planos feitos antes da divisão por dias eram só uma lista de links: um prato a seguir ao outro
+function itensDoPlano() {
+  const lista = guardado().refeicoes ?? [];
+  const { horas } = formato(lista.length);
+  return lista.map((x, i) => (typeof x === 'string'
+    ? { r: porLink.get(x), parte: 'prato', dia: Math.floor(i / horas), hora: i % horas }
+    : { r: porLink.get(x.l), parte: x.p, dia: x.d, hora: x.h })).filter((x) => x.r);
+}
+function tamanhoDoPlano() {
+  const g = guardado();
+  return g.dias ? { dias: g.dias, horas: g.horas } : formato((g.refeicoes ?? []).length);
+}
+const guardarItens = (itens, resto) => guardar({
+  ...tamanhoDoPlano(), refeicoes: ordenar(itens).map((x) => ({ l: x.r.link, p: x.parte, d: x.dia, h: x.hora })), noCesto: false, ...resto,
+});
+
+// "Segunda-feira", a partir do dia em que o plano começou
+function nomeDoDia(i) {
+  const d = new Date(`${guardado().inicio ?? hoje()}T12:00`);
+  d.setDate(d.getDate() + i);
   const nome = d.toLocaleDateString('pt-PT', { weekday: 'long' });
-  return nome[0].toUpperCase() + nome.slice(1) + (quantas > 7 ? (i % 2 ? ', jantar' : ', almoço') : '');
+  return nome[0].toUpperCase() + nome.slice(1);
 }
 const hoje = () => new Date().toLocaleDateString('sv-SE'); // "2026-12-19"
+const NOME_PARTE = { sopa: 'Sopa', entrada: 'Entrada', acompanhamento: 'Acompanhamento', sobremesa: 'Sobremesa' };
+const nomeParte = ({ parte, hora }, horas) => NOME_PARTE[parte] ?? (horas === 2 ? ['Almoço', 'Jantar'][hora] : 'Prato principal');
 
 const botao = (texto, classe, aoTocar) => el('button', { type: 'button', className: classe, textContent: texto, onclick: aoTocar });
-const descricao = (r) => [r.fonte, r.minutos ? `${r.minutos} min` : null].filter(Boolean).join(', ');
+const kcal = (r) => nutricao(r)?.[0];
+const descricao = (r) => [r.fonte, r.minutos ? `${r.minutos} min` : null, r.vegan ? 'vegan' : null].filter(Boolean).join(', ');
 
 // Fotografia da receita. As dos sites vêm do próprio site; se falhar, fica só o fundo
 function foto(r, classe) {
@@ -51,11 +71,11 @@ function foto(r, classe) {
 }
 
 // Uma receita numa lista
-function linhaReceita(r, titulo, ...botoes) {
+function linhaReceita(r, titulo, aoAbrir, ...botoes) {
   return el('li', { className: 'refeicao' },
-    el('button', { type: 'button', className: 'artigo com-foto', onclick: () => abrirReceita(r) },
+    el('button', { type: 'button', className: 'artigo com-foto', onclick: aoAbrir ?? (() => abrirReceita(r)) },
       foto(r, 'miniatura'),
-      titulo ? el('span', { className: 'detalhe', textContent: titulo }) : null,
+      titulo ? el('span', { className: 'parte', textContent: titulo }) : null,
       el('span', { className: 'nome', textContent: r.titulo }),
       el('span', { className: 'detalhe', textContent: descricao(r) })),
     ...botoes);
@@ -67,8 +87,8 @@ export async function desenharPlano(novasLojas) {
   if (!receitas) { $('ecra-plano').replaceChildren(el('p', { className: 'vazio', textContent: 'A abrir as receitas…' })); await carregar(); }
   if (!receitas) return;
   const p = prefs();
-  const lista = refeicoesDoPlano();
-  if (!lista.length) {
+  const itens = itensDoPlano();
+  if (!itens.length) {
     $('ecra-plano').replaceChildren(
       el('div', { className: 'vazio' },
         el('h2', { textContent: 'O que vamos comer esta semana?' }),
@@ -76,8 +96,14 @@ export async function desenharPlano(novasLojas) {
         botao('Fazer o plano', 'principal', abrirPerguntas)));
     return;
   }
+  const lista = itens.map((x) => x.r);
+  const { dias, horas } = tamanhoDoPlano();
   const { loja, total, semPreco } = lojaMaisBarata(lojas, lista, p);
   const acima = total - p.orcamento;
+  const quantos = Object.entries({ prato: ['prato', 'pratos'], sopa: ['sopa', 'sopas'], entrada: ['entrada', 'entradas'], sobremesa: ['sobremesa', 'sobremesas'] })
+    .map(([parte, [um, muitos]]) => [itens.filter((x) => x.parte === parte).length, um, muitos])
+    .filter(([n]) => n).map(([n, um, muitos]) => `${n} ${n === 1 ? um : muitos}`).join(', ');
+  const soVideo = itens.filter((x) => x.r.soVideo).length;
   $('ecra-plano').replaceChildren(
     el('div', { className: 'conta' },
       el('div', {},
@@ -86,17 +112,74 @@ export async function desenharPlano(novasLojas) {
       el('p', { className: acima > 0 ? 'erro' : 'pequeno', textContent: acima > 0
         ? `${euros(acima)} acima do orçamento de ${euros(p.orcamento)}.`
         : `Sobram ${euros(-acima)} do orçamento de ${euros(p.orcamento)}.` }),
-      el('p', { className: 'pequeno', textContent: `${lista.length} refeições para ${p.pessoas} ${p.pessoas === 1 ? 'pessoa' : 'pessoas'}. Embalagens inteiras, sem contar sal, azeite e outros básicos.`
-        + (semPreco.length ? ` Sem preço: ${semPreco.join(', ')}.` : '') })),
-    el('ul', { className: 'lista' }, ...lista.map((r, i) => linhaReceita(r, dia(i, lista.length),
-      el('button', { type: 'button', className: 'discreto', textContent: 'Trocar', ariaLabel: `Trocar ${r.titulo}`, onclick: () => {
-        const nova = trocar(receitas, lista, i, p, lojas, loja);
-        if (!nova) { avisoNoEcra('Não encontrei outra receita que sirva. Alarga as respostas.'); return; }
-        guardar({ refeicoes: lista.map((x, n) => (n === i ? nova : x).link), noCesto: false });
-      } })))),
+      el('p', { className: 'pequeno', textContent: `${quantos}, para ${p.pessoas} ${p.pessoas === 1 ? 'pessoa' : 'pessoas'}. Embalagens inteiras, sem contar sal, azeite e outros básicos.`
+        + (semPreco.length ? ` Sem preço: ${semPreco.join(', ')}.` : '')
+        + (soVideo ? ` ${soVideo === 1 ? 'Uma receita só tem' : `${soVideo} receitas só têm`} os ingredientes no vídeo e não ${soVideo === 1 ? 'entra' : 'entram'} nas contas.` : '') })),
+    ...Array.from({ length: dias }, (_, dia) => desenharDia(dia, horas, itens, p, loja)),
     el('div', { className: 'acoes' },
       botao('Mudar respostas', 'discreto', abrirPerguntas),
       botao(guardado().noCesto ? 'Ver compras' : 'Juntar ao cesto', 'principal', () => abrirCompras(lista, p, loja))));
+}
+
+// Um dia do plano: o que se come e botões para juntar o que falta
+function desenharDia(dia, horas, itens, p, loja) {
+  const doDia = itens.filter((x) => x.dia === dia);
+  // Soma do dia por pessoa; só aparece se houver valores para todas as receitas
+  const energias = doDia.map((x) => kcal(x.r));
+  const soma = doDia.length && energias.every(Boolean) ? energias.reduce((a, b) => a + b, 0) : null;
+  const faltam = [
+    ...['sopa', 'entrada'].map((parte) => ({ parte, dia, hora: 0 })),
+    ...Array.from({ length: horas }, (_, hora) => ({ parte: 'prato', dia, hora })),
+    { parte: 'sobremesa', dia, hora: 0 },
+  ].filter((l) => !doDia.some((x) => x.parte === l.parte && x.hora === l.hora));
+  return el('section', { className: 'dia' },
+    el('header', {},
+      el('h2', { textContent: nomeDoDia(dia) }),
+      soma ? el('span', { className: 'pequeno', textContent: `cerca de ${Math.round(soma / 10) * 10} kcal por pessoa` }) : null),
+    el('ul', { className: 'lista' }, ...doDia.map((x) => linhaReceita(x.r, nomeParte(x, horas), null,
+      el('button', { type: 'button', className: 'discreto', textContent: 'Trocar', ariaLabel: `Trocar ${x.r.titulo}`, onclick: () => abrirEscolha(x, itens, p, loja) })))),
+    el('div', { className: 'mais' }, ...faltam.map((l) =>
+      botao(`+ ${nomeParte(l, horas)}`, 'discreto', () => abrirEscolha(l, itens, p, loja)))));
+}
+
+// ---------- Escolher a receita de um lugar do plano ----------
+const PERGUNTA = { sopa: 'Que sopa?', entrada: 'Que entrada?', prato: 'Que prato?', acompanhamento: 'Que acompanhamento?', sobremesa: 'Que sobremesa?' };
+function abrirEscolha(lugar, itens, p, loja, texto = '', mostrar = 20) {
+  const janela = $('janela-plano');
+  const atual = itens.find((x) => x.parte === lugar.parte && x.dia === lugar.dia && x.hora === lugar.hora)?.r;
+  const usar = (r) => { janela.close(); guardarItens(colocar(receitas, itens, lugar, r, p, lojas, loja)); };
+  const noPlano = new Set(itens.map((x) => x.r.link));
+  // Primeiro as da família, depois as dos sites; sem foto no fim
+  const todas = filtrar(receitas, p).filter((r) => serve(r, lugar.parte) && !noPlano.has(r.link))
+    .sort((a, b) => Boolean(b.foto) - Boolean(a.foto) || Boolean(b.guardada) - Boolean(a.guardada));
+  const procura = el('input', { type: 'search', placeholder: 'Procurar', ariaLabel: 'Procurar receitas', maxLength: 100, value: texto });
+  const conta = el('p', { className: 'pequeno', role: 'status' });
+  const listaEl = el('ul', { className: 'lista' });
+  const mais = botao('Mostrar mais', '', () => { mostrar += 20; desenhar(); });
+  const desenhar = () => {
+    const termos = semAcentos(procura.value).split(/[,\s]+/).filter((x) => x.length > 1);
+    const achadas = todas.filter((r) => { const t = textoDe(r); return termos.every((x) => t.includes(x)); });
+    conta.textContent = `${achadas.length} ${achadas.length === 1 ? 'receita' : 'receitas'} que servem para vocês`;
+    listaEl.replaceChildren(...achadas.slice(0, mostrar).map((r) => linhaReceita(r, r.tipo === 'principal' ? 'Leva acompanhamento' : null,
+      () => abrirReceita(r, p.pessoas, { voltar: () => abrirEscolha(lugar, itens, p, loja, procura.value, mostrar), usar: () => usar(r) }),
+      el('button', { type: 'button', className: 'discreto', textContent: 'Escolher', ariaLabel: `Escolher ${r.titulo}`, onclick: () => usar(r) }))));
+    mais.hidden = achadas.length <= mostrar;
+  };
+  procura.oninput = () => { mostrar = 20; desenhar(); };
+  desenhar();
+  janela.replaceChildren(
+    el('h2', { textContent: PERGUNTA[lugar.parte] }),
+    el('p', { className: 'pequeno', textContent: `${nomeDoDia(lugar.dia)}${atual ? `. Agora está: ${atual.titulo}` : ''}` }),
+    el('div', { className: 'acoes' },
+      botao('Escolhe por mim', 'principal', () => {
+        const r = sugerir(receitas, itens, lugar, p, lojas, loja);
+        if (r) usar(r); else avisoNoEcra('Não encontrei outra receita que sirva. Alarga as respostas.');
+      }),
+      atual ? botao('Tirar do plano', 'discreto perigo', () => { janela.close(); guardarItens(tirar(itens, lugar)); }) : null),
+    procura, conta, listaEl, mais,
+    el('div', { className: 'acoes' }, botao('Cancelar', 'discreto', () => janela.close())));
+  if (!janela.open) janela.showModal();
+  janela.scrollTop = 0;
 }
 
 // ---------- Perguntas iniciais ----------
@@ -118,6 +201,10 @@ function abrirPerguntas() {
     numero('orcamento', 'Orçamento para estas compras (€)', 5, 1000),
     escolha('loja', 'Supermercado', [['barato', 'O mais barato dos dois'], ...Object.entries(LOJAS), ['misto', 'Dividir: cada artigo no mais barato']]),
     escolha('minutos', 'Tempo para cozinhar', [[0, 'Tanto faz'], [30, 'Até 30 minutos'], [60, 'Até 1 hora']]),
+    caixas('partes', 'O que querem no plano?', PARTES),
+    el('p', { className: 'pequeno', textContent: 'A sopa, a entrada e a sobremesa aparecem dia sim, dia não. Depois podes trocar, tirar ou juntar em cada dia.' }),
+    el('fieldset', {}, el('legend', { textContent: 'Comida vegan' }),
+      el('label', { className: 'ficha' }, el('input', { type: 'checkbox', name: 'vegan', checked: p.vegan }), el('span', { textContent: 'Quero só comida vegan' }))),
     caixas('aparelhos', 'Além do fogão, o que têm?', APARELHOS),
     caixas('evitar', 'O que não comem?', EVITAR),
     el('label', { textContent: 'Outras coisas de que não gostam' },
@@ -133,12 +220,14 @@ function abrirPerguntas() {
       pessoas: Number(f.get('pessoas')), refeicoes: Number(f.get('refeicoes')), orcamento: Number(f.get('orcamento')),
       loja: f.get('loja'), minutos: Number(f.get('minutos')),
       aparelhos: f.getAll('aparelhos'), evitar: f.getAll('evitar'), naoGosto: f.get('naoGosto').trim(),
+      partes: f.getAll('partes'), vegan: f.has('vegan'),
     };
-    const resultado = gerar(receitas.filter((r) => r.refeicao && r.foto), novas, lojas);
+    if (!novas.partes.length) { avisoNoEcra('Escolhe pelo menos uma coisa para o plano: sopas, entradas, pratos ou sobremesas.'); return; }
+    const resultado = gerar(receitas, novas, lojas);
     if (!resultado) { avisoNoEcra('Nenhuma receita serve para estas respostas. Tira alguma restrição.'); return; }
     $('janela-plano').close();
-    guardar({ prefs: novas, refeicoes: resultado.refeicoes.map((r) => r.link), inicio: hoje(), noCesto: false });
-    if (resultado.refeicoes.length < novas.refeicoes) avisoNoEcra(`Só encontrei ${resultado.refeicoes.length} refeições diferentes com estas respostas.`);
+    guardarItens(resultado.itens, { prefs: novas, inicio: hoje(), ...formato(novas.refeicoes) });
+    if (resultado.faltam) avisoNoEcra(`Não há receitas diferentes que cheguem: ${resultado.faltam === 1 ? 'ficou 1 lugar vazio' : `ficaram ${resultado.faltam} lugares vazios`}. Podes juntar à mão.`);
   };
   $('janela-plano').replaceChildren(form);
   if (!$('janela-plano').open) $('janela-plano').showModal();
@@ -198,27 +287,32 @@ function abrirCompras(lista, p, loja, umaReceita) {
 }
 
 // ---------- Uma receita: ingredientes, preço e link para o site ----------
-function abrirReceita(r, pessoas = prefs().pessoas) {
+// escolha = { voltar, usar } quando se veio da lista para escolher uma refeição
+function abrirReceita(r, pessoas = prefs().pessoas, escolha = null) {
   const p = { ...prefs(), pessoas };
   const { loja, total } = lojaMaisBarata(lojas, [r], p);
-  const mudar = (n) => { const y = $('janela-plano').scrollTop; abrirReceita(r, n); $('janela-plano').scrollTop = y; };
+  const mudar = (n) => { const y = $('janela-plano').scrollTop; abrirReceita(r, n, escolha); $('janela-plano').scrollTop = y; };
   const ver = el('a', { className: 'ligacao', href: r.link, target: '_blank', rel: 'noopener noreferrer', textContent: r.guardada ? `Ver no ${r.fonte}` : `Ver como se faz em ${r.fonte}` });
-  const noPlano = guardado().refeicoes?.includes(r.link);
+  const noPlano = itensDoPlano().some((x) => x.r.link === r.link);
   const janela = $('janela-plano');
+  const fechar = escolha ? botao('Voltar', 'discreto', escolha.voltar) : botao('Fechar', 'discreto', () => janela.close());
+  const botaoPlano = escolha ? botao('Escolher esta', 'principal', escolha.usar) : noPlano
+    ? botao('Tirar do plano', '', () => { guardarItens(itensDoPlano().filter((x) => x.r.link !== r.link)); janela.close(); })
+    : botao('Pôr no plano', '', () => { if (porNoPlano(r, p, loja)) janela.close(); });
   // Guardada sem ingredientes escritos: mostra-se a foto e o link, sem inventar nada
   if (r.soVideo) {
     janela.replaceChildren(
       el('h2', { textContent: r.titulo }),
       foto(r, r.guardada ? 'foto-grande ao-alto' : 'foto-grande'),
       el('p', { textContent: `Os ingredientes desta receita só aparecem no ${r.fonte}. Por isso não dá para fazer contas nem lista de compras.` }),
-      ver, el('div', { className: 'acoes' }, botao('Fechar', 'discreto', () => janela.close())));
+      ver, el('div', { className: 'acoes' }, fechar, botaoPlano));
     if (!janela.open) janela.showModal();
     janela.scrollTop = 0;
     return;
   }
   janela.replaceChildren(
     el('h2', { textContent: r.titulo }),
-    el('p', { className: 'pequeno', textContent: [descricao(r), `receita para ${r.pessoas}${r.certo ? '' : ' (estimativa)'}`, ...r.aparelhos.map((a) => APARELHOS[a].toLowerCase())].join(', ') }),
+    el('p', { className: 'pequeno', textContent: [TIPOS[r.tipo], descricao(r), `receita para ${r.pessoas}${r.certo ? '' : ' (estimativa)'}`, ...r.aparelhos.map((a) => APARELHOS[a].toLowerCase())].join(', ') }),
     foto(r, r.guardada ? 'foto-grande ao-alto' : 'foto-grande'),
     el('div', { className: 'quantidade' },
       el('button', { type: 'button', textContent: '−', ariaLabel: 'Menos uma pessoa', disabled: pessoas <= 1, onclick: () => mudar(pessoas - 1) }),
@@ -229,42 +323,76 @@ function abrirReceita(r, pessoas = prefs().pessoas) {
     el('ul', { className: 'ingredientes' }, ...r.ingredientes.map(([linha, nome]) =>
       // Nas receitas inglesas, o nome em português vem à frente
       el('li', {}, (r.ingles || INGLESES.includes(r.fonte)) && nome ? el('strong', { textContent: `${nome}: ` }) : null, escalar(linha, pessoas / r.pessoas)))),
+    tabela(r),
     ver,
     el('div', { className: 'acoes' },
-      botao('Fechar', 'discreto', () => janela.close()),
-      noPlano ? botao('Tirar do plano', '', () => {
-        guardar({ refeicoes: guardado().refeicoes.filter((l) => l !== r.link), noCesto: false });
-        janela.close();
-      }) : botao('Pôr no plano', '', () => {
-        const atuais = guardado().refeicoes ?? [];
-        if (atuais.length >= 14) { avisoNoEcra('O plano já tem 14 refeições. Tira uma primeiro.'); return; }
-        guardar({ refeicoes: [...atuais, r.link], inicio: guardado().inicio ?? hoje(), noCesto: false });
-        janela.close();
-        avisoNoEcra('Ficou no plano.');
-      })));
+      fechar,
+      botaoPlano));
   if (!janela.open) janela.showModal();
   janela.scrollTop = 0;
 }
 
+// Tabela nutricional de uma dose
+function tabela(r) {
+  const n = nutricao(r);
+  if (!n) return el('p', { className: 'pequeno', textContent: 'Tabela nutricional: não há dados que cheguem nesta receita.' });
+  return el('div', {},
+    el('table', {}, el('caption', { textContent: 'Tabela nutricional, por pessoa' }),
+      el('tbody', {}, ...NOMES.map((nome, i) => el('tr', {}, el('th', { scope: 'row', textContent: nome }),
+        el('td', { textContent: i ? `${Math.round(n[i])} g` : `${Math.round(n[0] / 5) * 5} kcal` }))))),
+    el('p', { className: 'pequeno', textContent: `Estimativa feita a partir dos ingredientes${r.certo ? '' : ', a contar que a receita dá para ' + r.pessoas + ' pessoas'}. Não inclui o sal nem substitui o conselho de um nutricionista.` }));
+}
+
+// Põe a receita no primeiro dia em que esse lugar está livre
+function porNoPlano(r, p, loja) {
+  const itens = itensDoPlano();
+  const parte = r.tipo === 'principal' ? 'prato' : r.tipo === 'outro' ? 'entrada' : r.tipo;
+  let { dias, horas } = tamanhoDoPlano();
+  if (!itens.length) { dias = 1; horas = 1; }
+  const livre = (dia, hora) => !itens.some((x) => x.parte === parte && x.dia === dia && x.hora === hora);
+  let lugar = null;
+  // Sopa, entrada e sobremesa: primeiro um dia em que não haja na véspera nem no dia seguinte
+  if (!['prato', 'acompanhamento'].includes(parte)) {
+    for (let dia = 0; dia < dias && !lugar; dia++) if ([dia - 1, dia, dia + 1].every((d) => livre(d, 0))) lugar = { parte, dia, hora: 0 };
+  }
+  // Se estiver tudo ocupado, acrescenta um dia, até sete
+  for (let dia = 0; dia <= Math.min(dias, 6) && !lugar; dia++) {
+    for (let hora = 0; hora < (['prato', 'acompanhamento'].includes(parte) ? horas : 1) && !lugar; hora++) if (livre(dia, hora)) lugar = { parte, dia, hora };
+  }
+  if (!lugar) { avisoNoEcra('O plano já está cheio. Troca ou tira uma receita primeiro.'); return false; }
+  const inicio = itens.length ? guardado().inicio ?? hoje() : hoje();
+  guardarItens(colocar(receitas, itens, lugar, r, p, lojas, loja), { inicio, dias: Math.max(dias, lugar.dia + 1), horas });
+  avisoNoEcra(`Ficou no plano: ${nomeDoDia(lugar.dia).toLowerCase()}.`);
+  return true;
+}
+
 // ---------- Procurar receitas ----------
+// Título e ingredientes juntos, sem acentos, para procurar depressa (guarda-se para não repetir)
+const textos = new Map();
+function textoDe(r) {
+  if (!textos.has(r)) textos.set(r, `${semAcentos(r.titulo)} ${semAcentos(r.ingredientes.flatMap(([l, n]) => [l, n ?? '']).join(' '))}`);
+  return textos.get(r);
+}
+$('tipo-receitas').append(el('option', { value: '', textContent: 'Todos' }), ...Object.entries(TIPOS).map(([v, t]) => el('option', { value: v, textContent: t })));
 let quantasMostrar = 30;
 export async function desenharReceitas(novasLojas) {
   lojas = novasLojas;
   await carregar();
   if (!receitas) return;
   const termos = semAcentos($('texto-receitas').value).split(/[,\s]+/).filter((x) => x.length > 1);
-  const base = ($('so-servem').checked ? filtrar(receitas, prefs()) : receitas).filter((r) => r.guardada || !$('so-guardadas').checked);
+  const base = ($('so-servem').checked ? filtrar(receitas, prefs()) : receitas)
+    .filter((r) => (r.guardada || !$('so-guardadas').checked) && (r.vegan || !$('so-vegan').checked) && (!$('tipo-receitas').value || r.tipo === $('tipo-receitas').value));
   // Cada palavra tem de aparecer no título ou nos ingredientes; título primeiro
   const achadas = base.map((r) => {
     const titulo = semAcentos(r.titulo);
-    const tudo = `${titulo} ${semAcentos(r.ingredientes.flatMap(([l, n]) => [l, n ?? '']).join(' '))}`;
+    const tudo = textoDe(r);
     return { r, n: termos.every((t) => titulo.includes(t)) ? 2 : termos.every((t) => tudo.includes(t)) ? 1 : 0 };
   }).filter((x) => x.n).sort((a, b) => b.n - a.n || Boolean(b.r.foto) - Boolean(a.r.foto)) // as que não têm foto ficam para o fim
     .map((x) => x.r);
   $('conta-receitas').textContent = `${achadas.length} ${achadas.length === 1 ? 'receita' : 'receitas'}`;
   $('lista-receitas').replaceChildren(...achadas.slice(0, quantasMostrar).map((r) => {
     const preco = r.soVideo ? 0 : custoPorPessoa(r);
-    return linhaReceita(r, null, preco ? el('span', { className: 'preco', title: 'Por pessoa', textContent: `${euros(preco)}/pes.` }) : null);
+    return linhaReceita(r, null, null, preco ? el('span', { className: 'preco', title: 'Por pessoa', textContent: `${euros(preco)}/pes.` }) : null);
   }));
   $('mais-receitas').hidden = achadas.length <= quantasMostrar;
 }
@@ -280,6 +408,5 @@ function custoPorPessoa(r) {
   return soma / r.pessoas;
 }
 $('texto-receitas').oninput = () => { quantasMostrar = 30; desenharReceitas(lojas); };
-$('so-servem').onchange = () => desenharReceitas(lojas);
-$('so-guardadas').onchange = () => { quantasMostrar = 30; desenharReceitas(lojas); };
+for (const id of ['tipo-receitas', 'so-vegan', 'so-servem', 'so-guardadas']) $(id).onchange = () => { quantasMostrar = 30; desenharReceitas(lojas); };
 $('mais-receitas').onclick = () => { quantasMostrar += 30; desenharReceitas(lojas); };

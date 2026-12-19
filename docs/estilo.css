@@ -81,6 +81,17 @@ nav button[aria-current] { color: var(--verde); border-bottom-color: var(--verde
 .foto-grande { display: block; width: 100%; aspect-ratio: 3 / 2; border-radius: 10px; overflow: hidden; background: var(--linha); }
 .foto-grande.ao-alto { width: 155px; aspect-ratio: 3 / 4; margin: 0 auto; } /* as dos vídeos são pequenas e ao alto */
 .foto-grande:empty { display: none; }
+/* Plano: um quadro por dia */
+.dia { display: grid; gap: 0; border-top: 3px solid var(--verde); padding-top: 10px; margin-top: 8px; }
+.dia > header { padding: 0; align-items: baseline; justify-content: space-between; }
+.dia .lista li:last-child { border-bottom: 0; }
+.parte { font-size: .875rem; font-weight: 600; color: var(--verde); }
+.mais { display: flex; flex-wrap: wrap; gap: 4px; margin-left: -14px; }
+/* Tabela nutricional */
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+caption { text-align: left; font-weight: 600; padding-bottom: 4px; }
+th, td { border-bottom: 1px solid var(--linha); padding: 8px 4px; text-align: left; font-weight: 400; }
+td { text-align: right; font-weight: 600; white-space: nowrap; }
 .perguntas { display: grid; gap: 16px; }
 .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
