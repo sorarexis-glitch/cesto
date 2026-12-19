@@ -1,0 +1,262 @@
+// ============================================================
+// A APP: desenha o ecrã e reage aos toques.
+//  - dados-familia.js trata da lista partilhada
+//  - precos.js trata dos preços e das contas
+// ============================================================
+import * as dados from './dados-familia.js';
+import { LOJAS, preparar, procurar, produtosDoItem, mesmoTamanho, custo, total, euros } from './precos.js';
+
+const $ = (id) => document.getElementById(id);
+const { estado } = dados;
+let lojas = {};        // preços de cada loja
+let modo = null;       // loja que estamos a ver: 'continente', 'pingodoce' ou 'misto'
+let itemAberto = null; // artigo aberto na janela
+
+// Cria um elemento. O texto entra sempre como texto simples (por segurança).
+function el(tipo, props = {}, ...filhos) {
+  const e = Object.assign(document.createElement(tipo), props);
+  e.append(...filhos.filter(Boolean));
+  return e;
+}
+
+let relogioAviso;
+function avisoNoEcra(texto) {
+  $('aviso').textContent = texto;
+  $('aviso').hidden = false;
+  clearTimeout(relogioAviso);
+  relogioAviso = setTimeout(() => { $('aviso').hidden = true; }, 5000);
+}
+
+// ---------- Desenhar tudo ----------
+function desenhar() {
+  const dentro = Boolean(estado.familia);
+  $('ecra-entrar').hidden = dentro;
+  $('ecra-lista').hidden = !dentro;
+  if (!dentro) return;
+
+  $('nome-familia').textContent = estado.familia.nome;
+  $('ligacao').textContent = !dados.temServidor ? 'Só neste telemóvel'
+    : estado.fila.length ? 'Por enviar' : estado.ligado ? '' : 'Sem ligação';
+
+  // Produto de cada loja para cada artigo
+  const produtos = new Map(estado.itens.map((i) => [i.id, produtosDoItem(lojas, i)]));
+  const nomes = Object.keys(lojas);
+  const modos = nomes.length > 1 ? [...nomes, 'misto'] : nomes;
+  const totais = Object.fromEntries(modos.map((m) => [m, total(estado.itens, produtos, m)]));
+
+  // Loja mais barata: primeiro a que tem mais artigos com preço, depois o menor total
+  const barata = [...nomes].sort((a, b) =>
+    totais[a].semPreco - totais[b].semPreco || totais[a].tudo - totais[b].tudo)[0];
+  const haDiferenca = new Set(nomes.map((n) => totais[n].tudo.toFixed(2))).size > 1;
+  const favorita = estado.familia.loja_favorita;
+  const atual = modos.includes(modo) ? modo : modos.includes(favorita) ? favorita : barata;
+
+  // Botões das lojas
+  $('lojas').replaceChildren(...modos.map((m) => {
+    const nota = totais[m].semPreco ? `${totais[m].semPreco} sem preço`
+      : m === 'misto' ? 'Cada um no melhor'
+        : m === barata && haDiferenca ? 'Mais barato' : '\u00a0';
+    const b = el('button', { type: 'button', className: 'loja' },
+      el('span', { textContent: (m === favorita ? '★ ' : '') + (LOJAS[m] ?? 'Dividir') }),
+      el('strong', { textContent: euros(totais[m].tudo) }),
+      el('small', { textContent: nota }));
+    b.setAttribute('aria-pressed', m === atual);
+    b.onclick = () => { modo = m; desenhar(); };
+    return b;
+  }));
+  const t = totais[atual];
+  $('resumo').textContent = !t ? 'Ainda sem preços.'
+    : `No carrinho: ${euros(t.noCarrinho)} de ${euros(t.tudo)}`;
+
+  // Linhas da lista
+  const linhas = (riscado) => estado.itens.filter((i) => i.riscado === riscado)
+    .sort((a, b) => a.criado_em.localeCompare(b.criado_em))
+    .map((i) => linha(i, produtos.get(i.id), atual));
+  $('por-comprar').replaceChildren(...linhas(false));
+  $('riscados').replaceChildren(...linhas(true));
+  $('zona-riscados').hidden = !estado.itens.some((i) => i.riscado);
+  $('lista-vazia').hidden = estado.itens.length > 0;
+}
+
+function linha(item, produtos, atual) {
+  const c = custo(item, produtos, atual);
+  const p = c?.produto;
+  const visto = el('input', { type: 'checkbox', checked: item.riscado, ariaLabel: `Riscar ${item.nome}` });
+  visto.onchange = () => dados.alterar(item.id, { riscado: visto.checked, riscado_por: visto.checked ? estado.eu || null : null });
+
+  const qtd = Number(item.quantidade);
+  const detalhe = c?.manual ? 'Preço escrito à mão'
+    : p ? [atual === 'misto' ? LOJAS[p.loja] : null, p.nome, p.embalagem].filter(Boolean).join(', ')
+      : 'Sem preço. Toca para escolher.';
+  const abrir = el('button', { type: 'button', className: 'artigo' },
+    el('span', { className: 'nome', textContent: (qtd !== 1 ? `${qtd} × ` : '') + item.nome }),
+    el('span', { className: 'detalhe', textContent: item.riscado && item.riscado_por ? `Riscado por ${item.riscado_por}` : detalhe }));
+  abrir.onclick = () => abrirItem(item.id);
+
+  return el('li', { className: item.riscado ? 'riscado' : '' },
+    el('label', { className: 'visto' }, visto), abrir,
+    el('span', { className: 'preco', textContent: c ? euros(c.valor) : '–' }));
+}
+
+// ---------- Janela de um artigo: quantidade e produto de cada loja ----------
+function abrirItem(id) {
+  itemAberto = id;
+  desenharItem();
+  $('janela-item').showModal();
+  // Em cada loja, desce até ao produto que está escolhido
+  document.querySelectorAll('#janela-item .opcoes').forEach((lista) => {
+    const escolhida = lista.querySelector('[aria-pressed=true]');
+    if (escolhida) lista.scrollTop = escolhida.offsetTop - lista.offsetTop - 4;
+  });
+  $('janela-item').scrollTop = 0;
+}
+
+function desenharItem() {
+  const janela = $('janela-item');
+  const item = estado.itens.find((i) => i.id === itemAberto);
+  if (!item) { janela.close(); return; }
+  const mudar = (d) => { dados.alterar(item.id, d); desenharItem(); };
+  const escolhidos = produtosDoItem(lojas, item);
+
+  const qtd = Number(item.quantidade);
+  const botao = (texto, rotulo, novo) => {
+    const b = el('button', { type: 'button', textContent: texto, ariaLabel: rotulo, disabled: novo < 1 || novo > 999 });
+    b.onclick = () => mudar({ quantidade: novo });
+    return b;
+  };
+  const manual = el('input', { inputMode: 'decimal', placeholder: 'Ex.: 1,99', value: item.preco_manual != null ? String(item.preco_manual).replace('.', ',') : '' });
+  manual.onchange = () => {
+    const texto = manual.value.trim();
+    const n = parseFloat(texto.replace(',', '.'));
+    if (texto && !(n >= 0 && n < 10000)) { avisoNoEcra('Escreve só o preço, por exemplo 1,99.'); return; }
+    mudar({ preco_manual: texto ? n : null });
+  };
+
+  const zonas = Object.keys(lojas).map((loja) => {
+    const atual = escolhidos[loja];
+    const opcoes = procurar(lojas[loja], item.nome, 20);
+    if (atual && !opcoes.some((o) => o.id === atual.id)) opcoes.unshift(atual);
+    return el('section', {}, el('h3', { textContent: LOJAS[loja] }),
+      opcoes.length ? el('div', { className: 'opcoes' }, ...opcoes.map((o) => {
+        const b = el('button', { type: 'button', className: 'opcao' },
+          el('span', {}, el('span', { className: 'nome', textContent: o.nome }),
+            el('span', { className: 'detalhe', textContent: [o.marca, o.embalagem, o.precoUnidade ? `${euros(o.precoUnidade)}/${o.unidade}` : ''].filter(Boolean).join(', ') })),
+          el('span', { className: 'preco', textContent: euros(o.preco) }));
+        b.setAttribute('aria-pressed', o.id === atual?.id);
+        b.onclick = () => mudar({ escolhas: { ...item.escolhas, [loja]: o.id }, preco_manual: null });
+        return b;
+      })) : el('p', { className: 'pequeno', textContent: 'Não encontrei. Tenta um nome mais simples ou escreve o preço.' }));
+  });
+
+  const [a, b] = Object.values(escolhidos);
+  const apagar = el('button', { type: 'button', className: 'discreto perigo', textContent: 'Tirar da lista' });
+  apagar.onclick = () => { janela.close(); dados.apagar(item.id); };
+  const fechar = el('button', { type: 'button', className: 'principal', textContent: 'Feito' });
+  fechar.onclick = () => janela.close();
+
+  // Guarda as posições, para nada saltar para o topo a cada toque
+  const posicao = janela.scrollTop;
+  const antes = [...janela.querySelectorAll('.opcoes')].map((x) => x.scrollTop);
+  janela.replaceChildren(...[
+    el('h2', { textContent: item.nome }),
+    el('div', { className: 'quantidade' }, botao('−', 'Menos um', qtd - 1), el('strong', { textContent: qtd }), botao('+', 'Mais um', qtd + 1)),
+    a && b && !mesmoTamanho(a, b) ? el('p', { className: 'nota', textContent: 'As embalagens escolhidas têm tamanhos diferentes. Compara pelo preço por litro ou quilo.' }) : null,
+    ...zonas,
+    el('label', { textContent: 'Preço à mão (vale para todas as lojas)' }, manual),
+    el('div', { className: 'acoes' }, apagar, fechar),
+  ].filter(Boolean));
+  if (janela.open) {
+    janela.querySelectorAll('.opcoes').forEach((x, i) => { x.scrollTop = antes[i] ?? 0; });
+    janela.scrollTop = posicao;
+  }
+}
+
+// ---------- Juntar artigos ----------
+function juntar(texto, extra) {
+  // "leite, 2 arroz, pão" -> três artigos, o arroz com quantidade 2
+  for (const parte of extra ? [texto] : texto.split(/[,\n;]+/)) {
+    const [, n, nome] = parte.trim().match(/^(?:(\d{1,3})\s*x?\s+)?(.+)$/i) ?? [];
+    if (nome) dados.adicionar(extra ? texto : nome, { quantidade: extra ? 1 : Math.max(1, Number(n) || 1), ...extra });
+  }
+  $('texto-juntar').value = '';
+  $('sugestoes').hidden = true;
+}
+
+$('form-juntar').onsubmit = (e) => { e.preventDefault(); juntar($('texto-juntar').value); };
+
+// Sugestões de produtos enquanto se escreve
+$('texto-juntar').oninput = () => {
+  const texto = $('texto-juntar').value;
+  const achados = texto.trim().length < 3 || texto.includes(',') ? []
+    : Object.values(lojas).flatMap((l) => procurar(l, texto, 3));
+  $('sugestoes').hidden = !achados.length;
+  $('sugestoes').replaceChildren(...achados.map((p) => {
+    const b = el('button', { type: 'button', className: 'opcao' },
+      el('span', {}, el('span', { className: 'nome', textContent: p.nome }),
+        el('span', { className: 'detalhe', textContent: `${LOJAS[p.loja]}, ${p.embalagem || p.marca}` })),
+      el('span', { className: 'preco', textContent: euros(p.preco) }));
+    b.onclick = () => { juntar(p.nome, { escolhas: { [p.loja]: p.id } }); $('texto-juntar').focus(); };
+    return el('li', {}, b);
+  }));
+};
+
+$('limpar').onclick = () => {
+  const riscados = estado.itens.filter((i) => i.riscado);
+  if (confirm(`Tirar ${riscados.length} artigo(s) riscado(s) da lista de toda a família?`)) riscados.forEach((i) => dados.apagar(i.id));
+};
+
+// ---------- Janela da família ----------
+$('abrir-definicoes').onclick = () => {
+  $('zona-codigo').hidden = !estado.familia.codigo;
+  $('codigo').textContent = estado.familia.codigo?.replace(/(.{5})(.{5})/, '$1-$2') ?? '';
+  $('favorita').replaceChildren(el('option', { value: '', textContent: 'Nenhum (mostrar o mais barato)' }),
+    ...Object.entries(LOJAS).map(([v, n]) => el('option', { value: v, textContent: n })));
+  $('favorita').value = estado.familia.loja_favorita ?? '';
+  $('data-precos').textContent = Object.entries(lojas).map(([n, l]) =>
+    `${LOJAS[n]}: ${l.produtos.length} produtos, preços de ${new Date(l.atualizado).toLocaleDateString('pt-PT')}.`).join(' ');
+  $('janela-definicoes').showModal();
+};
+$('favorita').onchange = () => { modo = null; dados.definirFavorita($('favorita').value); };
+$('partilhar').onclick = async () => {
+  // O código vai depois do "#": essa parte do link nunca é enviada ao servidor
+  const url = `${location.origin}${location.pathname}#${estado.familia.codigo}`;
+  const texto = `Entra na nossa lista de compras. Código: ${$('codigo').textContent}`;
+  if (navigator.share) await navigator.share({ title: 'Cesto', text: texto, url }).catch(() => {});
+  else { await navigator.clipboard.writeText(`${texto}\n${url}`); avisoNoEcra('Convite copiado.'); }
+};
+document.querySelectorAll('[data-fechar]').forEach((b) => { b.onclick = () => b.closest('dialog').close(); });
+// Tocar fora da janela também fecha
+document.querySelectorAll('dialog').forEach((d) => { d.onclick = (e) => { if (e.target === d) d.close(); }; });
+
+// ---------- Entrar ----------
+const form = $('form-entrar');
+if (location.hash.length > 5) {
+  form.codigo.value = location.hash.slice(1); // veio de um convite
+  history.replaceState(null, '', location.pathname);
+}
+form.onsubmit = async (e) => {
+  e.preventDefault();
+  const nome = form.nome.value.trim();
+  const codigo = form.codigo.value.trim();
+  if (!nome) return;
+  const botao = form.querySelector('button');
+  botao.disabled = true;
+  $('erro-entrar').textContent = '';
+  try {
+    await (codigo ? dados.entrarFamilia(codigo, nome) : dados.criarFamilia(`Família de ${nome}`.slice(0, 60), nome));
+  } catch (erro) {
+    $('erro-entrar').textContent = /Código errado/.test(erro.message)
+      ? 'Esse código não existe. Confirma com quem te convidou.'
+      : 'Não consegui entrar. Vê se tens rede e tenta outra vez.';
+    console.error(erro);
+  }
+  botao.disabled = false;
+};
+
+// ---------- Arranque ----------
+dados.iniciar(desenhar, avisoNoEcra);
+desenhar();
+fetch('dados/precos.json').then((r) => r.json())
+  .then((d) => { lojas = preparar(d); desenhar(); })
+  .catch(() => avisoNoEcra('Não consegui abrir os preços. A lista funciona na mesma.'));
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch((e) => console.warn('Sem modo offline:', e.message));

@@ -1,0 +1,9 @@
+{
+  "name": "cesto",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "recolher": "node recolha/recolher.js",
+    "testar": "node --test"
+  }
+}

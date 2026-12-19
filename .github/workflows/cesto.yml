@@ -1,0 +1,63 @@
+# ============================================================
+# O ROBÔ DO GITHUB (grátis em repositórios públicos)
+#  - todos os dias de madrugada: recolhe os preços e publica;
+#  - quando o código muda: só publica;
+#  - também dá para carregar em "Run workflow" no separador Actions.
+# ============================================================
+name: Preços e publicação
+on:
+  schedule:
+    - cron: '17 4 * * *'   # 04:17 (hora UTC) todos os dias
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write    # guardar os preços novos
+  pages: write       # publicar o site
+  id-token: write    # exigido pelo GitHub Pages
+
+# Nunca duas vezes ao mesmo tempo
+concurrency:
+  group: cesto
+  cancel-in-progress: false
+
+jobs:
+  cesto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm run testar
+
+      - name: Recolher preços
+        id: recolher
+        if: github.event_name != 'push'
+        continue-on-error: true   # se uma loja falhar, publica-se o que houver
+        run: node recolha/recolher.js
+
+      - name: Guardar os preços novos
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "robo-dos-precos"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/dados
+          git diff --cached --quiet || (git commit -m "Preços de $(date +%d/%m/%Y)" && git push)
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+      - uses: actions/deploy-pages@v5
+        id: publicar
+
+      # No fim, marca a vermelho: o GitHub avisa-te por e-mail
+      - name: Avisar se a recolha falhou
+        if: steps.recolher.outcome == 'failure'
+        run: echo "Uma das lojas não deu preços. Ver o passo 'Recolher preços'." && exit 1

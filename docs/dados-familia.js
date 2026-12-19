@@ -1,0 +1,171 @@
+// ============================================================
+// LISTA PARTILHADA
+// Guarda a lista no telemóvel E na base de dados da família.
+//
+// Como no supermercado muitas vezes não há rede, cada mudança é
+// feita primeiro no telemóvel e fica numa "fila de espera".
+// Quando há rede, a fila é enviada e os outros veem a mudança.
+// ============================================================
+import { SUPABASE_URL, SUPABASE_CHAVE } from './config.js';
+
+export const temServidor = Boolean(SUPABASE_URL && SUPABASE_CHAVE);
+const bd = temServidor ? window.supabase.createClient(SUPABASE_URL, SUPABASE_CHAVE) : null;
+
+// ---------- Memória do telemóvel ----------
+const ler = (chave, padrao) => { try { return JSON.parse(localStorage.getItem('cesto.' + chave)) ?? padrao; } catch { return padrao; } };
+const gravar = (chave, valor) => localStorage.setItem('cesto.' + chave, JSON.stringify(valor));
+
+export const estado = {
+  familia: ler('familia', null),
+  eu: ler('eu', ''),
+  itens: ler('itens', []),
+  fila: ler('fila', []),   // mudanças ainda por enviar
+  ligado: false,
+};
+let avisar = () => {};     // a app diz-nos o que fazer quando algo muda
+let avisarErro = () => {};
+let canal = null;
+
+function guardar() {
+  for (const c of ['familia', 'eu', 'itens', 'fila']) gravar(c, estado[c]);
+  avisar();
+}
+
+// ---------- Entrar ----------
+export async function iniciar(aoMudar, aoErro) {
+  avisar = aoMudar; avisarErro = aoErro;
+  if (!temServidor) {
+    // Sem servidor configurado: lista só neste telemóvel
+    estado.familia ??= { id: 'local', nome: 'A minha lista' };
+    guardar();
+    return;
+  }
+  if (estado.familia) ligar();
+  addEventListener('online', sincronizar);
+  // Ao voltar à app, vai buscar o que mudou entretanto
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) sincronizar(); });
+  setInterval(() => { if (estado.fila.length || !estado.ligado) sincronizar(); }, 15000);
+}
+
+// Cada telemóvel recebe uma identidade anónima; o código da família é que dá acesso
+async function garantirSessao() {
+  const { data } = await bd.auth.getSession();
+  if (data.session) return;
+  const { error } = await bd.auth.signInAnonymously();
+  if (error) throw error;
+}
+
+async function pedirFamilia(funcao, argumentos, nome) {
+  await garantirSessao();
+  const { data, error } = await bd.rpc(funcao, argumentos);
+  if (error) throw error;
+  Object.assign(estado, { familia: data, eu: nome, itens: [], fila: [] });
+  guardar();
+  ligar();
+}
+export const criarFamilia = (familia, nome) =>
+  pedirFamilia('criar_familia', { nome_familia: familia, nome_pessoa: nome }, nome);
+export const entrarFamilia = (codigo, nome) =>
+  pedirFamilia('entrar_familia', { codigo_familia: codigo, nome_pessoa: nome }, nome);
+
+// ---------- Tempo real ----------
+function ligar() {
+  if (canal) bd.removeChannel(canal);
+  const tabela = { schema: 'public', table: 'itens' };
+  const filtro = `familia_id=eq.${estado.familia.id}`;
+  canal = bd.channel('lista')
+    .on('postgres_changes', { ...tabela, event: 'INSERT', filter: filtro }, (m) => receber(m.new))
+    .on('postgres_changes', { ...tabela, event: 'UPDATE', filter: filtro }, (m) => receber(m.new))
+    // Ao apagar, o Supabase só envia o número do artigo; se não for nosso, nada acontece
+    .on('postgres_changes', { ...tabela, event: 'DELETE' }, (m) => {
+      if (!estado.itens.some((i) => i.id === m.old.id)) return;
+      estado.itens = estado.itens.filter((i) => i.id !== m.old.id);
+      guardar();
+    })
+    .subscribe((situacao) => {
+      estado.ligado = situacao === 'SUBSCRIBED';
+      avisar();
+      if (estado.ligado) sincronizar();
+    });
+  sincronizar();
+}
+
+function receber(linha) {
+  // Se temos uma mudança nossa por enviar para este artigo, a nossa é mais recente
+  if (estado.fila.some((f) => f.id === linha.id)) return;
+  const i = estado.itens.findIndex((x) => x.id === linha.id);
+  if (i >= 0) estado.itens[i] = linha; else estado.itens.push(linha);
+  guardar();
+}
+
+// ---------- Mudar a lista ----------
+function mudar(operacao) {
+  if (temServidor) estado.fila.push(operacao);
+  guardar();
+  sincronizar();
+}
+
+export function adicionar(nome, extra = {}) {
+  const item = {
+    id: crypto.randomUUID(), familia_id: estado.familia.id, nome: nome.trim().slice(0, 120), quantidade: 1,
+    riscado: false, riscado_por: null, escolhas: {}, preco_manual: null, criado_em: new Date().toISOString(), ...extra,
+  };
+  estado.itens.push(item);
+  mudar({ tipo: 'criar', id: item.id, dados: { ...item } });
+}
+export function alterar(id, dados) {
+  const item = estado.itens.find((i) => i.id === id);
+  if (!item) return;
+  Object.assign(item, dados);
+  mudar({ tipo: 'alterar', id, dados });
+}
+export function apagar(id) {
+  estado.itens = estado.itens.filter((i) => i.id !== id);
+  mudar({ tipo: 'apagar', id });
+}
+export async function definirFavorita(loja) {
+  estado.familia.loja_favorita = loja || null;
+  guardar();
+  if (!temServidor) return;
+  const { error } = await bd.from('familias').update({ loja_favorita: loja || null }).eq('id', estado.familia.id);
+  if (error) avisarErro('Não consegui guardar o favorito. Tenta com rede.');
+}
+
+// ---------- Enviar a fila e ir buscar novidades ----------
+let ocupado = false;
+async function sincronizar() {
+  if (!temServidor || !estado.familia || ocupado || !navigator.onLine) return;
+  ocupado = true;
+  try {
+    await garantirSessao();
+    while (estado.fila.length) {
+      const op = estado.fila[0];
+      const t = bd.from('itens');
+      const { error, status } = await (
+        op.tipo === 'criar' ? t.insert(op.dados)
+          : op.tipo === 'alterar' ? t.update(op.dados).eq('id', op.id)
+            : t.delete().eq('id', op.id));
+      // 23505 = já lá estava (o envio anterior chegou, a resposta é que se perdeu)
+      if (error && error.code !== '23505') {
+        if (!status || status >= 500 || status === 401 || status === 429) return; // sem rede: fica na fila
+        avisarErro('Uma mudança não foi aceite: ' + error.message);
+      }
+      estado.fila.shift();
+      guardar();
+    }
+    const familia = await bd.from('familias').select('*').eq('id', estado.familia.id).maybeSingle();
+    const { data, error } = await bd.from('itens').select('*').eq('familia_id', estado.familia.id).order('criado_em');
+    // Só aceitamos a versão do servidor se entretanto não mexemos em nada
+    if (!error && !estado.fila.length) {
+      estado.itens = data;
+      if (familia.data) estado.familia = familia.data;
+      guardar();
+    }
+  } catch (e) {
+    console.warn('Sem ligação, tento mais tarde:', e.message);
+  } finally {
+    ocupado = false;
+    // Mudou alguma coisa enquanto enviávamos? Volta a tentar daqui a pouco
+    if (estado.fila.length && navigator.onLine) setTimeout(sincronizar, 2000);
+  }
+}

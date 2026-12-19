@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cesto</title>
+  <meta name="description" content="Lista de compras da família, com preços.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#14532d">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icones/icone-192.png">
+  <link rel="stylesheet" href="estilo.css">
+  <!-- Biblioteca que fala com a base de dados (cópia guardada aqui) -->
+  <script src="vendor/supabase.js" defer></script>
+  <script src="app.js" type="module"></script>
+</head>
+<body>
+  <!-- ECRÃ 1: entrar na família (só aparece da primeira vez) -->
+  <main id="ecra-entrar" hidden>
+    <h1>Cesto</h1>
+    <p>A lista de compras da família, com os preços de cada supermercado.</p>
+    <form id="form-entrar">
+      <label>O teu nome <input name="nome" required maxlength="40" autocomplete="given-name"></label>
+      <label>Código da família <input name="codigo" maxlength="14" autocapitalize="characters" autocomplete="off" placeholder="Deixa vazio para criar uma nova"></label>
+      <button class="principal">Entrar</button>
+      <p id="erro-entrar" class="erro" role="alert"></p>
+    </form>
+  </main>
+
+  <!-- ECRÃ 2: a lista -->
+  <div id="ecra-lista" hidden>
+    <header>
+      <h1 id="nome-familia">Cesto</h1>
+      <span id="ligacao" role="status"></span>
+      <button id="abrir-definicoes" class="discreto">Família</button>
+    </header>
+
+    <form id="form-juntar" autocomplete="off">
+      <input id="texto-juntar" aria-label="Juntar à lista" placeholder="Juntar: leite, arroz, maçãs…" maxlength="300" enterkeyhint="done">
+      <button class="principal">Juntar</button>
+      <ul id="sugestoes" hidden></ul>
+    </form>
+
+    <main>
+      <p id="lista-vazia">A lista está vazia. Escreve em cima o que falta em casa. Podes separar vários artigos com vírgulas.</p>
+      <ul id="por-comprar" class="lista"></ul>
+      <section id="zona-riscados" hidden>
+        <div class="titulo-riscados"><h2>No carrinho</h2><button id="limpar" class="discreto">Limpar riscados</button></div>
+        <ul id="riscados" class="lista"></ul>
+      </section>
+    </main>
+
+    <!-- Totais, sempre visíveis em baixo -->
+    <footer>
+      <div id="lojas" role="group" aria-label="Escolher supermercado"></div>
+      <p id="resumo" aria-live="polite"></p>
+    </footer>
+  </div>
+
+  <!-- Janela de um artigo (o app.js é que a preenche) -->
+  <dialog id="janela-item"></dialog>
+
+  <!-- Janela da família -->
+  <dialog id="janela-definicoes">
+    <h2>Família</h2>
+    <div id="zona-codigo">
+      <p>Dá este código a quem quiseres juntar à lista:</p>
+      <p id="codigo" class="codigo"></p>
+      <button id="partilhar" class="principal">Partilhar convite</button>
+    </div>
+    <label>Supermercado favorito <select id="favorita"></select></label>
+    <p id="data-precos" class="pequeno"></p>
+    <button class="discreto" data-fechar>Fechar</button>
+  </dialog>
+
+  <p id="aviso" role="alert" hidden></p>
+</body>
+</html>
